@@ -17,6 +17,7 @@ import TableroPlata from '../components/admin/TableroPlata';
 import PanelMotorIA from '../components/admin/PanelMotorIA';
 import Supervision from '../components/admin/Supervision';
 import SalaDeMando from '../components/admin/SalaDeMando';
+import TableroEmbudo from '../components/admin/TableroEmbudo';
 import { rolDe, ROLES } from '../lib/roles';
 import MiRol from '../components/admin/MiRol';
 import CargarSesion from '../components/admin/CargarSesion';
@@ -100,7 +101,7 @@ import { hechasAfuera } from '../lib/hechoAfuera';
 // ─── TIPOS Y CONSTANTES ─────────────────────────────────────────────────────────
 
 type AdminRol = 'owner' | 'manager' | 'staff';
-type MainTab = 'clientes' | 'pipeline' | 'mensajes' | 'metricas' | 'videos' | 'equipo' | 'campanas' | 'creativos' | 'tareas' | 'motor' | 'hoy' | 'supervision' | 'sala' | 'mirol' | 'sesiones' | 'semana' | 'casa';
+type MainTab = 'clientes' | 'pipeline' | 'mensajes' | 'metricas' | 'videos' | 'equipo' | 'campanas' | 'creativos' | 'tareas' | 'motor' | 'hoy' | 'supervision' | 'sala' | 'mirol' | 'sesiones' | 'semana' | 'casa' | 'embudo';
 type DetalleTab = 'resumen' | 'diario' | 'evidencias' | 'mentor' | 'sesiones' | 'metricas' | 'mensajes' | 'notas' | 'adn';
 type MensajesChannel = 'comunidad' | 'victorias' | 'consultas' | 'privados';
 
@@ -236,7 +237,7 @@ export default function Admin({ adminProfile, onSignOut }: AdminProps) {
    */
   const rol = rolDe((adminProfile as any).admin_rol);
   const defRol = ROLES[rol];
-  const VALID_MAIN_TABS: MainTab[] = ['clientes', 'pipeline', 'mensajes', 'metricas', 'videos', 'equipo', 'campanas', 'creativos', 'tareas', 'motor', 'hoy', 'supervision', 'sala', 'mirol', 'sesiones', 'semana', 'casa'];
+  const VALID_MAIN_TABS: MainTab[] = ['clientes', 'pipeline', 'mensajes', 'metricas', 'videos', 'equipo', 'campanas', 'creativos', 'tareas', 'motor', 'hoy', 'supervision', 'sala', 'mirol', 'sesiones', 'semana', 'casa', 'embudo'];
   const [mainTab, setMainTab] = usePersistedState<MainTab>(
     'tcd_admin_main_tab',
     'clientes',
@@ -245,7 +246,7 @@ export default function Admin({ adminProfile, onSignOut }: AdminProps) {
   // Las tabs de dueño no pueden dejar a un manager mirando una pantalla vacía:
   // el título se dibuja igual pero el cuerpo está detrás de una guarda de rol.
   // Pasa cuando la tab quedó guardada de una sesión anterior o llegó por URL.
-  const TABS_SOLO_DUENO: MainTab[] = ['equipo', 'motor', 'sala'];
+  const TABS_SOLO_DUENO: MainTab[] = ['equipo', 'motor', 'sala', 'embudo'];
   useEffect(() => {
     if (adminRol !== 'owner' && adminRol && TABS_SOLO_DUENO.includes(mainTab)) {
       setMainTab('clientes');
@@ -1896,6 +1897,7 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
     ],
     sala: [
       { id: 'sala',     label: 'Mi motor' },
+      { id: 'embudo',   label: 'Embudo', ownerOnly: true },
       { id: 'motor',    label: 'Motor IA' },
       { id: 'equipo',   label: 'Equipo' },
       { id: 'metricas', label: 'Métricas' },
@@ -1930,6 +1932,7 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
     sala: 'Sala de Mando — qué está frenado y quién lo destraba',
     mirol: 'Mi rol — qué me toca, qué no, y cuánto llevo encima',
     sesiones: 'Cargar sesión — que lo que se dijo lo herede el equipo',
+    embudo: 'Embudo — dónde se corta y qué corregir hoy',
     motor: 'Motor de IA — qué se usa, qué cuesta, qué falla',
   };
 
@@ -4432,6 +4435,8 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
               fecha_venta: (c as { fecha_venta?: string | null }).fecha_venta ?? null,
             }))} />
           )}
+
+          {mainTab === 'embudo' && (adminRol === 'owner' || !adminRol) && <TableroEmbudo />}
 
           {mainTab === 'motor' && (adminRol === 'owner' || !adminRol) && (
             <PanelMotorIA clientes={clientes.map((c) => ({
