@@ -11,3 +11,6 @@ coverage/
 # Python compilado
 __pycache__/
 *.pyc
+
+# tablero: copia local con cifras
+.tablero-local/
