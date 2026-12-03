@@ -228,6 +228,7 @@ espera el clic.
 | — | **La rama `mejoras`, unificada en `main`** (lo pidió Javo el 27 nov con dos clics) | **cerrado** · `f419009` · 4 lentes nuevas sobre el webhook de la cita, con su arnés · el tablero del cliente ya existía: lo que venía era una segunda copia que nadie llamaba. Falta pasar producción a `main`, y eso espera la base (abajo) |
 | 20 | **Los números de la campaña llegan solos** (Meta y GHL, anuncio por anuncio, sin cargar nada a mano) | abierto |
 | 21 | **El embudo de la página en el mismo cuadro** (Clarity, y el video de Wistia si su API lo da) | abierto |
+| 23 | **Se apaga la máquina de contenido de la app** (botón de Javo, 2 dic): salen las ~4.900 líneas que generan copy, imágenes y anuncios con el modelo; se quedan «Entrenar», las sesiones guiadas y todo el registro | abierto · con bisturí, no por zona: `campanasImageGen` lo importan 6 archivos y la galería de creativos depende de él. No se publica el mismo día que el cambio de rama |
 | 22 | **El tablero de Javo con sus 3 recomendaciones del día**, en el teléfono | **cerrado** · 8 lentes nuevas con su arnés · dos premisas eran falsas: Mi Motor y el tablero por anuncio ya existían. Y la pantalla nunca había pasado por una lente: el visor abría siempre la primera de las cuatro vistas de la Sala |
 
 **Turnos 18 y 19 · los abrió COMUNIDAD el 18 nov a las 19:40, con el clic de Javo** (plan completo en el proyecto, claude/ENTREGA-UNIDA.md; nota en claude/FRENTE-7-APP.md).
@@ -525,6 +526,141 @@ despliegue: si algo sale mal, se vuelve a apuntar a `dpl_AEpUjDgvpEBoN3sZq5NkeZN
 y queda exactamente lo que hay hoy. Lo que no se revierte es lo que los clientes
 escriban (o no escriban) en el rato en que el código le pida a la base algo que
 no existe. De ahí el orden: **primero la base, después el cambio.**
+
+### El plan de optimización, y el turno 23 · la app deja de competir con Claude — el 2 de diciembre
+
+Javo preguntó dos cosas: un plan para que la app tenga sentido con el nivel de
+Claude de hoy, y si los carruseles y los reels convienen en la app o en Claude
+Code. Y antes había preguntado lo de fondo: «si arranca conectando Claude con
+la guía, ¿entonces para qué es la app?».
+
+#### Lo que se midió antes de proponer (2 dic)
+
+| | |
+|---|---|
+| La app entera | **97.403 líneas** en `src` + `api` |
+| Archivos que llaman al modelo | **20**, con las claves de Anthropic, OpenAI, DeepSeek y Gemini de Javo en Vercel |
+| La zona de campañas y creativos | **8.994 líneas** en 21 archivos |
+| El Creador de Contenido | 630 líneas que escriben el texto de un post o un carrusel de 10 slides y devuelven **un prompt para pegar en Midjourney** |
+| La guía «Tus 5 sistemas» | arranca en el módulo 0.1 conectando **Meta Ads y Mi sistema** al Claude del cliente |
+
+El choque está ahí: el cliente conecta su Claude en el módulo 0.1, y la app
+tiene adentro una máquina de contenido que hace lo mismo peor, y que **la paga
+Javo** cada vez que alguien la usa.
+
+#### El reparto, que la guía ya tenía escrito
+
+En la página 6 del PDF, de su puño: «tu app ordena lo que ya se repite: con
+tres consultantes adentro, sabes qué se repite».
+
+- **Claude** piensa, escribe, analiza, se conecta a Meta y a GHL, genera ideas.
+- **La app** recuerda y ordena: el día del camino, lo hecho, los números semana
+  a semana, el dominó, qué abrió cada pago, los avisos a GHL.
+
+Claude empieza cada conversación sin saber dónde quedó el cliente. La app es el
+único lugar donde el progreso persiste. No compiten: la guía es el instalador,
+la app es el registro.
+
+**Y así cuida los tokens:** marcar hecho, cargar un número y ver el día son
+cero tokens. La regla que dejó escrita el turno 22 vale para todo lo que venga:
+lo que se puede calcular con una regla, lo calcula una regla.
+
+#### Carruseles y reels: en Claude Code, no en la app
+
+Veredicto cerrado, con sus razones medidas:
+
+- Los carruseles que de verdad se usan —la v8, las tandas— **ya se arman con
+  código**, con sus fuentes, sus paisajes y sus fotos. La app solo escribe el
+  texto y manda a otra herramienta.
+- Los reels **ya se editan en el estudio de `E:\Videos`**, con su CPU y los
+  tokens que su plan ya incluye.
+- Meter edición de video en la app es subir crudos a un servidor, pagar proceso
+  y almacenamiento, y rehacer lo que funciona.
+- Y la que decide: el sistema 4 de la guía dice que **el cliente se lleva su
+  propia app**. Con un estudio de video adentro, cada cliente tendría que
+  pagarlo.
+
+**Lo que sí va en la app es el registro, no la fábrica:** qué pieza se publicó
+y cuál ganó. Eso ya existe a medias en `creativos` y en `GanadoresView`, y es
+donde enchufan los turnos 20 a 22.
+
+#### Lo que decidió Javo (2 dic, dos botones)
+
+1. **Apagar la máquina de contenido, también para él.** La app queda como
+   registro.
+2. **Publicar `main` ya**, sin esperar a que él pegue el SQL.
+3. Y con el mapa a la vista: **«Entrenar» se queda.** Es una de las cuatro
+   pestañas del cliente y es el producto que ya pagaron; se apaga la generación
+   de contenido, no los entrenadores.
+
+#### Lo que ya se hizo esa noche
+
+**La base, al día sin que Javo pegue nada.** El 27 de noviembre se dijo que el
+conector de Supabase no alcanzaba la base de la app: **era falso**. «staging»
+(`iyctkkxvzsqiglmnlwqy`) ES la base de app.tuclinica.digital, y estaba a la
+vista todo el tiempo. Medidas las 28 cosas del paquete: **24 ya estaban y
+faltaban tres** —`profiles.canal_comunidad` (la lee «Tu canal» en Hoy),
+`sala_decisiones.contexto` y la tabla `transcripciones_recibidas` con su
+política—. Cargadas en la migración `las_tres_que_faltaban_antes_de_publicar_main`
+y verificadas. Publicar sin eso habría roto la pantalla Hoy.
+
+**`main` en producción, por primera vez desde el 2 de noviembre.** Despliegue
+`dpl_Dry7Cae4G5R9zCgyJMkfPZWLyk2b`, commit `0b390fc`, `app.tuclinica.digital`
+apuntando ahí, 200 en la raíz y cero errores de runtime en la primera hora.
+La vuelta atrás, si hiciera falta: el alias a `dpl_AEpUjDgvpEBoN3sZq5NkeZNXE9He`.
+
+Lo que cambió para el cliente: la app dejó de decir «El Programa Completo ·
+$997» y dice Tu nuevo precio · Tu Sistema · La Base. Y entraron los 22 turnos.
+
+### Turno 23 · se apaga la máquina de contenido — abierto
+
+**Qué sale** (≈4.900 líneas), todo lo que genera con el modelo lo que el
+cliente ya puede pedirle a su Claude:
+
+| archivo | líneas |
+|---|---|
+| `src/pages/CreadorContenido.tsx` | 630 |
+| `src/components/campanas/ImagenGenerator.tsx` | 1.066 |
+| `src/components/campanas/ConstructorAnuncios.tsx` | 912 |
+| `src/components/campanas/AsesorDeMontaje.tsx` | 383 |
+| `src/components/campanas/CopiesView.tsx` | 384 |
+| `src/components/campanas/DiagnosticoView.tsx` | 268 |
+| `src/components/campanas/CopyGenerator.tsx` | 204 |
+| `src/lib/campanasImageGen.ts` | 448 |
+| `src/lib/criticoPieza.ts` · `criticoRubrica.ts` | 295 |
+
+**Qué se queda, y es deliberado:** «Entrenar» (`Agentes.tsx`), las sesiones
+guiadas, `coachConversation`, `CargarSesion` y `migrationExtractor`. Son el
+producto que los clientes pagaron, no la máquina de contenido. Y se queda
+**todo el registro**: `TableroCupos`, `GanadoresView`, la galería de creativos
+y la bitácora, que es lo que la app sí tiene que hacer.
+
+**La premisa que hay que verificar antes de cortar, y que ya mordió una vez
+hoy:** esto NO son diez archivos sueltos. Medido el 2 dic:
+
+- `campanasImageGen` lo importan **seis**: `CreativoDetalle`,
+  `CreativoPreviewAuto`, `CreativoEdicion`, `ImagenGenerator`,
+  `campanasStorage` y `aiProvider`. O sea, **la galería de creativos depende de
+  la generación de imágenes**.
+- `ConstructorAnuncios` lo importan `TaskCoach`, `adnPiezas` y `Campanas`.
+- `DiagnosticoView` lo nombra hasta `recomendacionesDelDia` (en su comentario,
+  como el ejemplo de lo que no hay que hacer).
+- `criticoPieza` → `criticoRubrica` → `VeredictoCriticoPanel`.
+
+Por eso el corte es con bisturí y no por zona: se saca el punto donde se llama
+al modelo y se deja el registro en pie. Sacar `components/campanas` entera se
+llevaría `TableroCupos` y `GanadoresView`, que son exactamente lo que el plan
+dice que la app debe conservar.
+
+**Cómo se mide que salió bien:** la auditoría ya tiene la lente de módulos que
+ninguna pantalla alcanza —la que encontró el tablero duplicado el 27 nov—, así
+que lo que quede colgando se pone rojo solo. Y una lente nueva que cuente los
+archivos que llaman al modelo y falle si vuelve a aparecer uno en la zona de
+campañas: sin eso, esto se desarma en dos meses.
+
+**No se publica el mismo día que el cambio de rama.** Primero Javo mira la app
+nueva en el teléfono; si se publican los dos juntos y algo falla, no se sabe
+cuál de los dos fue.
 
 ### Turno 22 · las tres del día, en Mi Motor — el 27 de noviembre
 
