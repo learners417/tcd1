@@ -10,6 +10,10 @@
     {
       "path": "/api/cron/alarmas-inactividad",
       "schedule": "0 12 * * *"
+    },
+    {
+      "path": "/api/cron/tablero-clientes",
+      "schedule": "0 10 * * *"
     }
   ],
   "rewrites": [
@@ -30,6 +34,9 @@
     },
     "api/ai/describe-image.ts": {
       "maxDuration": 60
+    },
+    "api/cron/tablero-clientes.ts": {
+      "maxDuration": 120
     }
   }
 }
