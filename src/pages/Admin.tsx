@@ -19,6 +19,7 @@ import PanelMotorIA from '../components/admin/PanelMotorIA';
 import Supervision from '../components/admin/Supervision';
 import SalaDeMando from '../components/admin/SalaDeMando';
 import TableroEmbudo from '../components/admin/TableroEmbudo';
+import TableroClientes from '../components/admin/TableroClientes';
 import { rolDe, ROLES } from '../lib/roles';
 import MiRol from '../components/admin/MiRol';
 import CargarSesion from '../components/admin/CargarSesion';
@@ -104,7 +105,7 @@ import { hechasAfuera } from '../lib/hechoAfuera';
 // ─── TIPOS Y CONSTANTES ─────────────────────────────────────────────────────────
 
 type AdminRol = 'owner' | 'manager' | 'staff';
-type MainTab = 'clientes' | 'pipeline' | 'mensajes' | 'metricas' | 'videos' | 'equipo' | 'campanas' | 'creativos' | 'tareas' | 'motor' | 'hoy' | 'supervision' | 'sala' | 'mirol' | 'sesiones' | 'semana' | 'casa' | 'embudo';
+type MainTab = 'clientes' | 'pipeline' | 'mensajes' | 'metricas' | 'videos' | 'equipo' | 'campanas' | 'creativos' | 'tareas' | 'motor' | 'hoy' | 'supervision' | 'sala' | 'mirol' | 'sesiones' | 'semana' | 'casa' | 'embudo' | 'numeros';
 type DetalleTab = 'resumen' | 'diario' | 'evidencias' | 'mentor' | 'sesiones' | 'metricas' | 'mensajes' | 'notas' | 'adn';
 type MensajesChannel = 'comunidad' | 'victorias' | 'consultas' | 'privados';
 
@@ -244,7 +245,7 @@ export default function Admin({ adminProfile, onSignOut }: AdminProps) {
    */
   const rol = rolDe((adminProfile as any).admin_rol);
   const defRol = ROLES[rol];
-  const VALID_MAIN_TABS: MainTab[] = ['clientes', 'pipeline', 'mensajes', 'metricas', 'videos', 'equipo', 'campanas', 'creativos', 'tareas', 'motor', 'hoy', 'supervision', 'sala', 'mirol', 'sesiones', 'semana', 'casa', 'embudo'];
+  const VALID_MAIN_TABS: MainTab[] = ['clientes', 'pipeline', 'mensajes', 'metricas', 'videos', 'equipo', 'campanas', 'creativos', 'tareas', 'motor', 'hoy', 'supervision', 'sala', 'mirol', 'sesiones', 'semana', 'casa', 'embudo', 'numeros'];
   const [mainTab, setMainTab] = usePersistedState<MainTab>(
     'tcd_admin_main_tab',
     'clientes',
@@ -1901,6 +1902,7 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
     ],
     clientes: [
       { id: 'clientes',    label: 'Todos' },
+      { id: 'numeros',     label: 'Sus números' },
       // «De un vistazo» ahora incluye el detalle de cada cliente: se toca una
       // fila y se abre su cadena ahí mismo. La Mesa de plata salió del menú
       // porque mostraba lo mismo en otra tab.
@@ -4458,6 +4460,8 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
           )}
 
           {mainTab === 'embudo' && (adminRol === 'owner' || !adminRol) && <TableroEmbudo />}
+
+          {mainTab === 'numeros' && <TableroClientes puedeEditar={adminRol === 'owner' || !adminRol} />}
 
           {mainTab === 'motor' && (adminRol === 'owner' || !adminRol) && (
             <PanelMotorIA clientes={clientes.map((c) => ({
