@@ -35,11 +35,17 @@ ok(!planPermitePilar(planDe(recienLlegado), 2), 'y el 2 le queda cerrado, que es
 
 console.log('\n── toca el candado del día 6 ──');
 const oferta = laOfertaTrasElAcceso(PILAR_MAX.blanco);
-ok(oferta.ticket === 'base', 'se le ofrece La Base');
-ok(oferta.precio === '$1.000', 'a $1.000', oferta.precio);
+// 6 dic 2026: el candado ofrece Tu Sistema (497), que abre los 90 días.
+ok(oferta.ticket === 'sistema', 'se le ofrece Tu Sistema', oferta.ticket);
+ok(oferta.precio === '$497', 'a $497', oferta.precio);
 ok(oferta.abre.includes('90 días'), 'y le dice que abre los 90 días');
 
-console.log('\n── paga La Base: el webhook escribe las dos columnas ──');
+console.log('\n── paga Tu Sistema: se le abren los 90 días ──');
+const pagoTuSistema: Partial<Profile> = { plan: 'ELNUMERO', plan_comercial: 'verde' };
+ok(planDe(pagoTuSistema) === 'verde', 'lo que pagó le gana a por dónde entró', planDe(pagoTuSistema));
+ok(planPermitePilar(planDe(pagoTuSistema), 10), 'y llega al último pilar: el 497 abre todo');
+
+console.log('\n── el cliente antiguo de Tu Base (amarillo) no cambia ──');
 /*
  * Lo que hace `api/ghl-webhook.ts` con `plan: "base"`. Se replica acá porque
  * esa ruta no se puede importar sin el cliente de Supabase, y lo que importa
@@ -50,14 +56,13 @@ const yaPago: Partial<Profile> = { plan: 'ELNUMERO', plan_comercial: 'amarillo',
 ok(planDe(yaPago) === 'amarillo', 'lo que pagó le gana a por dónde entró', planDe(yaPago));
 ok(!enElTramoDelNumero(yaPago), 'ya NO está en el tramo del $27');
 ok(planPermitePilar(planDe(yaPago), 2), 'el pilar 2 se le abre — lo que acaba de comprar');
-ok(!planPermitePilar(planDe(yaPago), 3), 'y el 3 queda para El Ascenso');
+ok(!planPermitePilar(planDe(yaPago), 3), 'y el 3 sigue cerrado: amarillo es de clientes antiguos');
 ok(servicioDe(yaPago.servicio_contratado) === 'base',
   'el equipo ve que contrató La Base, no un escalón de más');
 
-console.log('\n── y el candado que sigue ya ofrece otra cosa ──');
+console.log('\n── y su candado ofrece lo que le abre el resto ──');
 const siguiente = laOfertaTrasElAcceso(PILAR_MAX.amarillo);
-ok(siguiente.ticket === 'ascenso', 'después de La Base sigue El Ascenso');
-ok(siguiente.precio !== oferta.precio, 'con otro precio', `${oferta.precio} → ${siguiente.precio}`);
+ok(siguiente.ticket === 'sistema', 'a quien quedó en amarillo se le ofrece Tu Sistema, que abre lo que le falta', siguiente.ticket);
 
 console.log('\n── el que paga El Ascenso de una ──');
 const ascenso: Partial<Profile> = { plan: 'ELNUMERO', plan_comercial: 'negro', servicio_contratado: 'ascenso' };

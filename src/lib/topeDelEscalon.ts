@@ -68,7 +68,7 @@ export type Escalon = 'base' | 'ascenso' | 'instalacion';
  *     `leTocanLasEntregas`.
  */
 export const ESCALONES: Record<Escalon, { precio: string; hasta: string }> = {
-  base: { precio: '$1.000', hasta: 'los 90 días, con tres sesiones' },
+  base: { precio: '$997', hasta: 'los 90 días, con tres sesiones' },
   ascenso: { precio: '$3.000', hasta: 'los 90 días, acompañado' },
   instalacion: { precio: '$6.000', hasta: 'los 90 días, con todo montado' },
 };

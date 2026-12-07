@@ -40,7 +40,8 @@
  * Ascenso. Cada candado ofrece el escalón que lo abre, no el catálogo: elegir
  * entre tres en el momento de pagar es la forma más cara de no decidir.
  *
- *     la entrada ──día 5──▸ La Base $1.000 ──día 12──▸ El Ascenso $3.000
+ *     (hasta el 6 dic 2026) la entrada ──día 5──▸ La Base ──día 12──▸ El Ascenso
+ *     (desde el 6 dic 2026) la entrada ──día 5──▸ Tu Sistema $497, los 90 días
  *
  * ═══ POR QUÉ NO VIVE EN `planes.ts` ═══
  *
@@ -50,18 +51,43 @@
  * cambie un precio, cambia en un solo lugar.
  */
 import { TICKETS, type Ticket } from './cuadroTickets';
+import { NOMBRE_PLAN, PRECIO_FUNDADOR, checkoutUrl } from './planes';
 
 /*
- * El último pilar que abre La Base. P2 termina en el día 12, que es el mismo
- * tope que `ULTIMO_DIA_DE_BASE`. No se importa de allá a propósito: aquel
- * módulo corre en el cron sin imports, y acá hace falta el número del pilar,
- * no el del día.
+ * ═══ 6 DE DICIEMBRE DE 2026: EL CANDADO OFRECE TU SISTEMA ═══
+ *
+ * Javo rehízo la escalera: 97 la entrada, 497 «Tu Sistema» con los 90 días y
+ * toda la app, 997 «La Base» con lo mismo más tres sesiones con él. Así que
+ * el candado del día 6 —y cualquier candado— ofrece el escalón más barato que
+ * lo abre: Tu Sistema. La Base, la mentoría y la instalación suman a Javo,
+ * no más app, y se venden en la llamada.
+ *
+ * Tu Sistema no es un ticket de `cuadroTickets`: no lleva trabajo del equipo
+ * ni sesiones, solo acceso. Por eso su nombre y su precio salen de
+ * `planes.ts`, que es donde se declara el acceso, y no se escriben acá.
  */
-const ULTIMO_PILAR_DE_BASE = 2;
+export type OfertaArmada = {
+  ticket: Ticket | 'sistema';
+  nombre: string;
+  precio: string;
+  boton: string;
+  abre: string;
+  checkout: string;
+  mensaje: string;
+};
 
-/** El escalón que abre ese pilar. */
-export function ofertaParaPilar(pilarNum: number): Ticket {
-  return pilarNum <= ULTIMO_PILAR_DE_BASE ? 'base' : 'ascenso';
+export function laOfertaDeTuSistema(): OfertaArmada {
+  const nombre = NOMBRE_PLAN.verde;
+  const precio = PRECIO_FUNDADOR.verde;
+  return {
+    ticket: 'sistema',
+    nombre,
+    precio,
+    boton: `Abrir ${nombre} · ${precio}`,
+    abre: 'Los 90 días completos y toda la app, a tu ritmo.',
+    checkout: checkoutUrl('verde'),
+    mensaje: `Hola · Quiero abrir ${nombre} (${precio})`,
+  };
 }
 
 /**
@@ -93,7 +119,7 @@ export function textoDelBoton(t: Ticket): string {
 export function queAbreLaOferta(t: Ticket): string {
   /*
    * La Base decía «Tu Camino hasta el día 12». Era verdad en el código y
-   * mentira en la página: el producto que se cobra a 1.000 se llama «La Base
+   * mentira en la página: el producto que se cobraba a 1.000 (hoy 997) se llama «La Base
    * · 90 días con Javo». Este es el cartel del candado del día 5, o sea la
    * primera frase que lee el que está por subir de la entrada a La Base: si
    * una de las dos estaba mal, era esta.
@@ -117,7 +143,7 @@ export function mensajeParaElEquipo(t: Ticket): string {
 }
 
 /** Una oferta armada, que es como la usan las pantallas. */
-export function laOferta(t: Ticket) {
+export function laOferta(t: Ticket): OfertaArmada {
   return {
     ticket: t,
     nombre: TICKETS[t].nombre,
@@ -129,9 +155,13 @@ export function laOferta(t: Ticket) {
   };
 }
 
-/** La oferta que abre ese pilar. */
-export function laOfertaQueSigue(pilarNum: number) {
-  return laOferta(ofertaParaPilar(pilarNum));
+/**
+ * La oferta que abre ese pilar: Tu Sistema, que abre todos. El parámetro se
+ * queda porque las pantallas lo pasan y porque el día que un escalón abra
+ * menos, el corte va acá y no repartido por las pantallas.
+ */
+export function laOfertaQueSigue(_pilarNum: number): OfertaArmada {
+  return laOfertaDeTuSistema();
 }
 
 /**
@@ -143,11 +173,12 @@ export function laOfertaQueSigue(pilarNum: number) {
  * la puerta.
  *
  * Lo que sigue es el escalón que abre el PRIMER pilar que su plan no abría.
- * Para quien venía de los 5 días, P1 era el tope, así que sigue P2 — La Base.
+ * Para quien venía de los 5 días, P1 era el tope, así que sigue P2 — desde
+ * el 6 dic 2026, Tu Sistema ($497), que abre los 90 días.
  * Se calcula, no se escribe: el día que `PILAR_MAX` cambie, esta pantalla
  * cambia con él.
  */
-export function laOfertaTrasElAcceso(pilarMaxDeSuPlan: number) {
+export function laOfertaTrasElAcceso(pilarMaxDeSuPlan: number): OfertaArmada {
   return laOfertaQueSigue(pilarMaxDeSuPlan + 1);
 }
 

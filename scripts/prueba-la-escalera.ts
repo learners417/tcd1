@@ -19,10 +19,16 @@
  * que hay que verificar es que las puntas digan lo mismo, y eso no se prueba
  * llamando a una función.
  *
- * ═══ LA ESCALERA, DECIDIDA POR JAVO EL 12 DE NOVIEMBRE DE 2026 ═══
+ * ═══ LA ESCALERA, DECIDIDA POR JAVO EL 6 DE DICIEMBRE DE 2026 ═══
  *
- *     97   Tu nuevo precio   ·    497   Tu Sistema   ·   1.000  La Base
- *   3.000  la mentoría       ·  6.000   la instalación · 10.000 el mastermind
+ *     97   Tu nuevo precio (días 1 a 5)
+ *    497   Tu Sistema      (los 90 días y toda la app)
+ *    997   La Base         (lo de Tu Sistema + tres sesiones con Javo)
+ *  3.000   la mentoría     ·  6.000  la instalación
+ *
+ * La del 12 de noviembre tenía La Base a 1.000 y el 497 cortado en el pilar 4.
+ * El 997 vuelve, ahora como precio de La Base: lo que no vuelve es el nombre
+ * «El Programa Completo».
  *
  * Correr con: npx tsx scripts/prueba-la-escalera.ts
  */
@@ -59,23 +65,29 @@ ok(/blanco: 'Tu nuevo precio'/.test(planes),
   'la entrada se llama Tu nuevo precio, que es lo que el cliente se lleva');
 ok(/negro: 'La Base'/.test(planes) && /completo: 'La Base'/.test(planes),
   'el escalón de arriba se llama La Base, igual que el producto que se cobra');
-ok(/verde: '\$497', negro: '\$1\.000'/.test(planes),
-  'y sus precios son 497 y 1.000');
+ok(/verde: '\$497', negro: '\$997'/.test(planes),
+  'y sus precios son 497 y 997');
+ok(/verde: 99/.test(planes),
+  'Tu Sistema (497) abre los 90 días: lo decidió Javo el 6 dic');
 
 const tope = soloCodigo(leer('src/lib/topeDelEscalon.ts'));
-ok(/base: \{ precio: '\$1\.000'/.test(tope), 'La Base vale 1.000 también acá');
+ok(/base: \{ precio: '\$997'/.test(tope), 'La Base vale 997 también acá');
 ok(/ascenso: \{ precio: '\$3\.000'/.test(tope), 'la mentoría, 3.000');
 ok(/instalacion: \{ precio: '\$6\.000'/.test(tope),
   'y la instalación 6.000: subió el 12 nov y desde enero de 2027 va a 7.000');
 
 // ── 2 · Lo que abre cada escalón ───────────────────────────────────────────
 console.log('\n══ hasta dónde llega lo que pagó ══');
-ok(/base: \{ precio: '\$1\.000', hasta: 'los 90 días/.test(tope),
+ok(/base: \{ precio: '\$997', hasta: 'los 90 días/.test(tope),
   'La Base abre los 90 días: el producto se llama, textualmente, «90 días con Javo»');
 ok(/negro: 99/.test(planes),
   'y el plan de arriba llega al final del Camino');
 ok(!/if \(dia > ULTIMO_DIA_DE_BASE\) return false;/.test(tope),
   'ninguna puerta corta el Camino por escalón: lo que los separa es cuánto Javo tiene adentro');
+
+const pago = soloCodigo(leer('api/_lib/loQueAbreElPago.ts'));
+ok(/base: 'negro'/.test(pago),
+  'y el cobro de La Base abre los 90 días: antes dejaba una pared en el día 13');
 
 // ── 3 · Los nombres viejos no vuelven ──────────────────────────────────────
 console.log('\n══ los que se fueron ══');
@@ -98,8 +110,8 @@ const VIEJOS: Array<[RegExp, string]> = [
   [/Semana Blanca/, '«Semana Blanca»'],
   [/Los 5 días|Los cinco días/, '«Los 5 días»'],
   [/El Programa Completo/, '«El Programa Completo»'],
-  [/\$997|\b997 USD\b/, 'el precio 997'],
   [/'\$5\.000'/, 'el precio 5.000'],
+  [/'\$1\.000'/, 'el precio 1.000 de La Base'],
 ];
 
 for (const [rx, nombre] of VIEJOS) {
