@@ -45,7 +45,7 @@ linea(TODOS.every((t) => TICKETS[t].criterio.length > 40),
   'cada escalón tiene su criterio escrito, no solo un precio');
 linea(TODOS.every((t) => TICKETS[t].incluye.length > 40),
   'y dice qué incluye, como se le dijo al cliente');
-linea(TICKETS.base.precio === 1000 && TICKETS.ascenso.precio === 3000
+linea(TICKETS.base.precio === LO_QUE_VENDE.base.hoy && TICKETS.ascenso.precio === 3000
    && TICKETS.instalacion.precio === LO_QUE_VENDE.instalacion.hoy,
   `los precios son los que se venden: ${LO_QUE_VENDE.base.hoy.toLocaleString('es-AR')} · ${
      LO_QUE_VENDE.ascenso.hoy.toLocaleString('es-AR')} · ${

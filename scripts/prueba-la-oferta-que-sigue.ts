@@ -22,47 +22,35 @@
  *      instalación contratada.
  */
 import {
-  ofertaParaPilar, precioDe, textoDelBoton, queAbreLaOferta,
+  precioDe, textoDelBoton, queAbreLaOferta, laOfertaDeTuSistema,
   laOferta, laOfertaQueSigue, laOfertaTrasElAcceso, ofertaReservada,
 } from '../src/lib/laOfertaQueSigue';
 import { TICKETS } from '../src/lib/cuadroTickets';
 import { LO_QUE_VENDE } from './prueba-los-precios-tienen-fecha';
-import { PILAR_MAX } from '../src/lib/planes';
-import { ULTIMO_DIA_DE_BASE } from '../src/lib/topeDelEscalon';
+import { PILAR_MAX, NOMBRE_PLAN, PRECIO_FUNDADOR } from '../src/lib/planes';
 
 let fallas = 0;
 const ok = (c: boolean, m: string, d = '') => { console.log(`${c ? '✓' : '✗'} ${m}${c || !d ? '' : ' — ' + d}`); if (!c) fallas++; };
 
-console.log('\n── el escalón que abre cada pilar ──');
-ok(ofertaParaPilar(0) === 'base', 'P0 lo abre La Base');
-ok(ofertaParaPilar(2) === 'base', 'P2 —el tope de La Base— lo abre La Base');
-ok(ofertaParaPilar(3) === 'ascenso', 'P3 ya pide El Ascenso');
-ok(ofertaParaPilar(10) === 'ascenso', 'y P10 también');
-// La Instalación no es un escalón de acceso: abre lo mismo que El Ascenso y
-// cambia quién lo monta. Ningún candado la ofrece.
-ok(![0, 1, 2, 3, 5, 10].some((p) => ofertaParaPilar(p) === 'instalacion'),
-  'ningún candado ofrece La Instalación');
-
-console.log('\n── el corte coincide con el tope del escalón ──');
+console.log('\n── el candado ofrece Tu Sistema (6 dic 2026) ──');
 /*
- * El tope de La Base es el día 12 y vive en `topeDelEscalon`. El pilar donde
- * cambia la oferta tiene que caer exactamente ahí: si un día el tope se mueve
- * y esta prueba sigue verde, el candado del día 13 estaría vendiendo La Base
- * para un tramo que La Base no abre.
+ * Javo rehízo la escalera el 6 de diciembre: 497 «Tu Sistema» abre los 90
+ * días y toda la app, y La Base (997) suma tres sesiones con él. Así que
+ * cualquier candado ofrece el escalón más barato que lo abre: Tu Sistema.
+ * La Base, la mentoría y la instalación suman a Javo y se venden en la
+ * llamada, no en un candado.
  */
-const MAPA_PILAR_DIA: Record<number, [number, number]> = {
-  0: [1, 1], 1: [2, 5], 2: [6, 12], 3: [13, 16], 4: [17, 19],
-};
-const ultimoDiaDeBase = MAPA_PILAR_DIA[2][1];
-ok(ultimoDiaDeBase === ULTIMO_DIA_DE_BASE,
-  `el último pilar de La Base cierra el día ${ULTIMO_DIA_DE_BASE}`, String(ultimoDiaDeBase));
-const primerPilarDeAscenso = Object.entries(MAPA_PILAR_DIA)
-  .find(([p]) => ofertaParaPilar(Number(p)) === 'ascenso');
-ok(primerPilarDeAscenso?.[1][0] === ULTIMO_DIA_DE_BASE + 1,
-  'El Ascenso empieza el día siguiente al tope de La Base', String(primerPilarDeAscenso?.[1][0]));
+const sistema = laOfertaDeTuSistema();
+ok(sistema.nombre === NOMBRE_PLAN.verde && sistema.nombre === 'Tu Sistema', 'se llama Tu Sistema', sistema.nombre);
+ok(sistema.precio === PRECIO_FUNDADOR.verde && sistema.precio === '$497', 'y vale $497', sistema.precio);
+ok(PILAR_MAX.verde >= PILAR_MAX.negro, 'y abre lo mismo que el plan de arriba: los 90 días');
+ok([0, 1, 2, 3, 5, 10].every((p) => laOfertaQueSigue(p).ticket === 'sistema'),
+  'todos los candados ofrecen Tu Sistema');
+ok(sistema.abre.includes('90 días'), 'y le dice que abre los 90 días');
+ok(sistema.boton.includes('Tu Sistema') && sistema.boton.includes('$497'), 'el botón dice qué y cuánto');
 
 console.log('\n── los precios salen del cuadro de tickets ──');
-ok(precioDe('base') === '$1.000', 'La Base dice $1.000', precioDe('base'));
+ok(precioDe('base') === `$${LO_QUE_VENDE.base.hoy.toLocaleString('es-AR')}`, 'La Base dice lo que vende', precioDe('base'));
 ok(precioDe('ascenso') === '$3.000', 'El Ascenso dice $3.000', precioDe('ascenso'));
 /*
  * El precio NO se clava acá.
@@ -80,7 +68,7 @@ ok(precioDe('instalacion') === `$${LO_QUE_VENDE.instalacion.hoy.toLocaleString('
    `La Instalación dice $${LO_QUE_VENDE.instalacion.hoy.toLocaleString('es-AR')}`,
    precioDe('instalacion'));
 // Con punto de miles y sin decimales: «$1000» o «$1,000» no se leen como precio.
-ok(/^\$\d\.\d{3}$/.test(precioDe('base')), 'el miles va con punto, no con coma');
+ok(/^\$\d\.\d{3}$/.test(precioDe('ascenso')), 'el miles va con punto, no con coma');
 (['base', 'ascenso', 'instalacion'] as const).forEach((t) => {
   ok(precioDe(t) === `$${TICKETS[t].precio.toLocaleString('es-AR')}`,
     `el precio de ${TICKETS[t].nombre} no está escrito a mano`);
@@ -89,7 +77,9 @@ ok(/^\$\d\.\d{3}$/.test(precioDe('base')), 'el miles va con punto, no con coma')
 });
 
 console.log('\n── ningún nombre ni precio de la escalera vieja ──');
-const VIEJO = ['Tu Sistema', 'Programa Completo', 'Tu Base', '$497', '$997', '$147',
+// 'Tu Sistema' y '$497' volvieron el 6 dic 2026 como su propia oferta, no
+// como nombre de un ticket: acá se mira que ningún TICKET los use.
+const VIEJO = ['Tu Sistema', 'Programa Completo', 'Tu Base', '$497', '$147', '$1.000',
   'blanco', 'amarillo', 'verde', 'negro'];
 const todoElCopy = (['base', 'ascenso', 'instalacion'] as const).flatMap((t) => [
   TICKETS[t].nombre, precioDe(t), textoDelBoton(t), queAbreLaOferta(t), laOferta(t).mensaje,
@@ -100,25 +90,20 @@ console.log('\n── un escalón por vez, nunca el catálogo ──');
 const oferta = laOfertaQueSigue(2);
 const cuantosNombres = (['base', 'ascenso', 'instalacion'] as const)
   .filter((t) => `${oferta.nombre} ${oferta.boton} ${oferta.abre}`.includes(TICKETS[t].nombre)).length;
-ok(cuantosNombres === 1, 'la oferta nombra un solo escalón', String(cuantosNombres));
+ok(cuantosNombres === 0, 'la oferta del candado nombra solo Tu Sistema', String(cuantosNombres));
 ok(queAbreLaOferta('ascenso') !== queAbreLaOferta('instalacion'),
   'La Instalación no se vende con la frase de El Ascenso');
 
 console.log('\n── el vencimiento del acceso ──');
 /*
- * El que pagó los $27 tiene abierto hasta P1 (`PILAR_MAX.blanco`). Cuando se
- * le cierra el acceso, lo que sigue es el escalón que abre P2: La Base.
+ * El que pagó la entrada tiene abierto hasta P1 (`PILAR_MAX.blanco`). Cuando
+ * se le cierra el acceso, lo que sigue es Tu Sistema, que abre el resto.
  */
 const trasLosCincoDias = laOfertaTrasElAcceso(PILAR_MAX.blanco);
-ok(trasLosCincoDias.ticket === 'base', 'tras los 5 días sigue La Base', trasLosCincoDias.ticket);
-// Quien ya tiene abierto hasta P2 consumió La Base entera: lo que sigue es
-// El Ascenso, no venderle de nuevo lo que ya vio.
-ok(laOfertaTrasElAcceso(PILAR_MAX.amarillo).ticket === 'ascenso',
-  'a quien llegó al tope de La Base le sigue El Ascenso');
-ok(laOfertaTrasElAcceso(PILAR_MAX.verde).ticket === 'ascenso',
-  'y al del tramo intermedio también');
-ok(trasLosCincoDias.abre.includes(String(ULTIMO_DIA_DE_BASE)),
-  `le dice hasta qué día abre (${ULTIMO_DIA_DE_BASE})`);
+ok(trasLosCincoDias.ticket === 'sistema', 'tras los 5 días sigue Tu Sistema', trasLosCincoDias.ticket);
+ok(laOfertaTrasElAcceso(PILAR_MAX.amarillo).ticket === 'sistema',
+  'y al cliente antiguo de Tu Base también');
+ok(trasLosCincoDias.abre.includes('90 días'), 'le dice que abre los 90 días');
 
 console.log('\n── la reserva vieja no se traduce ──');
 ok(ofertaReservada('base') === 'base', 'una reserva de hoy se respeta');
@@ -142,6 +127,9 @@ console.log('\n── el candado nunca queda sin salida ──');
   ok((o.checkout || o.mensaje).length > 0, `${TICKETS[t].nombre} tiene a dónde ir sin link de pago`);
   ok(o.mensaje.includes(TICKETS[t].nombre), `y el mensaje al equipo dice qué quiere abrir`);
 });
+
+ok((sistema.checkout || sistema.mensaje).length > 0, 'Tu Sistema tiene a dónde ir sin link de pago');
+ok(sistema.mensaje.includes('Tu Sistema'), 'y el mensaje dice qué quiere abrir');
 
 console.log(fallas === 0 ? '\n✓ la escalera que ve el cliente es la de hoy\n' : `\n✗ ${fallas} fallas\n`);
 process.exit(fallas === 0 ? 0 : 1);

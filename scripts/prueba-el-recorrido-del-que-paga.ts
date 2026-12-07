@@ -469,20 +469,20 @@ const LENTES: Lente[] = [
     },
   },
 
-  /* ── 6 · Paga La Base y se le abre hasta el día 12 ──
+  /* ── 6 · Paga La Base y se le abren los 90 días (6 dic 2026; antes, hasta el 12) ──
    *
    * El eslabón que `prueba-sube-de-escalon.ts` replicaba a mano. Acá lo
    * escribe el webhook de verdad y se lee con `planDe`.
    */
   {
-    nombre: 'paga La Base y el pilar 2 se le abre',
+    nombre: 'paga La Base y se le abren los 90 días',
     mira: async () => {
       desdeCero();
       await cobraLaEntrada(EMAIL);
       await cobra(EMAIL, 'base');
       const f = fichaDe(EMAIL);
-      return planDe(f) === 'amarillo' && !enElTramoDelNumero(f)
-        && planPermitePilar(planDe(f), 2) && !planPermitePilar(planDe(f), 3)
+      return planDe(f) === 'negro' && !enElTramoDelNumero(f)
+        && planPermitePilar(planDe(f), 2) && planPermitePilar(planDe(f), PILAR_MAX.negro)
         && servicioDe(f.servicio_contratado) === 'base'
         && diasRestantes(f) === null;
     },
@@ -490,7 +490,7 @@ const LENTES: Lente[] = [
       desdeCero();
       await cobraLaEntrada(EMAIL);
       const f = fichaDe(EMAIL);   // sin pagar: no se le puede haber abierto nada
-      return planDe(f) === 'amarillo' && planPermitePilar(planDe(f), 2);
+      return planDe(f) === 'negro' && planPermitePilar(planDe(f), 2);
     },
   },
 
@@ -641,8 +641,8 @@ const LENTES: Lente[] = [
   /* ── 12 · Subir sí sube ──
    *
    * El resguardo de las dos lentes anteriores no puede trabar el camino para
-   * el que va: entrada → La Base → El Ascenso, cada escalón abriendo el
-   * siguiente.
+   * el que va: entrada → La Base → El Ascenso. Desde el 6 dic 2026 La Base
+   * ya abre los 90 días, así que lo que El Ascenso suma es el servicio.
    */
   {
     nombre: 'subir escalón por escalón sigue abriendo lo que se compra',
@@ -651,8 +651,8 @@ const LENTES: Lente[] = [
       await cobraLaEntrada(EMAIL);
       if (!planPermitePilar(planDe(fichaDe(EMAIL)), 1)) return false;
       await cobra(EMAIL, 'base');
-      if (!planPermitePilar(planDe(fichaDe(EMAIL)), 2)) return false;
-      if (planPermitePilar(planDe(fichaDe(EMAIL)), 3)) return false;
+      if (!planPermitePilar(planDe(fichaDe(EMAIL)), 10)) return false;
+      if (servicioDe(fichaDe(EMAIL).servicio_contratado) !== 'base') return false;
       await cobra(EMAIL, 'ascenso');
       const f = fichaDe(EMAIL);
       return planPermitePilar(planDe(f), 10) && servicioDe(f.servicio_contratado) === 'ascenso';
@@ -661,37 +661,36 @@ const LENTES: Lente[] = [
       desdeCero();
       await cobraLaEntrada(EMAIL);
       await cobra(EMAIL, 'base');
-      const f = fichaDe(EMAIL);   // sin pagar El Ascenso, el pilar 10 no se abre
+      const f = fichaDe(EMAIL);   // sin pagar El Ascenso, el servicio sigue en La Base
       return planPermitePilar(planDe(f), 10) && servicioDe(f.servicio_contratado) === 'ascenso';
     },
   },
 
   /* ── 13 · Lo que se le ofrece en el día 5 es lo que después le abre ──
    *
-   * La pantalla del candado ofrece La Base. Si el webhook del producto «base»
-   * abriera otro tramo, el cliente pagaría una cosa y recibiría otra. Las dos
-   * mitades se miden juntas, que es lo que ninguna prueba hacía.
+   * La pantalla del candado ofrece Tu Sistema (6 dic 2026). Si el cobro de
+   * Tu Sistema —plan 'verde'— abriera otro tramo, el cliente pagaría una
+   * cosa y recibiría otra. Las dos mitades se miden juntas.
    */
   {
     nombre: 'lo que el día 5 le ofrece es exactamente lo que el pago le abre',
     mira: async () => {
       desdeCero();
       const oferta = laOfertaTrasElAcceso(PILAR_MAX.blanco);
-      if (oferta.ticket !== 'base') return false;
+      if (oferta.ticket !== 'sistema') return false;
       await cobraLaEntrada(EMAIL);
-      await cobra(EMAIL, oferta.ticket);
+      await cobra(EMAIL, 'verde');
       const f = fichaDe(EMAIL);
-      return servicioDe(f.servicio_contratado) === oferta.ticket
+      return planDe(f) === 'verde'
         && oferta.abre.includes('90 días')
-        && entraEnElEscalon(90, 5, f.servicio_contratado, f.servicio_marcado_el);
+        && planPermitePilar(planDe(f), PILAR_MAX.negro);
     },
     conSuFallo: async () => {
       desdeCero();
-      const oferta = laOfertaTrasElAcceso(PILAR_MAX.blanco);
       await cobraLaEntrada(EMAIL);
-      await cobra(EMAIL, 'ascenso');        // le abre otra cosa que la ofrecida
+      await cobra(EMAIL, 'amarillo');       // le abre otra cosa que la ofrecida
       const f = fichaDe(EMAIL);
-      return servicioDe(f.servicio_contratado) === oferta.ticket;
+      return planDe(f) === 'verde' && planPermitePilar(planDe(f), PILAR_MAX.negro);
     },
   },
 
@@ -733,12 +732,12 @@ const LENTES: Lente[] = [
       desdeCero();
       await cobraLaEntrada(EMAIL);
       const r = await cobra('  Dra.Perez@Mail.com ', 'base');
-      return r.body.ok === true && planDe(fichaDe(EMAIL)) === 'amarillo';
+      return r.body.ok === true && planDe(fichaDe(EMAIL)) === 'negro';
     },
     conSuFallo: async () => {
       desdeCero();
       await cobraLaEntrada(EMAIL);
-      return planDe(fichaDe(EMAIL)) === 'amarillo';   // sin cobro, no se abrió
+      return planDe(fichaDe(EMAIL)) === 'negro';   // sin cobro, no se abrió
     },
   },
 
@@ -842,14 +841,14 @@ const LENTES: Lente[] = [
 
   /* ── 20 · La Base por la ruta del alta ── */
   {
-    nombre: 'el que paga La Base por el alta queda en amarillo, con su escalón sellado',
+    nombre: 'el que paga La Base por el alta queda con los 90 días, con su escalón sellado',
     mira: async () => {
       desdeCero();
       const r = await cobraElEscalonPorElAlta(EMAIL, 'base');
       const f = fichaDe(EMAIL);
       return r.code === 200
-        && planDe(f) === 'amarillo'
-        && planPermitePilar(planDe(f), 2)
+        && planDe(f) === 'negro'
+        && planPermitePilar(planDe(f), PILAR_MAX.negro)
         && servicioDe(f.servicio_contratado) === 'base'
         && Boolean(f.servicio_marcado_el)
         && diasRestantes(f) === null;            // un plan pago no vence
@@ -859,7 +858,7 @@ const LENTES: Lente[] = [
       desdeCero();
       await altaIgnorandoElPlan(EMAIL);
       const f = fichaDe(EMAIL);
-      return planDe(f) === 'amarillo' && Boolean(f.servicio_marcado_el);
+      return planDe(f) === 'negro' && Boolean(f.servicio_marcado_el);
     },
   },
 

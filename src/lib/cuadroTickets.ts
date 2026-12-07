@@ -91,10 +91,12 @@ export interface DefinicionTicket {
 export const TICKETS: Record<Ticket, DefinicionTicket> = {
   base: {
     id: 'base', nombre: 'La Base',
-    precios: [{ precio: 1000 }],
+    // 6 dic 2026: La Base pasa a 997 y es «lo de Tu Sistema más tres sesiones
+    // con Javo». El 997 y el 1.000 ya eran el mismo producto; queda el 997.
+    precios: [{ precio: 997 }],
     get precio() { return precioVigente(this.precios); },
     quienInstala: 'el cliente, con los tutoriales',
-    incluye: 'Los cuatro manuales, su plan de 90 días escrito, tres sesiones uno a uno (una por mes) y la app.',
+    incluye: 'Lo mismo que Tu Sistema —los 90 días y toda la app— y tres sesiones uno a uno con Javo.',
     criterio: 'Todo lo técnico lo hace él con el paso a paso adentro de la app. Si algo necesita que una persona se lo explique, es una pantalla mal hecha.',
   },
   ascenso: {

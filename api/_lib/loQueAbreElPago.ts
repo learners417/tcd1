@@ -64,12 +64,18 @@ export type Ticket = (typeof TICKETS_VALIDOS)[number];
  * deducir una de la otra. Si esto no lo escribiera el pago, lo tendría que
  * marcar una persona a mano en el Admin, y entonces la venta no es automática.
  *
- * El tope de acceso de cada oferta coincide con `topeDelEscalon`: La Base
- * llega al día 12, que es el pilar 2 ('amarillo'); El Ascenso y La Instalación
- * abren los 90 días ('negro') y se diferencian en quién monta, no en qué ve.
+ * El tope de acceso de cada oferta coincide con `topeDelEscalon`: las tres
+ * abren los 90 días ('negro') y se diferencian en cuánto Javo hay adentro y
+ * en quién monta, no en qué ve.
  */
 export const LO_QUE_ABRE: Record<Ticket, PlanComercial> = {
-  base: 'amarillo',
+  /*
+   * 6 dic 2026: La Base (997) abre los 90 días. Estaba en 'amarillo' —hasta
+   * el día 12— desde antes de que `topeDelEscalon` dijera que los tres
+   * escalones abren el Camino entero; el alta automática de La Base dejaba
+   * al cliente con una pared en el día 13.
+   */
+  base: 'negro',
   ascenso: 'negro',
   instalacion: 'negro',
 };
@@ -181,7 +187,17 @@ export function cambiosDelPago(
   const { plan, ticket } = pagado;
   const cambios: Record<string, unknown> = {};
 
-  const leMueveElAcceso = noEsUnaBaja(ALTURA_DEL_ACCESO, plan, ficha?.plan_comercial);
+  /*
+   * 6 dic 2026: La Base pasó a abrir los 90 días ('negro'), la misma altura
+   * que el cliente clásico ('completo'). Antes la regla de la baja la dejaba
+   * afuera sola, porque abría hasta el día 12; ahora un cobro de La Base sobre
+   * un clásico reescribiría su ficha sin abrirle nada nuevo. Se mantiene lo de
+   * antes: La Base no toca a un clásico. Las sesiones con Javo no dependen de
+   * esta columna, y El Ascenso y La Instalación siguen sellándose como siempre.
+   */
+  const esLaBaseSobreUnClasico = ticket === 'base' && ficha?.plan_comercial === 'completo';
+  const leMueveElAcceso = !esLaBaseSobreUnClasico
+    && noEsUnaBaja(ALTURA_DEL_ACCESO, plan, ficha?.plan_comercial);
   if (leMueveElAcceso) {
     cambios.plan_comercial = plan;
     cambios.acceso_hasta = accesoHasta(plan as EscalonDeAcceso, ahora);
