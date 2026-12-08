@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Check, Loader2, Plus, Minus } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, Check, Loader2, Moon, Smartphone, Utensils, Footprints, Wind, Droplets } from 'lucide-react';
 import {
   AREAS, DIAS_MAXIMOS, DIAS_MINIMOS, MOVIDAS_MAXIMAS,
   abreLaSesionUno, diasHechos, faltaEnLaAntesala, movidasValidas,
@@ -24,6 +24,11 @@ import {
  * importa es cuántas noches faltan, no qué parte del total representan.
  */
 
+const ICONOS: Record<string, typeof Moon> = {
+  sueno: Moon, pantallas: Smartphone, alimentacion: Utensils,
+  movimiento: Footprints, silencio: Wind, agua: Droplets,
+};
+
 interface Props {
   antesala: Antesala;
   /** Guarda y resuelve cuando quedó escrito. La pantalla no asume que salió. */
@@ -35,6 +40,7 @@ interface Props {
 
 export default function LaAntesala({ antesala, onGuardar, onAbrirCamino, nombre }: Props) {
   const [borrador, setBorrador] = useState<Movida[]>(antesala.protocolo ?? []);
+  const [paso, setPaso] = useState(0);
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -42,11 +48,6 @@ export default function LaAntesala({ antesala, onGuardar, onAbrirCamino, nombre 
   const hechos = diasHechos(antesala);
   const abierto = abreLaSesionUno(antesala);
   const puedeHoy = sePuedeTildar(antesala);
-
-  const elegidas = useMemo(
-    () => new Set(borrador.map((m) => m.area)),
-    [borrador],
-  );
 
   const alternar = (area: string) => {
     setBorrador((prev) =>
@@ -75,87 +76,161 @@ export default function LaAntesala({ antesala, onGuardar, onAbrirCamino, nombre 
 
   const listoElBorrador = protocoloListo({ protocolo: borrador });
 
-  // ── Mientras lo diseña ──────────────────────────────────────────────
+  // ── Mientras lo diseña: pantallas cortas, una idea por pantalla ─────
   if (!enMarcha) {
+    const nAreas = AREAS.length;
+    const total = nAreas + 2; // portada + áreas + sello
+    const esPortada = paso === 0;
+    const esSello = paso === total - 1;
+    const area = !esPortada && !esSello ? AREAS[paso - 1] : null;
+    const mia = area ? borrador.find((m) => m.area === area.id) : undefined;
+    const puesta = !!mia;
+    const lleno = borrador.length >= MOVIDAS_MAXIMAS;
+    const Icono = area ? ICONOS[area.id] ?? Moon : Moon;
+    const sigue = () => setPaso((p) => Math.min(p + 1, total - 1));
+    const vuelve = () => setPaso((p) => Math.max(p - 1, 0));
+
     return (
-      <section className="card-panel p-6 border border-gold/30">
-        <p className="text-[15px] font-bold uppercase tracking-[0.2em] text-gold">
-          Antes de tu sesión 1
-        </p>
-        <h2 className="mt-2 text-[28px] leading-tight text-cream"
-          style={{ fontFamily: 'var(--font-display)' }}>
-          {nombre ? `${nombre}, tus ` : 'Tus '}cinco a siete días de descanso
-        </h2>
-        <p className="mt-3 text-[17px] leading-relaxed text-cream/70">
-          Tu Camino empieza con una sesión que te va a pedir cabeza: tus números,
-          tu hora real, tu pacto. Antes de eso hay cinco días que no construyen
-          nada. Solo descansan.
-        </p>
-        <p className="mt-3 text-[17px] leading-relaxed text-cream/70">
-          Lo diseñas tú. Elige de tres a cinco movidas y escribe qué vas a hacer
-          en cada una, con una hora o un número. Nadie te va a decir qué comer ni
-          a qué hora levantarte: si no es tuyo, lo dejas el miércoles.
-        </p>
-
-        <div className="mt-6 flex flex-col gap-3">
-          {AREAS.map((a) => {
-            const puesta = elegidas.has(a.id);
-            const mia = borrador.find((m) => m.area === a.id);
-            const tope = !puesta && borrador.length >= MOVIDAS_MAXIMAS;
-            return (
-              <div key={a.id}
-                className={`rounded-2xl p-4 border transition-colors ${
-                  puesta ? 'elegido' : 'border-cream/10'
-                }`}>
-                <button type="button" onClick={() => alternar(a.id)} disabled={tope}
-                  className="w-full flex items-start justify-between gap-3 text-left disabled:opacity-40">
-                  <span className="min-w-0">
-                    <span className="block text-[20px] text-cream"
-                      style={{ fontFamily: 'var(--font-display)' }}>{a.nombre}</span>
-                    <span className="block mt-0.5 text-[15px] text-cream/60">{a.pregunta}</span>
-                  </span>
-                  <span className={`shrink-0 w-9 h-9 rounded-full grid place-items-center border ${
-                    puesta ? 'elegido-etiqueta' : 'border-cream/20 text-cream/50'
-                  }`} aria-hidden>
-                    {puesta ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                  </span>
-                </button>
-
-                {puesta && (
-                  <div className="mt-3">
-                    <textarea
-                      value={mia?.loQueHago ?? ''}
-                      onChange={(e) => escribir(a.id, e.target.value)}
-                      rows={2}
-                      placeholder={a.ejemplo}
-                      className="w-full rounded-xl bg-black/20 border border-cream/15 p-3
-                        text-[17px] text-cream placeholder:text-cream/35
-                        focus:border-gold/50 focus:outline-none resize-none"
-                    />
-                  </div>
-                )}
-              </div>
-            );
-          })}
+      <section className="card-panel p-6 border border-gold/30 overflow-hidden">
+        {/* El hilo de oro: un punto por pantalla, el actual crece. */}
+        <div className="flex items-center gap-1.5" role="img"
+          aria-label={`Pantalla ${paso + 1} de ${total}`}>
+          {Array.from({ length: total }, (_, i) => (
+            <span key={i}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                i === paso ? 'w-8 bg-gold' : i < paso ? 'w-3 bg-gold/70' : 'w-3 bg-cream/15'
+              }`} />
+          ))}
         </div>
 
-        <p className="mt-5 text-[17px] text-cream/65">
-          {listoElBorrador
-            ? `Elegiste ${movidasValidas({ protocolo: borrador }).length}. Con eso arrancas.`
-            : faltaEnLaAntesala({ protocolo: borrador })}
-        </p>
+        <div key={paso} className="fade-rise mt-8 min-h-[260px] flex flex-col">
+          {esPortada && (
+            <>
+              <Moon className="w-10 h-10 text-gold flota" aria-hidden />
+              <p className="mt-5 text-[15px] font-bold uppercase tracking-[0.2em] text-gold">
+                Antes de tu sesión 1
+              </p>
+              <h2 className="mt-2 text-[34px] leading-[1.1] text-cream"
+                style={{ fontFamily: 'var(--font-display)' }}>
+                {nombre ? `${nombre}, ` : ''}cinco días que no construyen nada.
+              </h2>
+              <p className="mt-4 text-[22px] text-gold"
+                style={{ fontFamily: 'var(--font-display)' }}>
+                Solo descansan.
+              </p>
+              <p className="mt-6 text-[17px] text-cream/65">
+                Eliges de 3 a 5 movidas. Son tuyas. 6 pantallas, un minuto.
+              </p>
+            </>
+          )}
+
+          {area && (
+            <>
+              <span className="w-14 h-14 rounded-full grid place-items-center border border-gold/40 text-gold">
+                <Icono className="w-7 h-7" aria-hidden />
+              </span>
+              <p className="mt-5 text-[15px] font-bold uppercase tracking-[0.2em] text-cream/50">
+                {paso} de {nAreas}
+              </p>
+              <h2 className="mt-1 text-[32px] leading-[1.1] text-cream"
+                style={{ fontFamily: 'var(--font-display)' }}>
+                {area.nombre}
+              </h2>
+              <p className="mt-3 text-[20px] text-cream/75">{area.pregunta}</p>
+
+              {puesta ? (
+                <textarea
+                  autoFocus
+                  value={mia?.loQueHago ?? ''}
+                  onChange={(e) => escribir(area.id, e.target.value)}
+                  rows={3}
+                  placeholder={area.ejemplo}
+                  className="mt-5 w-full rounded-xl bg-black/20 border border-cream/15 p-3
+                    text-[17px] text-cream placeholder:text-cream/35
+                    focus:border-gold/50 focus:outline-none resize-none"
+                />
+              ) : (
+                <div className="mt-6 flex gap-3">
+                  <button type="button" disabled={lleno}
+                    onClick={() => alternar(area.id)}
+                    className="flex-1 rounded-full px-5 py-3.5 text-[18px] font-semibold
+                      border border-gold/60 text-cream hover:bg-gold/10 transition-colors
+                      disabled:opacity-40">
+                    La sumo
+                  </button>
+                  <button type="button" onClick={sigue}
+                    className="flex-1 rounded-full px-5 py-3.5 text-[18px]
+                      border border-cream/20 text-cream/70 hover:bg-cream/5 transition-colors">
+                    Hoy no
+                  </button>
+                </div>
+              )}
+              {lleno && !puesta && (
+                <p className="mt-3 text-[15px] text-cream/55">Ya tienes cinco. Es el tope.</p>
+              )}
+            </>
+          )}
+
+          {esSello && (
+            <>
+              <p className="text-[15px] font-bold uppercase tracking-[0.2em] text-gold">
+                Tu protocolo
+              </p>
+              <ul className="mt-4 flex flex-col gap-2.5">
+                {movidasValidas({ protocolo: borrador }).map((m) => (
+                  <li key={m.area} className="flex items-start gap-2.5 text-[17px] text-cream/85">
+                    <Check className="w-5 h-5 text-gold shrink-0 mt-0.5" aria-hidden />
+                    <span className="min-w-0">{m.loQueHago}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-[17px] text-cream/65">
+                {listoElBorrador
+                  ? `Elegiste ${movidasValidas({ protocolo: borrador }).length}. Con eso arrancas.`
+                  : faltaEnLaAntesala({ protocolo: borrador })}
+              </p>
+              {listoElBorrador && (
+                <span className="estampa mt-5 self-start rounded-full border-2 border-gold text-gold
+                  px-4 py-1.5 text-[15px] font-bold uppercase tracking-[0.2em] -rotate-6">
+                  Tuyo
+                </span>
+              )}
+            </>
+          )}
+        </div>
 
         {error && <p className="mt-3 text-[17px] text-danger">{error}</p>}
 
-        <button type="button"
-          disabled={!listoElBorrador || guardando}
-          onClick={() => guardar({ ...antesala, protocolo: borrador })}
-          className="mt-4 w-full rounded-full px-6 py-4 text-[19px] font-semibold
-            border border-gold/60 text-cream disabled:opacity-40
-            hover:bg-gold/10 transition-colors inline-flex items-center justify-center gap-2">
-          {guardando && <Loader2 className="w-5 h-5 animate-spin" />}
-          Sellar mi protocolo y empezar
-        </button>
+        <div className="mt-6 flex items-center gap-3">
+          {paso > 0 && (
+            <button type="button" onClick={vuelve} aria-label="Volver"
+              className="w-12 h-12 rounded-full border border-cream/20 text-cream/70
+                grid place-items-center hover:bg-cream/5 transition-colors">
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+          )}
+          {esSello ? (
+            <button type="button"
+              disabled={!listoElBorrador || guardando}
+              onClick={() => guardar({ ...antesala, protocolo: borrador })}
+              className="flex-1 rounded-full px-6 py-4 text-[19px] font-semibold
+                border border-gold/60 text-cream disabled:opacity-40
+                hover:bg-gold/10 transition-colors inline-flex items-center justify-center gap-2">
+              {guardando && <Loader2 className="w-5 h-5 animate-spin" />}
+              Sellar y empezar
+            </button>
+          ) : (
+            (esPortada || puesta) && (
+              <button type="button" onClick={sigue}
+                disabled={puesta && !(mia?.loQueHago ?? '').trim()}
+                className="flex-1 rounded-full px-6 py-4 text-[19px] font-semibold
+                  border border-gold/60 text-cream disabled:opacity-40
+                  hover:bg-gold/10 transition-colors">
+                {esPortada ? 'Empezar' : 'Sigue'}
+              </button>
+            )
+          )}
+        </div>
       </section>
     );
   }

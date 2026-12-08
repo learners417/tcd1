@@ -1120,7 +1120,10 @@ html { font-variant-numeric: lining-nums; }
    «reducir movimiento» del sistema. Estado en 120 ms. */
 @keyframes flota { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 .flota { animation: flota 7s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .flota, .fade-rise { animation: none !important; } }
+/* El sello cae con resorte, como en las landings (manual de marca v3). */
+@keyframes estampa { 0% { transform: scale(2.2) rotate(-14deg); opacity: 0; } 60% { transform: scale(0.94) rotate(-6deg); opacity: 1; } 100% { transform: scale(1) rotate(-6deg); opacity: 1; } }
+.estampa { animation: estampa 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both; }
+@media (prefers-reduced-motion: reduce) { .flota, .fade-rise, .estampa { animation: none !important; } }
 :root #root .animate-pulse { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   :root #root *,
