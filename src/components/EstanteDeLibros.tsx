@@ -26,7 +26,7 @@
  */
 import { ArrowUpRight } from 'lucide-react';
 import { estante, faltanDelSur } from '../lib/libros';
-import TapaDeLibro from './TapaDeLibro';
+import TapaDeLibro, { tieneTapaImpresa } from './TapaDeLibro';
 
 export default function EstanteDeLibros() {
   const libros = estante();
@@ -53,7 +53,8 @@ export default function EstanteDeLibros() {
                 ya lleva el título completo, y repetirlo debajo era leer dos
                 veces lo mismo a dos centímetros.
               */}
-              {l.rol === 'coleccion' && (
+              {/* Con la tapa impresa el título ya está en la tapa: el pie sobra. */}
+              {l.rol === 'coleccion' && !tieneTapaImpresa(l.id) && (
                 <p className="mt-2 text-[17px] leading-tight text-cream">{l.titulo}</p>
               )}
               {/*
