@@ -7,6 +7,7 @@
 import React from 'react';
 import { Lock } from 'lucide-react';
 import { waLink } from '../lib/planes';
+import { laOfertaDeTuSistema } from '../lib/laOfertaQueSigue';
 import { PIEZAS_ADN, estadoPieza, planLimitado } from '../lib/adnPiezas';
 import { VOC } from '../lib/vocabulario';
 import { claveDelDia } from '../lib/roadmapSeed';
@@ -21,6 +22,9 @@ export default function GraduacionSemanaBlanca() {
   const suyas = PIEZAS_ADN.filter((p) => p.pilar <= 1);
   const faltan = PIEZAS_ADN.filter((p) => p.pilar > 1);
   const selladas = suyas.filter((p) => estadoPieza(p).sellada);
+  // La puerta al 497 sale de la misma oferta que el candado del día 6: un solo
+  // nombre, un solo precio y un solo link (sin link de pago, cae al WhatsApp).
+  const oferta = laOfertaDeTuSistema();
 
   return (
     <div className="card-panel p-6 sm:p-7 border border-gold/35 bg-gold/[0.09]">
@@ -89,9 +93,10 @@ export default function GraduacionSemanaBlanca() {
       >
         ¿No subiste tu precio todavía? Repite tus 5 días — tu garantía, sin costo.
       </button>
-      <a href={waLink('Hola · Terminé mis 5 días y quiero seguir el camino completo')} target="_blank" rel="noreferrer"
-        className="inline-block mt-4 btn-primary text-cream text-sm font-bold px-5 py-3 rounded-xl">
-        Quiero seguir el camino →
+      <p className="text-[15px] text-cream/65 mt-4 leading-relaxed">{oferta.abre}</p>
+      <a href={oferta.checkout || waLink(oferta.mensaje)} target="_blank" rel="noreferrer"
+        className="inline-block mt-3 btn-primary text-cream text-sm font-bold px-5 py-3 rounded-xl">
+        {oferta.boton} →
       </a>
     </div>
   );

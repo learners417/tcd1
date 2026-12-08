@@ -52,6 +52,33 @@ function cuerpoQueEntra(titulo: string, ancho: number): number {
   return 17;
 }
 
+/**
+ * LAS TAPAS IMPRESAS (8 dic 2026) — la app muestra la misma tapa que se vende.
+ *
+ * Las páginas de venta de la Colección Libres ya usan las ocho tapas finales
+ * (manual de marca v3). La app seguía dibujando las suyas, y quien compraba
+ * el 97 veía un libro en la página y otro distinto en el estante. Ahora cada
+ * libro con tapa impresa la muestra entera, en su proporción, sin recortarla.
+ * Los archivos son copia de learners417/landings `imgs/tapas4` y viven en
+ * `public/tapas/`: `<clave>.webp` (≈340 px) y `<clave>-grande.webp` (≈480 px).
+ * Un libro sin tapa impresa sigue con la tapa dibujada de abajo.
+ */
+const TAPA_IMPRESA: Record<string, string> = {
+  'siete-libertades': 'libertades',
+  'sanadores-libres': 'sanadores',
+  lago: 'lago',
+  montana: 'montana',
+  viento: 'viento',
+  rio: 'rio',
+  bosque: 'bosque',
+  'heroe-descapado': 'heroe',
+};
+
+/** Si el libro tiene su tapa impresa (y por lo tanto su título ya está en la tapa). */
+export function tieneTapaImpresa(id: string): boolean {
+  return id in TAPA_IMPRESA;
+}
+
 export default function TapaDeLibro({
   id, titulo, orden, ancho = 150,
 }: {
@@ -64,6 +91,27 @@ export default function TapaDeLibro({
 }) {
   const alto = Math.round(ancho * 1.5);
   const paisaje = paisajePorId(id);
+  const impresa = TAPA_IMPRESA[id];
+
+  if (impresa) {
+    return (
+      <div
+        className="relative flex items-end justify-center"
+        style={{ width: ancho, height: alto }}
+      >
+        <img
+          src={`/tapas/${impresa}.webp`}
+          srcSet={`/tapas/${impresa}.webp 340w, /tapas/${impresa}-grande.webp 480w`}
+          sizes={`${ancho}px`}
+          alt={typeof orden === 'number' ? `${titulo} · ${COLECCION} ${orden}` : titulo}
+          loading="lazy"
+          decoding="async"
+          className="block max-w-full max-h-full w-auto h-auto rounded-[6px]"
+          style={{ boxShadow: '0 10px 24px -12px rgba(0,0,0,0.55)' }}
+        />
+      </div>
+    );
+  }
 
   if (paisaje) {
     return (
