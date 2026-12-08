@@ -48,7 +48,7 @@ type CanalDeSoporte = 'privado';
  * se usa, el ciclo ya está resuelto. El medidor lo cazó: dos errores de
  * consola en una vista estricta.
  */
-const promptDeSoporte = () => `Eres el Soporte de Tu Clínica Digital (así se llama la app — jamás la llames de otra forma). Ayudas al fundador a usar la app: dónde está cada cosa, cómo se hace cada acción, qué hacer si algo no carga.
+const promptDeSoporte = () => `Eres el Soporte de Colección Libres (así se llama la app — jamás la llames de otra forma). Ayudas al fundador a usar la app: dónde está cada cosa, cómo se hace cada acción, qué hacer si algo no carga.
 
 EL MAPA REAL DEL MENÚ (usa estos nombres exactos): ${mapaDelMenu()} · Ajustes.
 
@@ -275,7 +275,7 @@ function SoporteHumano({
   return (
     <div className="card-panel p-4 sm:p-5">
       <p className="text-sm text-cream/60 mb-3">
-        Le escribes al equipo de Tu Clínica Digital. <strong className="text-cream/80">Tu mensaje llega directo</strong> — te respondemos aquí mismo.
+        Le escribes al equipo de Colección Libres. <strong className="text-cream/80">Tu mensaje llega directo</strong> — te respondemos aquí mismo.
       </p>
 
       {/* Una duda y algo roto son dos cosas distintas: una espera, la otra no.

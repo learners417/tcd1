@@ -14,6 +14,15 @@
   --color-success: #2F5638;
   --color-danger: #9C3626;
   --color-cream: #23201D;
+  /* LOS COLORES DE LA COLECCIÓN LIBRES (manual de marca v3, 8 dic 2026).
+     El noche cierra y abre pantallas; cada libro tiene el color de su
+     territorio. Son los mismos de las páginas de venta. */
+  --color-noche: #1C3345;
+  --color-lago: #2B4E68;
+  --color-montana: #904932;
+  --color-viento: #B48B3F;
+  --color-rio: #46979E;
+  --color-bosque: #294637;
   /* LA PIEZA IMPRESA. El certificado y la foto del día 90 no son pantallas:
      son piezas oscuras con letra de oro, como un diploma, y se ven iguales
      en cualquier pantalla. Su paleta es la única que no sigue al papel, y
@@ -116,10 +125,12 @@
      no de una aproximación. Va en líneas de 1px, versalitas y numerales —
      nunca de relleno, nunca en degradé, nunca con brillo. */
   --oro-libro: #A8875A;
-  /* `--font-display` es el papel «título», y desde el 15 nov el título es
-     Manrope. El nombre se queda porque lo nombran 144 lugares del código;
-     lo que cambia es a qué apunta. Para citar, `--font-cita`. */
-  --font-display: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+  /* `--font-display` es el papel «título». Desde el 15 nov era Manrope; el
+     8 dic 2026 pasa a Literata, la letra de títulos del manual de marca v3 de
+     la Colección Libres (igual que las páginas de venta). El nombre se queda
+     porque lo nombran 144 lugares del código; lo que cambia es a qué apunta.
+     Manrope sigue en todo lo que se toca (--font-body). Para citar, `--font-cita`. */
+  --font-display: 'Literata Variable', 'Literata', Georgia, serif;
 
   /* Geometria calida: esquinas suaves, no vivas. */
   /* Tres esquinas y no más (ARQUITECTURA §10): 12 la ficha, 24 la tarjeta,
@@ -1102,7 +1113,14 @@ html { font-variant-numeric: lining-nums; }
   outline-offset: 2px;
 }
 
-/* 6 · Movimiento: nada de entradas deslizadas ni pulsos. Estado en 120 ms. */
+/* 6 · Movimiento. Hasta el 8 dic 2026 la regla era «nada de entradas deslizadas
+   ni pulsos». TCD pidió lo contrario para la Colección Libres: espacio, color,
+   efectos y sorpresas, sin choclo de texto. Entran con suavidad (.fade-rise) y la
+   tapa del libro del día flota despacio (.flota). Todo se apaga con
+   «reducir movimiento» del sistema. Estado en 120 ms. */
+@keyframes flota { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+.flota { animation: flota 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .flota, .fade-rise { animation: none !important; } }
 :root #root .animate-pulse { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   :root #root *,

@@ -42,7 +42,7 @@ export default function CabeceraDelDia({
   total?: number;
 }) {
   return (
-    <section className="rounded-2xl overflow-hidden border"
+    <section className="rounded-2xl overflow-hidden border fade-rise"
       style={{ borderColor: 'rgba(201,168,111,0.3)', background: paisaje.color.lecho }}
       aria-label="Tu día">
       <div className="flex flex-col sm:flex-row">
@@ -58,7 +58,8 @@ export default function CabeceraDelDia({
           <PaisajeIlustrado paisaje={paisaje} alto={220} ancho={220} className="h-full" />
         </div>
 
-        <div className="flex-1 p-5 sm:p-7 flex flex-col justify-center">
+        <div className="flex-1 p-5 sm:p-7 flex flex-row items-center gap-4">
+         <div className="flex-1 min-w-0 flex flex-col justify-center">
           <p className="rotulo-libro oro-paisaje">{paisaje.sistema}</p>
 
           <h1 className="mt-2 sobre-paisaje"
@@ -86,6 +87,12 @@ export default function CabeceraDelDia({
               Día {dia} de {total}
             </p>
           )}
+         </div>
+         {/* La tapa del libro de este tramo: el mismo libro que el lector tiene
+             en la mano. Decorativa (el nombre ya está en el texto). */}
+         <img src={`/tapas/${paisaje.id}.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async"
+           className="flota shrink-0 w-[84px] sm:w-[110px] h-auto rounded-[5px] rotate-[3deg]"
+           style={{ boxShadow: '0 14px 28px -10px rgba(0,0,0,0.6)' }} />
         </div>
       </div>
     </section>

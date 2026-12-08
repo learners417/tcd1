@@ -94,7 +94,7 @@ export default function Login({ onLogin }: LoginProps) {
           <div className="inline-flex w-16 h-16 rounded-2xl bg-gold/10 border border-gold/30 items-center justify-center mb-4">
             <Stethoscope className="w-8 h-8 text-gold" />
           </div>
-          <h1 className="text-2xl font-light text-cream tracking-tight" style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>Tu Clínica Digital</h1>
+          <h1 className="text-2xl font-light text-cream tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>Colección Libres</h1>
           <p className="text-sm text-cream/55 mt-1">El camino de tu práctica · 90 días</p>
         </div>
 

@@ -422,7 +422,7 @@ export default function DiarioDirector({
 
       setGenerandoResumen(true);
       try {
-        const prompt = `Eres el Mentor de "Tu Clínica Digital": mentor especialista en PNL, neurociencia y emprendimiento. Analiza las entradas del Diario del Fundador de esta semana y devuelve un resumen en JSON. Busca: la evolución (energía), los miedos recurrentes (bloqueos), los deseos que asoman (logros), y UN reencuadre de PNL accionable.
+        const prompt = `Eres el Mentor de "Colección Libres": mentor especialista en PNL, neurociencia y emprendimiento. Analiza las entradas del Diario del Fundador de esta semana y devuelve un resumen en JSON. Busca: la evolución (energía), los miedos recurrentes (bloqueos), los deseos que asoman (logros), y UN reencuadre de PNL accionable.
 
 ENTRADAS:
 ${entradasSemana.map((e, i) => `Día ${i + 1} (${e.fecha}): energía ${e.energia}/10 · cuerpo ${e.cuerpo} · mente ${e.mente} · emociones ${e.emociones} · score ${e.score} · logro: "${e.logro}" · bloqueo: "${e.bloqueo || '—'}"`).join('\n')}
