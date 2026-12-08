@@ -23,9 +23,9 @@ export default defineConfig(({mode}) => {
         registerType: 'autoUpdate',
         includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
         manifest: {
-          name: 'Tu Clínica Digital',
-          short_name: 'TCD',
-          description: 'Tu clínica digital — el camino de 90 días.',
+          name: 'Colección Libres',
+          short_name: 'Libres',
+          description: 'Colección Libres — los libros y el camino de 90 días.',
           // El crema del tema claro, que es el único que ve el cliente: la
           // pantalla de arranque abría en negro para entrar a una app crema.
           theme_color: '#F1EBE0',
