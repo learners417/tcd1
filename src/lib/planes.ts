@@ -12,7 +12,7 @@ export const PILAR_MAX: Record<PlanComercial, number> = {
   blanco: 1,      // Tu nuevo precio: los días 1 a 5 (P0 + P1)
   amarillo: 2,    // Tu Base: + método bautizado (P2)
   // 6 dic 2026 (Javo): el 497 abre los 90 días y toda la app. Antes cortaba
-  // en el pilar 4; lo que separa el 497 del 997 no es cuánta app ve, son las
+  // en el pilar 4; lo que separa el 497 del 1.000 no es cuánta app ve, son las
   // tres sesiones con Javo.
   verde: 99,      // Tu Sistema: los 90 días y toda la app
   negro: 99,      // La Base: lo de Tu Sistema + tres sesiones con Javo
@@ -27,7 +27,7 @@ export const PILAR_MAX: Record<PlanComercial, number> = {
  *
  *   97      Tu nuevo precio      la entrada: los días 1 a 5
  *   497     Tu Sistema           los 90 días y toda la app   (6 dic 2026)
- *   997     La Base              lo de Tu Sistema + 3 sesiones con Javo
+ *   1.000   La Base              lo de Tu Sistema + 3 sesiones con Javo
  *   3.000   la mentoría          ·  6.000  la instalación  ·  10.000 el mastermind
  *
  * Dos nombres se fueron, y conviene saber por qué, porque los dos vuelven
@@ -56,7 +56,7 @@ export const NOMBRE_PLAN: Record<PlanComercial, string> = {
 };
 
 export const PRECIO_FUNDADOR: Record<string, string> = {
-  verde: '$497', negro: '$997',
+  verde: '$497', negro: '$1.000',
 };
 
 /**
@@ -72,13 +72,13 @@ const env = (import.meta as { env?: Record<string, string | undefined> }).env ??
 export const CHECKOUT_URL: Record<'amarillo' | 'verde' | 'negro', string> = {
   amarillo: env.VITE_CHECKOUT_AMARILLO || '', // Tu Base $147 (solo clientes antiguos)
   verde: env.VITE_CHECKOUT_VERDE || '',       // Tu Sistema $497
-  negro: env.VITE_CHECKOUT_NEGRO || '',       // La Base $997
+  negro: env.VITE_CHECKOUT_NEGRO || '',       // La Base $1.000
 };
 
 /** El plan mínimo (comprable) que desbloquea ese pilar. */
 export function planParaPilar(pilarNum: number): 'verde' | 'negro' {
   // La escalera que se vende dentro de la app (6 dic 2026): Tu Sistema $497
-  // abre los 90 días, así que es lo que abre cualquier candado. La Base $997
+  // abre los 90 días, así que es lo que abre cualquier candado. La Base $1.000
   // suma las sesiones con Javo, no más app. 'amarillo' queda solo para
   // clientes antiguos.
   if (pilarNum <= PILAR_MAX.verde) return 'verde';

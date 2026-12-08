@@ -91,9 +91,9 @@ export interface DefinicionTicket {
 export const TICKETS: Record<Ticket, DefinicionTicket> = {
   base: {
     id: 'base', nombre: 'La Base',
-    // 6 dic 2026: La Base pasa a 997 y es «lo de Tu Sistema más tres sesiones
-    // con Javo». El 997 y el 1.000 ya eran el mismo producto; queda el 997.
-    precios: [{ precio: 997 }],
+    // 8 dic 2026: TCD fijó La Base en 1.000 (en GHL ya estaba así). Es «lo de
+    // Tu Sistema más tres sesiones con Javo». Antes decía 997.
+    precios: [{ precio: 1000 }],
     get precio() { return precioVigente(this.precios); },
     quienInstala: 'el cliente, con los tutoriales',
     incluye: 'Lo mismo que Tu Sistema —los 90 días y toda la app— y tres sesiones uno a uno con Javo.',
