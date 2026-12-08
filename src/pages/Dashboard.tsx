@@ -30,6 +30,7 @@ import { trabajoDeHoy } from '../lib/tablero';
 import TarjetaDeHoy from '../components/camino/TarjetaDeHoy';
 import SinSoporteEstosDias from '../components/SinSoporteEstosDias';
 import SiTeCaiste from '../components/SiTeCaiste';
+import MiLago from '../components/MiLago';
 import LaComunidadEnHoy from '../components/LaComunidadEnHoy';
 import { soporteCerrado } from '../lib/ventanaSinSoporte';
 import { sumarDias } from '../lib/ventanaDeAcceso';
@@ -647,6 +648,9 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
           />
         );
       })()}
+
+      {/* Mi Lago — mirarte antes de moverte: creencias, miedos, límites, la semana y rutinas propias */}
+      <MiLago />
 
       {/* ZIP E — El mapa de los 5 días: las palabras de la landing, adentro */}
       <MapaCincoDias />
