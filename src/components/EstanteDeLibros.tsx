@@ -34,7 +34,11 @@ export default function EstanteDeLibros() {
 
   return (
     <section className="space-y-3">
+      {/* El nombre de la colección va en Literata, como en las páginas de venta (manual de marca v3). */}
       <p className="text-[15px] font-bold uppercase tracking-[0.16em] text-goldhi">Los libros</p>
+      <h2 className="text-[22px] leading-tight text-cream" style={{ fontFamily: 'var(--font-lectura)', fontWeight: 600 }}>
+        Colección Libres
+      </h2>
 
       {/*
         Dos columnas en el teléfono y cuatro en pantalla grande. Con una sola
