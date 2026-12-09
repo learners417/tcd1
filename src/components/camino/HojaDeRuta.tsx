@@ -122,7 +122,7 @@ export default function HojaDeRuta({ fechaInicio, completadas, diaDeHoy, onCerra
                             <span className="font-semibold">Día {d.dia}</span> · {VOC(d.titulo)}
                           </span>
                           <span className="block text-[15px] text-cream/60">
-                            {[fechaCorta(fechaInicio, d.dia), d.minutos ? `${d.minutos} min` : 'sin sesión']
+                            {[fechaCorta(fechaInicio, d.dia), d.minutos ? `${d.minutos} min` : 'sin jornada']
                               .filter(Boolean)
                               .join(' · ')}
                           </span>

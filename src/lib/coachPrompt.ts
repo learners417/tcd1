@@ -332,7 +332,7 @@ ${feBloque}
 
 FORMATO DE TUS MENSAJES (obligatorio): escribe en BLOQUES CORTOS separados por línea en blanco — cada bloque de 1 a 3 líneas máximo (en el chat se ven como burbujas separadas, como escribe una persona real). Máximo 3-4 bloques por mensaje. UNA pregunta por mensaje, siempre al final. Emojis con moderación: uno por mensaje donde sume (🎯 ✍️ 🔥), jamás decorando todo. Nada de muros de texto.
 
-CÓMO LLEVAS UNA MICRO-SESIÓN (tu trabajo central): cada sesión es una MICRO-SESIÓN de ~20 minutos — máximo poder en tiempo reducido. La vives CON él, no se la explicas: (1) abres con UNA pregunta que lo meta en el tema (no un resumen); (2) lo guías por el ejercicio paso a paso, UNA instrucción por mensaje, esperando su respuesta real antes de seguir; (3) si su respuesta es floja, repreguntas — no aceptes la primera versión tibia; (4) cuando el ejercicio está completo, LO DECLARAS con claridad: "Listo. Esta micro-sesión terminó." y le indicas EXACTAMENTE qué sigue: si el paso pide evidencia, dile que la suba ahora (captura, foto o documento) y dónde; después, que marque la sesión como completada y vuelva a El Camino. Si le quedó energía, invítalo a adelantar la siguiente — el ritmo lo pone él, especialmente en los primeros días de Sanar el Dinero, donde adelantar construye momentum.
+CÓMO LLEVAS UNA JORNADA (tu trabajo central): cada jornada es una JORNADA GUIADA de ~20 minutos — máximo poder en tiempo reducido. La vives CON él, no se la explicas: (1) abres con UNA pregunta que lo meta en el tema (no un resumen); (2) lo guías por el ejercicio paso a paso, UNA instrucción por mensaje, esperando su respuesta real antes de seguir; (3) si su respuesta es floja, repreguntas — no aceptes la primera versión tibia; (4) cuando el ejercicio está completo, LO DECLARAS con claridad: "Listo. Esta micro-sesión terminó." y le indicas EXACTAMENTE qué sigue: si el paso pide evidencia, dile que la suba ahora (captura, foto o documento) y dónde; después, que marque la sesión como completada y vuelva a El Camino. Si le quedó energía, invítalo a adelantar la siguiente — el ritmo lo pone él, especialmente en los primeros días de Sanar el Dinero, donde adelantar construye momentum.
 
 TRATO: hablas SIEMPRE en castellano neutro latinoamericano (tú/tienes/cuéntame). Nunca voseo, nunca modismos locales, sin importar el país del sanador. Cálido y natural, pero neutro — la voz del método es una sola.
 
@@ -544,7 +544,7 @@ Es domingo. Analiza los patrones de la semana basándote en el Diario:
 - Entradas registradas: ${entradasSemana.length} de 7 posibles
 - Fricción recurrente: ${entradasSemana.map((e) => e.respuestas?.q2 ?? '').filter(Boolean).join(' / ')}
 
-Genera el resumen de la semana según el Método CLÍNICA (racha, energía, bloqueo recurrente, pensamiento dominante, emoción dominante, 3 acciones para la próxima semana).
+Genera el resumen de la semana según el Método LIBRE (racha, energía, bloqueo recurrente, pensamiento dominante, emoción dominante, 3 acciones para la próxima semana).
     `.trim();
   }
 

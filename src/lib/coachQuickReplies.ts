@@ -146,7 +146,7 @@ function buildCondicionales(ctx: CoachQuickReplyContext): CoachQuickReply[] {
 export function getCoachQuickReplies(ctx: CoachQuickReplyContext): CoachQuickReply[] {
   const sesion = sesionDeHoy();
   const propios: CoachQuickReply[] = [];
-  if (sesion) propios.push({ id: 'profundizar', label: `Profundizar mi sesión: ${sesion}` });
+  if (sesion) propios.push({ id: 'profundizar', label: `Profundizar mi jornada: ${sesion}` });
   propios.push({ id: 'precio', label: 'Se me mueve algo con mi precio' });
   propios.push({ id: 'roleplay', label: 'Hazme de paciente: dime «está caro»' });
   // Si algo urgente aplica (atraso, vuelve después de días), entra primero.

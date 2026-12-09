@@ -91,12 +91,13 @@ export interface DefinicionTicket {
 export const TICKETS: Record<Ticket, DefinicionTicket> = {
   base: {
     id: 'base', nombre: 'La Base',
-    // 8 dic 2026: TCD fijó La Base en 1.000 (en GHL ya estaba así). Es «lo de
-    // Tu Sistema más tres sesiones con Javo». Antes decía 997.
+    // 8 dic 2026: TCD fijó La Base en 1.000 (en GHL ya estaba así). Antes decía
+    // 997. 9 dic 2026: TCD decidió que son tres revisiones por video, sin
+    // sesiones en vivo: Javo mira lo que el cliente hizo y le responde grabado.
     precios: [{ precio: 1000 }],
     get precio() { return precioVigente(this.precios); },
     quienInstala: 'el cliente, con los tutoriales',
-    incluye: 'Lo mismo que Tu Sistema —los 90 días y toda la app— y tres sesiones uno a uno con Javo.',
+    incluye: 'Lo mismo que Tu Sistema —los 90 días y toda la app— y tres revisiones de su trabajo por video, grabadas por Javo. Sin sesiones en vivo.',
     criterio: 'Todo lo técnico lo hace él con el paso a paso adentro de la app. Si algo necesita que una persona se lo explique, es una pantalla mal hecha.',
   },
   ascenso: {

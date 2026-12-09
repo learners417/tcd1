@@ -288,7 +288,7 @@ export function yaLlegoAlDia(d: DondeVa, dia: number): boolean {
 export function faltaParaLlegar(d: DondeVa, dia: number): string {
   const faltan = Math.max(0, dia - d.diaDeTrabajo);
   if (faltan === 0) return '';
-  const sesiones = faltan === 1 ? 'una sesión' : `${faltan} sesiones`;
+  const jornadas = faltan === 1 ? 'una jornada' : `${faltan} jornadas`;
   /*
    * LA FRASE ENTERA SE ARMA ACÁ.
    *
@@ -298,6 +298,6 @@ export function faltaParaLlegar(d: DondeVa, dia: number): string {
    * distintas. Con la frase completa en un solo lugar no hay dos versiones
    * del mismo dato que puedan desacordar.
    */
-  return `Vas por la sesión del día ${d.diaDeTrabajo} y te ${
-    faltan === 1 ? 'falta' : 'faltan'} ${sesiones} para llegar.`;
+  return `Vas por la jornada del día ${d.diaDeTrabajo} y te ${
+    faltan === 1 ? 'falta' : 'faltan'} ${jornadas} para llegar.`;
 }

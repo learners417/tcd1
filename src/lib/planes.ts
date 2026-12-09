@@ -13,9 +13,9 @@ export const PILAR_MAX: Record<PlanComercial, number> = {
   amarillo: 2,    // Tu Base: + método bautizado (P2)
   // 6 dic 2026 (Javo): el 497 abre los 90 días y toda la app. Antes cortaba
   // en el pilar 4; lo que separa el 497 del 1.000 no es cuánta app ve, son las
-  // tres sesiones con Javo.
+  // tres revisiones de Javo por video (9 dic 2026: sin sesiones en vivo).
   verde: 99,      // Tu Sistema: los 90 días y toda la app
-  negro: 99,      // La Base: lo de Tu Sistema + tres sesiones con Javo
+  negro: 99,      // La Base: lo de Tu Sistema + tres revisiones de Javo por video
   completo: 99,   // los clientes actuales
 };
 
@@ -27,7 +27,7 @@ export const PILAR_MAX: Record<PlanComercial, number> = {
  *
  *   97      Tu nuevo precio      la entrada: los días 1 a 5
  *   497     Tu Sistema           los 90 días y toda la app   (6 dic 2026)
- *   1.000   La Base              lo de Tu Sistema + 3 sesiones con Javo
+ *   1.000   La Base              lo de Tu Sistema + 3 revisiones por video
  *   3.000   la mentoría          ·  6.000  la instalación  ·  10.000 el mastermind
  *
  * Dos nombres se fueron, y conviene saber por qué, porque los dos vuelven
@@ -79,7 +79,7 @@ export const CHECKOUT_URL: Record<'amarillo' | 'verde' | 'negro', string> = {
 export function planParaPilar(pilarNum: number): 'verde' | 'negro' {
   // La escalera que se vende dentro de la app (6 dic 2026): Tu Sistema $497
   // abre los 90 días, así que es lo que abre cualquier candado. La Base $1.000
-  // suma las sesiones con Javo, no más app. 'amarillo' queda solo para
+  // suma las revisiones de Javo por video, no más app. 'amarillo' queda solo para
   // clientes antiguos.
   if (pilarNum <= PILAR_MAX.verde) return 'verde';
   return 'negro';

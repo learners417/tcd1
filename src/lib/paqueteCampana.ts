@@ -130,7 +130,7 @@ export function armarPaquete(f: FuentesPaquete): Paquete {
     id: 'palabra',
     titulo: 'Tu palabra clave',
     contenido: palabra,
-    donde: 'Se define en la sesión «Tu PALABRA — tu recuperador».',
+    donde: 'Se define en la jornada «Tu PALABRA — tu recuperador».',
     obligatoria: true,
     estado: palabra ? 'listo' : 'falta',
     aviso: palabra ? undefined : 'Es lo que dispara el mensaje automático cuando alguien comenta.',
@@ -146,7 +146,7 @@ export function armarPaquete(f: FuentesPaquete): Paquete {
     const contenido = limpiarNota(f.notas[o.codigo]);
     piezas.push({
       id, titulo, contenido,
-      donde: `Se sella en la sesión «${o.sesion}».`,
+      donde: `Se sella en la jornada «${o.sesion}».`,
       obligatoria: id !== 'dominio',
       estado: contenido ? 'listo' : 'falta',
     });

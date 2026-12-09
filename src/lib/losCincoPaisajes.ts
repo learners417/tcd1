@@ -61,6 +61,13 @@ export interface Paisaje {
   n: 1 | 2 | 3 | 4 | 5;
   /** Cómo se llama el sistema en la app. No se toca: ya está en el seed. */
   sistema: string;
+  /**
+   * Su letra y su paso en el Método LIBRE (decidido por TCD el 9 dic 2026,
+   * reemplaza a «Método CLÍNICA»): Lucidez, Itinerario, Bandera, Ritmo,
+   * Ecosistema. Una letra por paisaje.
+   */
+  letra: 'L' | 'I' | 'B' | 'R' | 'E';
+  paso: string;
   /** El paisaje. */
   nombre: string;
   /** El título del libro. */
@@ -109,6 +116,7 @@ export interface Paisaje {
 export const PAISAJES: Paisaje[] = [
   {
     id: 'lago', n: 1,
+    letra: 'L', paso: 'Lucidez',
     sistema: 'Tu reset',
     nombre: 'El lago',
     libro: 'Lo que el lago te enseña',
@@ -131,6 +139,7 @@ export const PAISAJES: Paisaje[] = [
   },
   {
     id: 'montana', n: 2,
+    letra: 'I', paso: 'Itinerario',
     sistema: 'Tu programa',
     nombre: 'La montaña',
     libro: 'Lo que la montaña te enseña',
@@ -150,6 +159,7 @@ export const PAISAJES: Paisaje[] = [
   },
   {
     id: 'viento', n: 3,
+    letra: 'B', paso: 'Bandera',
     sistema: 'Tu captación',
     nombre: 'El viento',
     libro: 'Lo que el viento te enseña',
@@ -169,6 +179,7 @@ export const PAISAJES: Paisaje[] = [
   },
   {
     id: 'rio', n: 4,
+    letra: 'R', paso: 'Ritmo',
     sistema: 'Tu propia app',
     nombre: 'El río',
     libro: 'Lo que el río te enseña',
@@ -189,6 +200,7 @@ export const PAISAJES: Paisaje[] = [
   },
   {
     id: 'bosque', n: 5,
+    letra: 'E', paso: 'Ecosistema',
     sistema: 'Tu ecosistema',
     nombre: 'El bosque',
     libro: 'Lo que el bosque te enseña',
@@ -266,6 +278,14 @@ export function tramoDelPaisaje(id: IdPaisaje): { desde: number; hasta: number }
 /* ══════════════════ LA COLECCIÓN, PARA NOMBRARLA ══════════════════ */
 
 export const COLECCION = 'Lo que el sur te enseña';
+
+/** El nombre del método: una letra por paisaje, del lago al bosque. */
+export const METODO = 'Método LIBRE';
+
+/** «L · Lucidez», como va en los rótulos. */
+export function letraYPaso(p: Paisaje): string {
+  return `${p.letra} · ${p.paso}`;
+}
 
 /**
  * El libro madre, que queda aparte.

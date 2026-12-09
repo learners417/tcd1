@@ -785,7 +785,7 @@
   "frenos": [
     {
       "id": "F-ORDEN",
-      "regla": "No se abre una sesión sin cerrar la anterior, salvo que su evidencia dependa de que otro pague",
+      "regla": "No se abre una jornada sin cerrar la anterior, salvo que su evidencia dependa de que otro pague",
       "apertura": "evidencia_anterior_aprobada or anterior.avanza_sin_evidencia",
       "mensaje": "El orden es el método. Termina la de ayer."
     },
@@ -955,7 +955,7 @@
     {
       "dia": 0,
       "tipo": "entrega_tecnica",
-      "titulo": "Entrega técnica y llamada de bienvenida",
+      "titulo": "Tu alta y tu primer ingreso",
       "sistema": null,
       "minutos": 20,
       "piezas": [],

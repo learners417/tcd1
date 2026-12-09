@@ -103,7 +103,7 @@ export default function TaskVideo({ meta, onComplete, isCompleted, hayPasos = tr
               cliente lee la promesa y abajo no hay nada.
 
               Lo encontró una lente nueva recorriendo las 91 jornadas: el día
-              45, «Tu primer consultante nuevo», es una sesión de 30 minutos
+              45, «Tu primer consultante nuevo», es una jornada de 30 minutos
               sin video, sin lección y con `pasos: []`. Y no es una jornada
               cualquiera: su evidencia es el cobro del sistema, o sea el día
               del primer consultante que paga.
@@ -114,7 +114,7 @@ export default function TaskVideo({ meta, onComplete, isCompleted, hayPasos = tr
             return (
               <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
                 <Play className="w-12 h-12 mb-3" style={{ color: 'var(--gold, #8E6824)', opacity: 0.45 }} />
-                <p className="text-[17px] text-cream">Tu sesión, escrita</p>
+                <p className="text-[17px] text-cream">Tu jornada, escrita</p>
                 <p className="text-[15px] text-cream/60 mt-2 leading-relaxed max-w-sm">
                   {hayPasos
                     ? 'Tienes la instrucción completa aquí abajo.'

@@ -59,7 +59,7 @@ const CONSIGNA_POR_TIPO: Record<string, string> = {
   abierta: 'Escríbelo con tus palabras — o dilo en voz alta.',
   radar: 'Anota los números que te salgan. Sin maquillaje: los de verdad.',
   audio_futuro: 'Grábate hablándole a la persona que vas a ser. Escribe acá lo que le dijiste.',
-  evidencia: 'Tenla lista: al cerrar la sesión te la vamos a pedir para dar el paso por hecho.',
+  evidencia: 'Tenla lista: al cerrar la jornada te la vamos a pedir para dar el paso por hecho.',
   ia_propone: 'Toca crear y lo armamos juntos. Después lo ajustas a tu manera.',
   opciones: 'Elige lo que más se parezca a lo tuyo.',
 };
@@ -70,7 +70,7 @@ const CONSIGNA_POR_TIPO: Record<string, string> = {
  * la casa.
  */
 const PREPARACION = [
-  { Icono: Coffee, t: 'Tu mate o tu café, servido', s: 'Esta sesión se toma con algo caliente al lado.' },
+  { Icono: Coffee, t: 'Tu mate o tu café, servido', s: 'Esta jornada se toma con algo caliente al lado.' },
   { Icono: NotebookPen, t: 'Tu cuaderno físico, a mano', s: 'Lo que se escribe a mano, el cuerpo lo recuerda distinto.' },
   { Icono: BellOff, t: 'Nadie te interrumpe', s: 'Avisa en tu casa: los próximos minutos son tuyos.' },
 ];
@@ -189,7 +189,7 @@ export default function SesionGuiadaPlayer({
       const r = st.resp[pasoKey(p, i)];
       if (r?.trim()) partes.push(`## ${p.pregunta ?? p.titulo ?? 'Paso ' + (i + 1)}\n${r.trim()}`);
     });
-    const texto = partes.join('\n\n') || '(Sesión completada)';
+    const texto = partes.join('\n\n') || '(Jornada completada)';
     try {
       const notas = JSON.parse(localStorage.getItem('tcd_notas_sesion_v1') ?? '{}');
       notas[codigo] = texto;
@@ -213,7 +213,7 @@ export default function SesionGuiadaPlayer({
       {/* barra superior: se nota que estás ADENTRO */}
       <div className="sticky top-0 z-10 bg-[var(--bg-card,#17150F)]/95 backdrop-blur border-b border-gold/15 px-4 py-3 flex items-center justify-between">
         <button onClick={onClose} className="text-xs font-bold text-cream/50 hover:text-cream">✕ Guardar y salir</button>
-        <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold">Micro-sesión</p>
+        <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold">Jornada guiada</p>
         <p className="text-xs text-cream/60 tabular-nums">{reloj}</p>
       </div>
 
@@ -222,7 +222,7 @@ export default function SesionGuiadaPlayer({
         {st.idx === -1 && (
           <div className="space-y-5">
             <div className="text-center">
-              <p className="text-sm font-bold uppercase tracking-[0.3em] text-gold mb-2">Estás entrando a tu sesión</p>
+              <p className="text-sm font-bold uppercase tracking-[0.3em] text-gold mb-2">Estás entrando a tu jornada</p>
               <p className="text-2xl text-cream" style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>{titulo}</p>
               <p className="text-xs text-cream/50 mt-2">{total} pasos · un paso por pantalla · tu avance se guarda solo</p>
             </div>
@@ -249,7 +249,7 @@ export default function SesionGuiadaPlayer({
               </label>
             )}
             <Btn disabled={st.prep < PREPARACION.length} onClick={() => setSt((s) => ({ ...s, idx: 0 }))}>
-              {st.prep < PREPARACION.length ? 'Prepara tus tres cosas ↑' : 'Comenzar mi sesión →'}
+              {st.prep < PREPARACION.length ? 'Prepara tus tres cosas ↑' : 'Comenzar mi jornada →'}
             </Btn>
           </div>
         )}
@@ -363,7 +363,7 @@ export default function SesionGuiadaPlayer({
         {st.idx >= total && !fuego && !selladoTexto && (
           <div className="space-y-5">
             <div className="text-center">
-              <p className="text-sm font-bold uppercase tracking-[0.3em] text-gold mb-2">Estás saliendo de tu sesión</p>
+              <p className="text-sm font-bold uppercase tracking-[0.3em] text-gold mb-2">Estás saliendo de tu jornada</p>
               <p className="text-xl text-cream" style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>Esto es lo que creaste hoy</p>
             </div>
             <div className="rounded-2xl border border-gold/25 bg-gold/[0.06] p-5 space-y-4">
@@ -387,7 +387,7 @@ export default function SesionGuiadaPlayer({
           <div className="space-y-5 text-center">
             <Dna className="mx-auto h-10 w-10" style={{ color: 'var(--oro, #B0822E)' }} />
             <p className="text-xl text-cream" style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>Sellado en tu ADN</p>
-            <p className="text-sm text-cream/60">Tu sesión de hoy está hecha. Queda marcada como completada en tu Camino.</p>
+            <p className="text-sm text-cream/60">Tu jornada de hoy está hecha. Queda marcada como completada en tu Camino.</p>
             <button onClick={() => onFinish(selladoTexto)} className="w-full btn-primary py-3.5 rounded-xl text-sm font-bold">Terminar y volver al Camino →</button>
             {diarioAbierto && (
               <p className="text-sm text-cream/40">Esta noche te espera tu Diario — 2 minutos antes de dormir.</p>

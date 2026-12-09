@@ -65,20 +65,20 @@ ok(/blanco: 'Tu nuevo precio'/.test(planes),
   'la entrada se llama Tu nuevo precio, que es lo que el cliente se lleva');
 ok(/negro: 'La Base'/.test(planes) && /completo: 'La Base'/.test(planes),
   'el escalón de arriba se llama La Base, igual que el producto que se cobra');
-ok(/verde: '\$497', negro: '\$997'/.test(planes),
-  'y sus precios son 497 y 997');
+ok(/verde: '\$497', negro: '\$1\.000'/.test(planes),
+  'y sus precios son 497 y 1.000 (TCD, 8 dic 2026)');
 ok(/verde: 99/.test(planes),
   'Tu Sistema (497) abre los 90 días: lo decidió Javo el 6 dic');
 
 const tope = soloCodigo(leer('src/lib/topeDelEscalon.ts'));
-ok(/base: \{ precio: '\$997'/.test(tope), 'La Base vale 997 también acá');
+ok(/base: \{ precio: '\$1\.000'/.test(tope), 'La Base vale 1.000 también acá');
 ok(/ascenso: \{ precio: '\$3\.000'/.test(tope), 'la mentoría, 3.000');
 ok(/instalacion: \{ precio: '\$6\.000'/.test(tope),
   'y la instalación 6.000: subió el 12 nov y desde enero de 2027 va a 7.000');
 
 // ── 2 · Lo que abre cada escalón ───────────────────────────────────────────
 console.log('\n══ hasta dónde llega lo que pagó ══');
-ok(/base: \{ precio: '\$997', hasta: 'los 90 días/.test(tope),
+ok(/base: \{ precio: '\$1\.000', hasta: 'los 90 días/.test(tope),
   'La Base abre los 90 días: el producto se llama, textualmente, «90 días con Javo»');
 ok(/negro: 99/.test(planes),
   'y el plan de arriba llega al final del Camino');
@@ -111,7 +111,8 @@ const VIEJOS: Array<[RegExp, string]> = [
   [/Los 5 días|Los cinco días/, '«Los 5 días»'],
   [/El Programa Completo/, '«El Programa Completo»'],
   [/'\$5\.000'/, 'el precio 5.000'],
-  [/'\$1\.000'/, 'el precio 1.000 de La Base'],
+  // '$1.000' salió de esta lista el 9 dic 2026: TCD fijó La Base en 1.000.
+  [/'\$997'/, 'el precio 997 de La Base'],
 ];
 
 for (const [rx, nombre] of VIEJOS) {

@@ -45,7 +45,7 @@ export interface Destino {
 
 export const DESTINOS: Destino[] = [
   { id: 'dashboard', label: 'Hoy', icon: LayoutDashboard, desc: 'Tu día, en orden', minPilar: 0 },
-  { id: 'roadmap', label: 'El Camino', icon: Map, desc: 'Tus sesiones, una por día', minPilar: 0 },
+  { id: 'roadmap', label: 'El Camino', icon: Map, desc: 'Tus jornadas, una por día', minPilar: 0 },
   { id: 'entrenadores', label: 'Entrenadores', icon: Dna, desc: 'Practica con quien te corrige', minPilar: 0 },
   { id: 'adn', label: 'Mi ADN', icon: Sparkles, desc: 'Las piezas que ya sellaste', minPilar: 0 },
   { id: 'coach', label: 'Tu Mentor', icon: MessageSquare, desc: 'Tu guía del proceso', minPilar: 0 },

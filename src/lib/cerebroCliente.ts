@@ -188,7 +188,7 @@ export function titularDelCliente(
 
 /** Qué dice el botón de cada tarea. */
 export const QUE_HACE: Record<DestinoCliente, string> = {
-  sesion: 'Empezar la sesión',
+  sesion: 'Empezar la jornada',
   tablero: 'Ir a mis números',
   constructor: 'Ir a mis anuncios',
   entrenador: 'Hablar con quien sabe',

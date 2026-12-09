@@ -66,8 +66,8 @@ ok(terminado.diaDeTrabajo === 90 && terminado.alDia,
   'sin próxima jornada, terminó el Camino y manda el calendario');
 
 console.log('\n══ lo que se le dice al que falta ══');
-ok(/sesiones/.test(faltaParaLlegar(atrasado, 29)),
-  'se cuenta por SESIONES: «faltan 3 días» no depende de él, «faltan 3 sesiones» se puede hacer hoy');
+ok(/jornadas/.test(faltaParaLlegar(atrasado, 29)),
+  'se cuenta por JORNADAS: «faltan 3 días» no depende de él, «faltan 3 jornadas» se puede hacer hoy');
 ok(/día 15/.test(faltaParaLlegar(atrasado, 29)),
   'y le dice cuál es su próxima');
 ok(faltaParaLlegar(alDia, 29) === '', 'a quien ya llegó no se le dice nada');

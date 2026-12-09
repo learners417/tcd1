@@ -59,6 +59,7 @@ export default function PuertaSiguienteNivel() {
 
       {/* Qué abre, antes del botón: el que no sabe qué compra, no compra. */}
       <p className="text-[15px] text-cream/65 mt-4 leading-relaxed">{oferta.abre}</p>
+      {oferta.aparte && <p className="text-sm text-cream/55 mt-2 leading-relaxed">{oferta.aparte}</p>}
       <button onClick={abrir} className="w-full btn-primary py-3.5 rounded-xl text-[17px] font-bold mt-3">
         {oferta.boton} →
       </button>

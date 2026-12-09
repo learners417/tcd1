@@ -77,7 +77,7 @@ La regla es simple: una sesión por día, de lunes a viernes. Sábado y domingo 
 Y ahora, lo único que te pido antes de empezar. No es un formulario. Es un pacto.
 A los tuyos: a los que te formaron, y a los que dependen de ti. A tus pacientes: a los que ya ayudaste, y a los diez que todavía no te encontraron. Y a ti mismo: al profesional que decidió dejar de sobrevivir.
 Vas a escribirlo con tus palabras, con fecha, y lo vas a firmar. Tu palabra empeñada es el primer cinturón. Hazlo ahora.`,
-    esencia: 'El Tablero muestra tu sesión de hoy — piensa en el día, no en los 90. Una sesión por día, lu-vi, finde libre. Y antes de empezar: el Pacto, tu palabra empeñada a los tuyos, a tus pacientes y a ti mismo.',
+    esencia: 'El Tablero muestra tu jornada de hoy — piensa en el día, no en los 90. Una jornada por día, lu-vi, finde libre. Y antes de empezar: el Pacto, tu palabra empeñada a los tuyos, a tus pacientes y a ti mismo.',
   },
 
   // ═══════════════ FASE 1 · LIBERACIÓN · SANAR EL DINERO ═══════════════

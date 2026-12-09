@@ -189,7 +189,7 @@ export const CONSULTORIO: Pregunta[] = [
 
   // ─── Ritmo y cierre ──────────────────────────────────────────────────────
   { codigo: 'P6.4', p: 'No llego con los tiempos, me atrasé varios días.',
-    r: 'El camino no es un tren que se va. Retoma donde quedaste y sigue. Lo único que no conviene es saltear sesiones hacia adelante: cada una usa lo que selló la anterior.' },
+    r: 'El camino no es un tren que se va. Retoma donde quedaste y sigue. Lo único que no conviene es saltear jornadas hacia adelante: cada una usa lo que selló la anterior.' },
   { codigo: 'P7.10', p: '¿Qué pasa si al día 90 no llegué a los diez?',
     r: 'El tablero de los cinco sistemas dice cuál quedó en amarillo y por qué. Si cumpliste tus compromisos, seguimos trabajando sin costo hasta que esté andando. Eso es lo que firmamos el día 1.' },
 ];

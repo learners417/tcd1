@@ -132,7 +132,7 @@ export function evaluarMigracion(
       ? pendientes.length === 0
         ? 'Tu ADN quedó completo. Te toca activar.'
         : `Tu ADN está completo y te toca activar. Te quedaron ${pendientes.length} `
-          + `${pendientes.length === 1 ? 'sesión' : 'sesiones'} abiertas para cuando quieras.`
+          + `${pendientes.length === 1 ? 'jornada' : 'jornadas'} abiertas para cuando quieras.`
       : `Te faltan ${camposTotales - camposLlenos} de ${camposTotales} piezas para `
         + 'poder armar tus anuncios. Están abajo, y se completan en una sentada.',
   };

@@ -233,8 +233,8 @@ export function faltaEnLaAntesala(a: Antesala | null | undefined): string {
   if (hechos >= DIAS_MINIMOS) return '';
   const faltan = DIAS_MINIMOS - hechos;
   return faltan === 1
-    ? 'Te falta un día para que se abra tu sesión 1.'
-    : `Te faltan ${faltan} días para que se abra tu sesión 1.`;
+    ? 'Te falta un día para que se abra tu jornada 1.'
+    : `Te faltan ${faltan} días para que se abra tu jornada 1.`;
 }
 
 /** La fecha con la que arranca el Camino: el día en que la antesala quedó lista. */

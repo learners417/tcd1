@@ -106,7 +106,7 @@ AGENTES = [
 ]
 
 FRENOS = [
- ("F-ORDEN","No se abre una sesión sin cerrar la anterior, salvo que su evidencia dependa de que otro pague",
+ ("F-ORDEN","No se abre una jornada sin cerrar la anterior, salvo que su evidencia dependa de que otro pague",
   "evidencia_anterior_aprobada or anterior.avanza_sin_evidencia",
   "El orden es el método. Terminá la de ayer."),
  ("F-PAGINA","Del día 16 en adelante, nada abre sin el enlace de la página","adn.sistema.url_pagina",
@@ -181,7 +181,7 @@ def ev(tipo, nombre, valida, mercado=False, pide=None):
     return {"tipo": tipo, "nombre": nombre, "valida": valida, "del_mercado": mercado,
             "pide": pide or pedido(tipo, nombre)}
 
-add(0,"entrega_tecnica","Entrega técnica y llamada de bienvenida",minutos=20,
+add(0,"entrega_tecnica","Tu alta y tu primer ingreso",minutos=20,
     evidencias=[ev("evento","Primer ingreso","alta en TCD y MCD registrada")],
     nota="Lo ejecuta el equipo. Subcuenta, número nuevo de WhatsApp, permisos solo de pagos y calendario.")
 

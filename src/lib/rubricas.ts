@@ -45,7 +45,7 @@ export const RUBRICAS: Record<string | number, Rubrica> = {
       { pregunta: '¿Están avisados?', busca: 'Derivar a alguien que no sabe que lo derivas es mandarle un problema.' },
     ],
     descalificador: "Un criterio que no se puede mirar: «los que no están listos», «los que no tienen ganas».",
-    donde_se_arregla: "Vuelve a tu sesión del día 10, la de tu programa: quién entra sale de ahí.",
+    donde_se_arregla: "Vuelve a tu jornada del día 10, la de tu programa: quién entra sale de ahí.",
     bloquea: false,
   },
   'P9B.d58': {
@@ -56,7 +56,7 @@ export const RUBRICAS: Record<string | number, Rubrica> = {
       { pregunta: '¿Tiene precio y plazo?', busca: 'Sin los dos, la conversación de renovación no se puede cerrar.' },
     ],
     descalificador: "Ofrecerle el mismo programa otra vez al mismo precio.",
-    donde_se_arregla: "Vuelve a tu sesión del día 10 y arma el escalón que sigue.",
+    donde_se_arregla: "Vuelve a tu jornada del día 10 y arma el escalón que sigue.",
     bloquea: false,
   },
   'P9B.d61': {
@@ -89,7 +89,7 @@ export const RUBRICAS: Record<string | number, Rubrica> = {
       { pregunta: '¿Lo elegido se puede terminar antes del día 90?', busca: 'Si pide dos semanas de trabajo, no es para esta ventana.' },
     ],
     descalificador: "Marcar todo como «anda solo» sin haber faltado una semana para comprobarlo.",
-    donde_se_arregla: "Vuelve a tu sesión del día 44 y mira qué quedó grabado de verdad.",
+    donde_se_arregla: "Vuelve a tu jornada del día 44 y mira qué quedó grabado de verdad.",
     bloquea: false,
   },
 
@@ -412,7 +412,7 @@ export const RUBRICAS: Record<string | number, Rubrica> = {
       { pregunta: '¿Dura menos de ocho minutos?', busca: 'Cuenta las palabras: 130 por minuto.' },
     ],
     descalificador: 'Que se pueda cortar por la mitad sin que se pierda nada. Si los primeros cuatro minutos son presentación, trayectoria y contexto, el video empieza en el minuto cuatro y ahí ya no queda nadie.',
-    donde_se_arregla: 'El bloque que falta casi siempre es el vacío. Vuelve a la sesión del día 24 y escríbelo tú.',
+    donde_se_arregla: 'El bloque que falta casi siempre es el vacío. Vuelve a la jornada del día 24 y escríbelo tú.',
     bloquea: true,
   },
 
@@ -456,7 +456,7 @@ export const RUBRICAS: Record<string | number, Rubrica> = {
       { pregunta: '¿Cada conversación tiene fecha?', busca: 'Sin fecha, la transición no ocurre nunca.' },
     ],
     descalificador: 'Que todos queden en el grupo de "sube de precio". Eso no es una transición: es una ilusión. Siempre hay alguien que termina y alguien que se deriva.',
-    donde_se_arregla: 'Si te cuesta poner a alguien en "se deriva", eso es lealtad, no logística. Está en la sesión del día 3.',
+    donde_se_arregla: 'Si te cuesta poner a alguien en "se deriva", eso es lealtad, no logística. Está en la jornada del día 3.',
     bloquea: false,
   },
 };

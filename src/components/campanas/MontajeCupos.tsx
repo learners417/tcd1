@@ -271,7 +271,7 @@ export default function MontajeCupos(
           con tus seis números de la semana y con dónde se corta tu captación.
         </p>
         <p className="mt-3 text-[18px] leading-relaxed text-cream/85">
-          Tus sesiones del Camino siguen ahí, debajo. Lo que cambia es qué
+          Tus jornadas del Camino siguen ahí, debajo. Lo que cambia es qué
           miras primero.
         </p>
         <p className="mt-4 text-[17px] leading-relaxed text-cream/65">
@@ -473,7 +473,7 @@ export default function MontajeCupos(
                 )}
                 {c.sesion && !verificado(c.id) && (
                   <span className="block text-sm text-cream/45 mt-1">
-                    Se sella en la sesión «{c.sesion}» de tu Camino.
+                    Se sella en la jornada «{c.sesion}» de tu Camino.
                   </span>
                 )}
                 {c.tutorial && !verificado(c.id) && (

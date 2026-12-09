@@ -57,7 +57,7 @@ import { NOMBRE_PLAN, PRECIO_FUNDADOR, checkoutUrl } from './planes';
  * ═══ 6 DE DICIEMBRE DE 2026: EL CANDADO OFRECE TU SISTEMA ═══
  *
  * Javo rehízo la escalera: 97 la entrada, 497 «Tu Sistema» con los 90 días y
- * toda la app, 997 «La Base» con lo mismo más tres sesiones con él. Así que
+ * toda la app, 1.000 «La Base» con lo mismo más tres revisiones suyas por video. Así que
  * el candado del día 6 —y cualquier candado— ofrece el escalón más barato que
  * lo abre: Tu Sistema. La Base, la mentoría y la instalación suman a Javo,
  * no más app, y se venden en la llamada.
@@ -72,6 +72,11 @@ export type OfertaArmada = {
   precio: string;
   boton: string;
   abre: string;
+  /**
+   * Lo que cuesta además, dicho ANTES de pagar (marketing sincero, 9 dic
+   * 2026). Vacío si no cuesta nada más.
+   */
+  aparte?: string;
   checkout: string;
   mensaje: string;
 };
@@ -85,6 +90,13 @@ export function laOfertaDeTuSistema(): OfertaArmada {
     precio,
     boton: `Abrir ${nombre} · ${precio}`,
     abre: 'Los 90 días completos y toda la app, a tu ritmo.',
+    /*
+     * 9 dic 2026 (TCD): el 497 trae un mes de subcuenta de GHL sin costo y
+     * desde el mes 2 la paga el cliente. Y la pauta la pone él desde que
+     * enciende sus campañas (día 31 del seed). Se dice acá, junto al botón,
+     * no después de cobrar.
+     */
+    aparte: 'Aparte, para que lo sepas antes: el primer mes de tu cuenta en el sistema de agenda y cobros (GHL) va sin costo, y desde el mes 2 la pagas tú. Y desde el día 31, cuando enciendes tus campañas, la pauta en Meta también es tuya, con el presupuesto que elijas.',
     checkout: checkoutUrl('verde'),
     mensaje: `Hola · Quiero abrir ${nombre} (${precio})`,
   };
@@ -127,7 +139,7 @@ export function queAbreLaOferta(t: Ticket): string {
    * Los tres abren los 90 días. Lo que cambia entre ellos es cuánto Javo hay
    * adentro, y eso es lo que dice cada línea.
    */
-  if (t === 'base') return 'Los 90 días completos, con tres sesiones a solas con Javo.';
+  if (t === 'base') return 'Los 90 días completos, y Javo revisa tu trabajo tres veces por video.';
   if (t === 'ascenso') return 'Los 90 días completos, acompañado en la mentoría de cada semana.';
   /*
    * La Instalación también abre los 90 días, pero eso no es lo que se compra:
