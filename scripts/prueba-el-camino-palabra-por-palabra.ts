@@ -79,7 +79,9 @@ const CAMBIOS: [string, string][] = [
   ['Elige UNO de los que se apagan y déjalo andando antes del día 90',
    'Elige uno solo de los que se apagan y déjalo andando antes del día 90'],
   ['Si todavía no, elige qué corriges: anuncios, VSL, oferta, triage o perfil',
-   'Si todavía no, elige qué corriges: anuncios, video, oferta, triage o perfil'],
+   // 9 dic 2026: el control del día 80 es contra el 10K y ya no abre ni cierra
+   // el ecosistema, así que el paso no arranca con «si todavía no».
+   'Elige qué corriges para cerrar lo que falta: anuncios, video, oferta, triage o perfil'],
   ['Contesta las mismas preguntas del día 3',
    'Contesta las mismas preguntas del día 1'],
   ['Recién ahí la app destapa el número del día 3',

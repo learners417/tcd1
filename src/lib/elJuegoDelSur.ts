@@ -42,6 +42,7 @@
  */
 
 import { PAISAJES, paisajeDelDia, tramoDelPaisaje } from './losCincoPaisajes';
+import { roadmap } from './roadmapSeed';
 
 /* ═══════════════ 1 · TU VASO ═══════════════ */
 
@@ -59,6 +60,21 @@ export const MARCAS: MarcaDelVaso[] = [
   { en: 66, nombre: 'La travesía' },
   { en: 100, nombre: 'La otra orilla' },
 ];
+
+/*
+ * LA SEMANA DE TRES (9 dic 2026). Desde la semana 2 una jornada suma el
+ * trabajo de dos días de antes. El libro cuenta una piedra por día de
+ * trabajo, así que la jornada sumada vale por los días que trae: si no, el
+ * vaso no se llenaba nunca aunque el cliente hiciera todo.
+ */
+const DIAS_QUE_VALE = new Map(
+  roadmap.jornadas.map((j) => [j.dia, j.dias_de_trabajo ?? 1] as const),
+);
+
+/** Cuántos días de trabajo valen las jornadas cerradas. */
+export function diasQueValen(diasHechos: number[]): number {
+  return diasHechos.reduce((n, d) => n + (DIAS_QUE_VALE.get(d) ?? 1), 0);
+}
 
 export function piedras(diasHechos: number, pasosAfueraHechos: number): number {
   return diasHechos * PIEDRA_POR_DIA + pasosAfueraHechos * PIEDRA_POR_PASO_AFUERA;

@@ -23,7 +23,7 @@ export const TUTORIALES: Record<string, TutorialTecnico> = {
 
   // ─── Los que faltaban del Camino nuevo (24 sep) ───────────────────
   'perfil-y-pagina': {
-    dia: 16,
+    dia: 17,
     codigo: 'perfil-y-pagina',
     titulo: 'Tu perfil y tu página, publicados hoy',
     intro: 'Son las dos direcciones donde alguien te busca y decide. No tienen que quedar lindas: tienen que estar arriba y decir lo mismo.',
@@ -137,7 +137,7 @@ export const TUTORIALES: Record<string, TutorialTecnico> = {
     siFalla: 'Si el DM no llega: revisa que tu Instagram sea cuenta profesional y esté conectada en Settings → Integrations, que el workflow esté PUBLICADO (no en borrador), y que la palabra del comentario coincida exacto. Prueba siempre desde otra cuenta, nunca desde la tuya.',
   },
   'P4.5b': {
-    dia: 16,
+    dia: 17,
     codigo: 'P4.5b',
     titulo: 'Conectar tu dominio (tu dirección digital)',
     intro: 'Tu dominio es tu dirección propia en internet, como "tunombre.com". Le da seriedad a todo. Es técnico pero te llevo de la mano.',

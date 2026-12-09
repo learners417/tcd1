@@ -911,7 +911,7 @@ export default function WelcomeWizard({ profile, onComplete }: WelcomeWizardProp
                 si esto le sirve: iba al 45% en itálica, la letra de la nota al
                 pie. */}
             {dxAvatar && (
-              <p className="text-sm text-cream/80">Listo. Con esto tu ADN ya tiene su semilla. Tu plan: <strong className="text-gold">{VOC('10 {{consultantes}} a tu precio digno')} y 10 horas menos por semana — en 90 días</strong>. Cinco estaciones, del lago al bosque, una sesión por día.</p>
+              <p className="text-sm text-cream/80">Listo. Con esto tu ADN ya tiene su semilla. Tu objetivo: <strong className="text-gold">10K en 84 días</strong>. Tu cuenta: {VOC('10 {{consultantes}}')} a 1.000 USD, o menos si tu programa vale más. Es un objetivo, no una garantía. Cinco estaciones, del lago al bosque, tres jornadas por semana.</p>
             )}
 
           </div>
@@ -1197,7 +1197,7 @@ export default function WelcomeWizard({ profile, onComplete }: WelcomeWizardProp
               {VOC('Ya diste el primer paso más difícil: decidir que tu trabajo vale lo suficiente como para invertir en él. Eso mismo — cobrar con dignidad — es lo que vas a aprender a hacer con cada {{consultante}}.')}
             </p>
             <p className="text-sm text-cream/70 leading-relaxed mb-2">
-              {esCincoDias ? <>Estás por empezar <strong className="text-cream/90">tus 5 días</strong>: una jornada guiada por día — 30 minutos, un paso por pantalla. El viernes muestras tu precio en la comunidad y el lunes lo cobras.</> : <>Estás por empezar un camino de 90 días: <strong className="text-cream/90">una jornada de trabajo por día</strong> (de 45 minutos a 2 horas; la primera semana, la del dinero, pide un poco más), de lunes a viernes. Cada jornada te deja algo construido. Cada hito se prueba con evidencia. Cada logro real gana un grado, del blanco al negro: <strong className="text-gold">{VOC('10 {{consultantes}} de $1.000')}</strong>.
+              {esCincoDias ? <>Estás por empezar <strong className="text-cream/90">tus 5 días</strong>: una jornada guiada por día — 30 minutos, un paso por pantalla. El viernes muestras tu precio en la comunidad y el lunes lo cobras.</> : <>Estás por empezar un camino de 90 días: <strong className="text-cream/90">tres jornadas por semana, lunes, miércoles y viernes</strong> (unas 4 horas por semana; la primera, la del dinero, va de lunes a viernes). En total son unas 56 horas. Cada jornada te deja algo construido. Cada hito se prueba con evidencia. Cada logro real gana un grado, del blanco al negro, con un objetivo: <strong className="text-gold">10K en 84 días</strong>. Es un objetivo, no una garantía.
             </>}</p>
             <p className="text-sm text-cream/80 leading-relaxed mb-6">
               Lo haces a tu ritmo, con <span className="text-gold font-semibold">los libros y el Mentor</span>. Si te trabas, escribes en la comunidad y el equipo te responde por escrito.

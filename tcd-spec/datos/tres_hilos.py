@@ -151,7 +151,7 @@ LECCIONES = [
     ("lago", 29, "Tu empresa de uno, en una página", 45, "«Fue suerte»",
      "gratitud", "Gratitud",
      "Tu empresa de uno en una página, y lo que sentiste al ver ese cobro, contado a alguien."),
-    ("lago", 8, "Diez de 1.000, en 90 días", 47, "El miedo a los números",
+    ("lago", 8, "Diez de 1.000, en 84 días: tu objetivo", 47, "El miedo a los números",
      "suspiro-ciclico", "Suspiro cíclico",
      "Tus cuatro números cargados, sin un adjetivo."),
     ("lago", 12, "Lo que entró de afuera se puede revisar", 52, "La crítica",

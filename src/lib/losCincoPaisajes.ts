@@ -193,7 +193,7 @@ export const PAISAJES: Paisaje[] = [
       'Tu sistema es el cauce. Lo que repetiste tres veces esta semana, se '
       + 'graba: ahí deja de necesitarte. Lo que queda en vivo es lo único que '
       + 'solo haces tú.',
-    dias: 'Días 36 a 84 · se arma del 36 al 44',
+    dias: 'Días 36 a 84 · se arma del 36 al 43',
     color: { lecho: '#144646', fondo: '#1F6E6E', claro: '#A8DCDC', medio: '#3E9B9B', hondo: '#0E4747' },
     // la curva del río donde se ve el cauce
     foco: 0.58,
@@ -213,7 +213,7 @@ export const PAISAJES: Paisaje[] = [
       'Tu marca es lo que queda cuando dejas de empujar. Se construye con lo que '
       + 'ya eres —tu historia, tus años de consulta— y crece por abajo, donde no '
       + 'se ve, mucho antes de que se note arriba.',
-    dias: 'Días 85 a 90 · se arma del 85 al 86',
+    dias: 'Días 85 a 90 · se arma el 85',
     color: { lecho: '#17301F', fondo: '#1E3A2B', claro: '#8FB89A', medio: '#3E6B4E', hondo: '#0E2017' },
     // la línea de tierra con las raíces que se tocan
     foco: 0.70,

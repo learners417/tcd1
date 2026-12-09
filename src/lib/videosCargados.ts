@@ -53,7 +53,7 @@ export const VIDEOS_POR_JORNADA: Record<string | number, string> = {
 
   // ── Lupe, paso a paso en pantalla ──
   'L-01': 'https://youtu.be/5R5JDKEDaY0',        // día 1 · Tu primer ingreso a la plataforma
-  'L-06': 'https://youtu.be/rK87Gb40ykU',        // día 16 · Tu subdominio (dominio y DNS)
+  'L-06': 'https://youtu.be/rK87Gb40ykU',        // día 17 · Tu subdominio (dominio y DNS)
   'L-07': 'https://youtu.be/LzU5fRc4IgE',        // día 17 · Subir tu video a la página
   'L-11': 'https://youtu.be/OFlWSTL8f-w',        // día 29 · Tu página y perfil profesional
   'L-12': 'https://youtu.be/Ei5x-_sXKhc',        // día 29 · Business y cuenta publicitaria
@@ -64,7 +64,7 @@ export const VIDEOS_POR_JORNADA: Record<string | number, string> = {
   'L-08': 'https://youtu.be/B0RmylnND9M',        // día 17 · Cómo calendarizar tu semana
   'L-10': 'https://youtu.be/v8V29ZOBBqI',        // día 17 · Optimizar tu calendario
   'L-15': 'https://youtu.be/HDiuvy7BHlE',        // día 31 · Responder solo a quien comenta o escribe
-  'L-17': 'https://youtu.be/fiSk_TQpESk',        // día 23 · Grabar y transcribir tus llamadas con Fathom
+  'L-17': 'https://youtu.be/fiSk_TQpESk',        // día 22 · Grabar y transcribir tus llamadas con Fathom
 };
 
 export interface VideoComplemento {
@@ -170,6 +170,20 @@ export function videoDeCadaJornada<
       return id ? { ...meta, video_youtube_id: id } : meta;
     }),
   }));
+}
+
+/**
+ * Los videos de los días que se sumaron a una jornada (semana de tres): en
+ * `VIDEOS_POR_JORNADA` siguen guardados por su día de origen.
+ */
+export function videosDeLosDias(dias: number[]): { dia: number; id: string }[] {
+  const out: { dia: number; id: string }[] = [];
+  for (const d of dias) {
+    const url = VIDEOS_POR_JORNADA[d];
+    const id = url ? idDeYoutube(url) : null;
+    if (id) out.push({ dia: d, id });
+  }
+  return out;
 }
 
 /** El video de una jornada, por su código. */

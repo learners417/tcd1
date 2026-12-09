@@ -67,11 +67,13 @@ for (const s of seed.sistemas) {
    * siga saliendo del seed —que es lo que esta lente vino a cuidar— y que
    * el de la estación lo contenga.
    */
-  const arma = `${s.dias}`.replace('-', ' al ');
-  ok(p?.dias.includes(`se arma del ${arma}`) === true,
+  // Con la semana de tres un sistema puede armarse en una sola jornada
+  // (el ecosistema, el 85): entonces dice «se arma el 85».
+  const arma = `${s.dias}`.includes('-') ? `del ${`${s.dias}`.replace('-', ' al ')}` : `el ${s.dias}`;
+  ok(p?.dias.includes(`se arma ${arma}`) === true,
     `con sus días de armado, sacados del Camino: «${arma}» en «${p?.dias}»`);
   const estacion = /^Días (\d+) a (\d+)/.exec(p?.dias ?? '');
-  const [desdeArma, hastaArma] = s.dias.split('-').map(Number);
+  const [desdeArma, hastaArma = desdeArma] = s.dias.split('-').map(Number);
   ok(estacion !== null
     && Number(estacion[1]) <= desdeArma
     && Number(estacion[2]) >= hastaArma,

@@ -131,27 +131,26 @@ ok(/crear_tarea_del_sistema/.test(cron),
 // ── 5 · La segunda mitad del Camino ────────────────────────────────────────
 console.log('\n══ los días 50 al 90 ══');
 const seed = JSON.parse(readFileSync('src/lib/roadmap.seed.json', 'utf-8')) as {
-  jornadas: Array<{ dia: number; tipo: string; minutos: number; titulo: string; pasos: string[] }>;
+  jornadas: Array<{ dia: number; tipo: string; minutos: number; titulo: string; pasos: string[]; dias_sumados?: number[] }>;
 };
 const tramo = seed.jornadas.filter((j) => j.dia >= 50 && j.dia <= 90);
-const campo = tramo.filter((j) => j.tipo === 'campo').length;
 const minutos = tramo.reduce((t, j) => t + (j.minutos || 0), 0);
-ok(campo <= 12, `quedan ${campo} días sin sesión (eran 24)`);
 ok(minutos >= 1000, `${minutos} minutos de trabajo en el tramo (eran 735)`);
-// Las doce que entraron en días que estaban vacíos. Las que ya existían no se
-// miden con esta vara: la del día 86 son noventa minutos a propósito.
+// Las doce que entraron en días que estaban vacíos. Desde la semana de tres
+// (9 dic 2026) viven sumadas a la jornada de al lado: ninguna se perdió.
 const DIAS_NUEVOS = [51, 53, 54, 58, 60, 61, 65, 67, 68, 72, 74, 79];
-const nuevas = tramo.filter((j) => DIAS_NUEVOS.includes(j.dia));
-ok(nuevas.length === 12, `entraron las doce (${nuevas.length})`);
-ok(nuevas.every((j) => j.tipo === 'sesion' && j.pasos.length >= 3),
+const conTrabajo = new Set(tramo.filter((j) => j.tipo !== 'campo')
+  .flatMap((j) => [j.dia, ...(j.dias_sumados ?? [])]));
+ok(DIAS_NUEVOS.every((d) => conTrabajo.has(d)), 'las doce siguen en el Camino, sumadas a su jornada');
+ok(tramo.filter((j) => j.tipo !== 'campo').every((j) => j.pasos.length >= 1),
   'cada una trae sus pasos: una sesión sin pasos es un título');
 
-// Los días de atender no se llenan del todo: la promesa es cuatro horas y diez
-// consultantes, y ocuparle los cinco días rompe lo que el programa vino a
-// arreglar.
-ok(nuevas.every((j) => (j.minutos || 0) <= 30),
-  'y ninguna pasa de media hora: son días de atender, no de construir');
-ok(tramo.filter((j) => j.tipo === 'campo').length >= 10,
+// La semana de tres: lunes, miércoles y viernes. Martes, jueves y el fin de
+// semana quedan libres para atender (la graduación del 90 cae en sábado).
+const DIA_SEMANA = (d: number) => (d - 1) % 7; // 0 = lunes
+ok(tramo.filter((j) => j.tipo !== 'campo' && j.dia !== 90).every((j) => [0, 2, 4].includes(DIA_SEMANA(j.dia))),
+  'del 50 al 89 se trabaja lunes, miércoles y viernes');
+ok(tramo.filter((j) => j.tipo === 'campo').length >= 20,
   'y quedan días enteros libres para atender');
 
 console.log('\n══ y cada una se puede juzgar ══');

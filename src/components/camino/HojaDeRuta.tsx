@@ -53,7 +53,7 @@ export default function HojaDeRuta({ fechaInicio, completadas, diaDeHoy, onCerra
       </div>
 
       <p className="mt-2 text-[17px] text-cream/70">
-        {hechas} de {conTrabajo} jornadas hechas.{arrancaLunes ? ' Sábados y domingos son tuyos.' : ''}
+        {hechas} de {conTrabajo} jornadas hechas.{arrancaLunes ? ' Desde la semana 2 son lunes, miércoles y viernes: el resto es tuyo.' : ''}
       </p>
 
       <ul className="mt-4 space-y-2">

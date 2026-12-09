@@ -212,7 +212,7 @@ export function armarEncargo(plantilla: string, datos = datosDelCliente()): Enca
  * · Hablan en la voz del cliente, no en la de la app: el cliente los pega tal
  *   cual en su conversación.
  */
-export const ENCARGOS: Record<string, string> = {
+export const ENCARGOS: Record<string, string | string[]> = {
 
   /* Día 1 · Tu punto de partida — las instrucciones de su proyecto en Claude. */
   'P0.0': `Quiero que seas mi asistente de trabajo para los próximos noventa días.
@@ -258,8 +258,10 @@ Revisa esto antes de quedarte con uno: que las etapas vayan en el orden en que
 de verdad ocurren, que ninguna sea un paso administrativo, y que el nombre lo
 puedas decir en voz alta en una llamada sin explicarlo.`,
 
-  /* Día 10 · Tu programa de 1.000 USD, en una página. */
-  'P2.d10': `Soy {especialidad} en {pais} y trabajo con {avatar}.
+  /* Día 10 · Tu programa y tus guiones: la semana de tres suma las dos
+     jornadas, así que lleva dos encargos, uno detrás del otro. */
+  'P2.d10': [
+    `Soy {especialidad} en {pais} y trabajo con {avatar}.
 
 Mi promesa es: {promesa}
 Mi método es: {metodo}
@@ -280,8 +282,7 @@ Cuando la tengas, revisa esto antes de usarla: que el punto 2 se pueda medir,
 que el punto 5 sea algo que puedas cumplir, y que no haya ni una frase que no
 dirías en una llamada.`,
 
-  /* Día 11 · Tus guiones. */
-  'P2.d11': `Soy {especialidad} en {pais}. Trabajo con {avatar} y mi promesa es
+    `Soy {especialidad} en {pais}. Trabajo con {avatar} y mi promesa es
 {promesa}.
 
 Escríbeme tres guiones cortos para grabar a cámara, de cuarenta a sesenta
@@ -300,9 +301,11 @@ sin «te cuento algo», sin cifras. En castellano {dialecto}.
 
 Antes de grabarlos revisa que el punto 1 sea algo que de verdad escuchaste
 decir a un consultante tuyo, y que los tres hablen de momentos distintos.`,
+  ],
+
 
   /* Día 16 · Tu perfil y tu página, publicados. */
-  'P3.d16': `Soy {especialidad} en {pais}. Mi nicho es {nicho} y trabajo con {avatar}.
+  'P3.d17': `Soy {especialidad} en {pais}. Mi nicho es {nicho} y trabajo con {avatar}.
 
 Mi promesa: {promesa}
 Mi oferta: {oferta}
@@ -331,7 +334,7 @@ con tus palabras, que el botón abra tu calendario de verdad, y que se lea bien
 en tu teléfono.`,
 
   /* Día 18 · Le avisas a tu entorno. */
-  'P4.d18': `Soy {especialidad} y trabajo con {avatar}. Mi oferta nueva es: {oferta}
+  'P4.d19': `Soy {especialidad} y trabajo con {avatar}. Mi oferta nueva es: {oferta}
 
 Escríbeme cuatro mensajes de WhatsApp para avisarle a mi entorno que empiezo
 con esto. Uno para cada caso:
@@ -351,7 +354,7 @@ Antes de mandarlos revisa que el 2 no haga sentir culpa por haber dejado de
 venir, y que ninguno de los cuatro empiece con la misma frase.`,
 
   /* Día 25 · Tu recuperador. */
-  'P5.d25': `Soy {especialidad} y trabajo con {avatar}. Mi oferta es: {oferta}
+  'P5.d24': `Soy {especialidad} y trabajo con {avatar}. Mi oferta es: {oferta}
 
 Escríbeme una secuencia de cinco mensajes para quien pidió información o
 agendó y después no contestó más.
@@ -372,7 +375,7 @@ Revisa antes de cargarlos: que puedas mandar el quinto sin incomodidad, y que
 ninguno dependa de un descuento.`,
 
   /* Día 30 · Tus tres anuncios, listos para salir. */
-  'P6.d30': `Soy {especialidad} y trabajo con {avatar} en {pais}.
+  'P6.d29': `Soy {especialidad} y trabajo con {avatar} en {pais}.
 
 Mi promesa: {promesa}
 Mi oferta: {oferta}
@@ -398,7 +401,7 @@ Antes de grabarlos, revisa que el punto 1 sea algo que de verdad le pasó a
 tus consultantes, y que los tres momentos sean distintos entre sí.`,
 
   /* Día 39 · Tus etapas, con lo que pidieron los tres. */
-  'P8.2': `Soy {especialidad}. Mi método es {metodo} y mi oferta es {oferta}.
+  'P7.d38': `Soy {especialidad}. Mi método es {metodo} y mi oferta es {oferta}.
 
 Esto es lo que mis primeros consultantes pidieron o preguntaron durante la
 entrega:
@@ -490,6 +493,16 @@ las otras seis, y que ninguno se lea como un anuncio.`,
 
 /** El encargo de una jornada, ya armado. `null` si esa jornada no tiene. */
 export function encargoDe(codigo: string): EncargoArmado | null {
-  const plantilla = ENCARGOS[codigo];
-  return plantilla ? armarEncargo(plantilla) : null;
+  return encargosDe(codigo)[0] ?? null;
+}
+
+/** Las plantillas de una jornada, en orden. Una jornada sumada puede traer dos. */
+export function plantillasDe(codigo: string): string[] {
+  const p = ENCARGOS[codigo];
+  return p === undefined ? [] : Array.isArray(p) ? p : [p];
+}
+
+/** Todos los encargos de una jornada, ya armados y en orden. */
+export function encargosDe(codigo: string): EncargoArmado[] {
+  return plantillasDe(codigo).map((p) => armarEncargo(p));
 }

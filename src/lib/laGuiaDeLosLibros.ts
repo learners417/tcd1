@@ -41,7 +41,7 @@ export const DESPUES_DE: ReadonlyArray<readonly [string, string]> = [
   ['cerrar el día 5', 'leer su graduación y elegir: seguir con el libro o abrir los 90 días con Tu Sistema'],
   ['perderse dos días o más', 'volver a la última lección abierta, sin recuperar lo perdido'],
   ['tener una duda', 'preguntarte a ti primero; si no alcanza, a la comunidad, por escrito'],
-  ['terminar un libro', 'volver a medirse (días 42 y 84) y abrir el libro siguiente del sur'],
+  ['terminar un libro', 'volver a medirse (días 40 y 82) y abrir el libro siguiente del sur'],
   ['el día 90', 'graduarse, comparar su rueda y sus números, y mirar lo que sigue'],
 ];
 

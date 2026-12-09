@@ -64,11 +64,13 @@ ok(jornadaPorDia.get(5)!.pausa?.dicha === 'Seis por minuto, antes de escribirlo'
 // ── 2 · el paso afuera ─────────────────────────────────────────────────────
 console.log('══ el paso afuera ══');
 const conAfuera = jornadas.filter((j) => j.paso_afuera);
-ok(conAfuera.length === 28, `los 28 días sin nada visible traen su paso afuera (son ${conAfuera.length})`);
+// La semana de tres (9 dic 2026): lecciones y pasos afuera de los días
+// sumados viajan a su jornada; quedan 25 días con lección y 22 con paso afuera.
+ok(conAfuera.length === 22, `los 22 días sin nada visible traen su paso afuera (son ${conAfuera.length})`);
 ok(conAfuera.every((j) => j.acciones_campo.length === 0),
   'y ninguno cae en un día que ya pide salir al mundo: exponerse se entrena donde no está pedido');
-ok(jornadas.filter((j) => !j.paso_afuera).length === 63,
-  'los otros 63 vienen sin nada: la app no anuncia lo que falta');
+ok(jornadas.filter((j) => !j.paso_afuera).length === 69,
+  'los otros 69 vienen sin nada: la app no anuncia lo que falta');
 
 // ── 3 · el tramo del medio: que lleguen a la pantalla ──────────────────────
 console.log('══ de la jornada a la pantalla ══');
@@ -86,10 +88,10 @@ for (const dia of [1, 5, 13, 40, 74, 90]) {
 }
 
 const metasConLeccion = metas.filter((m) => m.leccion.length > 0);
-ok(metasConLeccion.length === 27,
-  `los 27 días con lección llegan con ella (llegan ${metasConLeccion.length})`);
-ok(metas.filter((m) => m.paso_afuera).length === 28,
-  'y los 28 con paso afuera, también');
+ok(metasConLeccion.length === 25,
+  `los 25 días con lección llegan con ella (llegan ${metasConLeccion.length})`);
+ok(metas.filter((m) => m.paso_afuera).length === 22,
+  'y los 22 con paso afuera, también');
 
 // ── 4 · el nombre del libro ────────────────────────────────────────────────
 console.log('══ el nombre del libro ══');

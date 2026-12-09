@@ -11,7 +11,8 @@ import { SEED_ROADMAP_V2, codigoDelDia } from '../src/lib/roadmapSeed';
 let fallas = 0;
 const ok = (c: boolean, m: string, d = '') => { console.log(`${c ? '✓' : '✗'} ${m}${c || !d ? '' : ' — ' + d}`); if (!c) fallas++; };
 
-const TECNICAS = [16, 17, 29, 31, 38];
+// La semana de tres (9 dic 2026): el 16 se sumó al 17.
+const TECNICAS = [17, 29, 31, 38];
 const metas = SEED_ROADMAP_V2.flatMap((p) => p.metas);
 
 console.log('\n── las cinco jornadas técnicas ──');

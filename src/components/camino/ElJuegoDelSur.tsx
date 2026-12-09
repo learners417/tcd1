@@ -18,7 +18,7 @@ import {
   VASO, MARCAS, piedras, piedrasEnElVaso, vasoLleno, marcaAlcanzada,
   rachaDe, SI_SE_CORTA, alMarcarPasoAfuera, colorDelDia, tramosDelMapa,
   PALABRAS, ECUACION, LO_QUE_ABRE,
-  leerPalabras, encontrarPalabra, cualDeLasDiez, estanLasDiez,
+  leerPalabras, encontrarPalabra, cualDeLasDiez, estanLasDiez, diasQueValen,
 } from '../../lib/elJuegoDelSur';
 
 interface Props {
@@ -48,7 +48,7 @@ export default function ElJuegoDelSur({
      no es». Una de las diez lleva tilde, así que pasaba seguido. */
   const [aviso, setAviso] = useState<string | null>(null);
 
-  const ganadas = piedras(diasHechos.length, marcados.length);
+  const ganadas = piedras(diasQueValen(diasHechos), marcados.length);
   const cuantas = piedrasEnElVaso(ganadas);
   const marca = marcaAlcanzada(cuantas);
   const racha = useMemo(

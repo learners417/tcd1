@@ -5,7 +5,7 @@
   "promesa": {
     "consultantes": 10,
     "jornada_horas": 4,
-    "dias_semana": 5
+    "dias_semana": 3
   },
   "sistemas": [
     {
@@ -26,12 +26,12 @@
     {
       "n": 4,
       "nombre": "Tu propia app",
-      "dias": "36-44"
+      "dias": "36-43"
     },
     {
       "n": 5,
       "nombre": "Tu ecosistema",
-      "dias": "85-86"
+      "dias": "85"
     }
   ],
   "piezas": [
@@ -119,7 +119,7 @@
     {
       "codigo": "P2.1",
       "titulo": "Tu método propio",
-      "dia": 9,
+      "dia": 8,
       "sistema": 2,
       "set": "pizarra",
       "minutos": 6,
@@ -155,7 +155,7 @@
     {
       "codigo": "P3.3b",
       "titulo": "Tu escalera de cinco niveles",
-      "dia": 46,
+      "dia": 45,
       "sistema": 2,
       "set": "pizarra",
       "minutos": 6,
@@ -164,7 +164,7 @@
     {
       "codigo": "P4.1a",
       "titulo": "Apertura del circuito",
-      "dia": 11,
+      "dia": 10,
       "sistema": 3,
       "set": "lago",
       "minutos": 1,
@@ -173,7 +173,7 @@
     {
       "codigo": "P4.1",
       "titulo": "El circuito completo",
-      "dia": 11,
+      "dia": 10,
       "sistema": 3,
       "set": "pizarra",
       "minutos": 7,
@@ -191,7 +191,7 @@
     {
       "codigo": "P4.2b",
       "titulo": "Tu perfil en veinte minutos",
-      "dia": 16,
+      "dia": 17,
       "sistema": 3,
       "set": "pantalla",
       "minutos": 3,
@@ -200,7 +200,7 @@
     {
       "codigo": "P4.2d",
       "titulo": "Crear tu página con Claude",
-      "dia": 16,
+      "dia": 17,
       "sistema": 3,
       "set": "pantalla",
       "minutos": 10,
@@ -209,7 +209,7 @@
     {
       "codigo": "P4.3e",
       "titulo": "Cómo se arma tu VSL",
-      "dia": 11,
+      "dia": 10,
       "sistema": 3,
       "set": "pantalla",
       "minutos": 8,
@@ -272,7 +272,7 @@
     {
       "codigo": "P5.4-i",
       "titulo": "Intro · antes de grabar llamadas",
-      "dia": 23,
+      "dia": 22,
       "sistema": 3,
       "set": "oficina",
       "minutos": 1.5,
@@ -281,7 +281,7 @@
     {
       "codigo": "P5.6",
       "titulo": "La autopsia de tu llamada",
-      "dia": 23,
+      "dia": 22,
       "sistema": 3,
       "set": "pizarra",
       "minutos": 5,
@@ -290,7 +290,7 @@
     {
       "codigo": "P4.5",
       "titulo": "Tu recuperador",
-      "dia": 25,
+      "dia": 24,
       "sistema": 3,
       "set": "pantalla",
       "minutos": 5,
@@ -326,7 +326,7 @@
     {
       "codigo": "P6.2",
       "titulo": "El alta, siete pasos y tres límites",
-      "dia": 37,
+      "dia": 36,
       "sistema": 4,
       "set": "oficina",
       "minutos": 6,
@@ -344,7 +344,7 @@
     {
       "codigo": "P8.2",
       "titulo": "Traer tu método y armar tus etapas",
-      "dia": 39,
+      "dia": 38,
       "sistema": 4,
       "set": "pantalla",
       "minutos": 7,
@@ -353,7 +353,7 @@
     {
       "codigo": "P8.4",
       "titulo": "Subir tus videos y materiales",
-      "dia": 44,
+      "dia": 43,
       "sistema": 4,
       "set": "pantalla",
       "minutos": 6,
@@ -398,7 +398,7 @@
     {
       "codigo": "P9.4",
       "titulo": "Las doce semanas escritas",
-      "dia": 86,
+      "dia": 85,
       "sistema": 5,
       "set": "pizarra",
       "minutos": 5,
@@ -416,7 +416,7 @@
     {
       "codigo": "P10.3",
       "titulo": "Qué sigue, a Desafío Matrix",
-      "dia": 88,
+      "dia": 87,
       "sistema": 0,
       "set": "lago",
       "minutos": 7,
@@ -455,14 +455,14 @@
     {
       "codigo": "L-05",
       "titulo": "Subir tu página y publicarla",
-      "dia": 16,
+      "dia": 17,
       "minutos": 4,
       "donde": "Sistema"
     },
     {
       "codigo": "L-06",
       "titulo": "Tu subdominio",
-      "dia": 16,
+      "dia": 17,
       "minutos": 3,
       "donde": "Sistema"
     },
@@ -539,35 +539,35 @@
     {
       "codigo": "L-17",
       "titulo": "Grabar tus llamadas",
-      "dia": 23,
+      "dia": 22,
       "minutos": 4,
       "donde": "Sistema"
     },
     {
       "codigo": "L-18",
       "titulo": "Tu bandeja y tu captación",
-      "dia": 25,
+      "dia": 24,
       "minutos": 7,
       "donde": "Sistema"
     },
     {
       "codigo": "L-19",
       "titulo": "Tus respuestas automáticas",
-      "dia": 25,
+      "dia": 24,
       "minutos": 5,
       "donde": "Sistema"
     },
     {
       "codigo": "L-20",
       "titulo": "Grabar y editar con el celular",
-      "dia": 86,
+      "dia": 85,
       "minutos": 5,
       "donde": "Celular"
     },
     {
       "codigo": "L-21",
       "titulo": "Programar tu contenido del mes",
-      "dia": 86,
+      "dia": 85,
       "minutos": 5,
       "donde": "Sistema"
     }
@@ -617,8 +617,8 @@
       "nombre": "Amarillo punta verde",
       "color": "#E8C24A",
       "punta": "#4E8C57",
-      "dia": 16,
-      "dia_estimado": 16,
+      "dia": 17,
+      "dia_estimado": 17,
       "significado": "Asoma el tallo",
       "forma": "Captura del perfil",
       "se_gana_con": "Captura del perfil",
@@ -633,8 +633,8 @@
       "dia": 19,
       "dia_estimado": 19,
       "significado": "La planta en pie",
-      "forma": "Audio del ancla",
-      "se_gana_con": "Audio del ancla",
+      "forma": "Veinte mensajes enviados",
+      "se_gana_con": "Veinte mensajes enviados",
       "por_evidencia": true,
       "en_ventana": false
     },
@@ -736,35 +736,35 @@
       "id": "sofi",
       "nombre": "Sofi",
       "rol": "tus mensajes",
-      "dia_estimado": 18,
+      "dia_estimado": 19,
       "se_abre_con": "veinte_mensajes_enviados"
     },
     {
       "id": "diego",
       "nombre": "Diego",
       "rol": "tu producto",
-      "dia_estimado": 9,
+      "dia_estimado": 8,
       "se_abre_con": "metodo_escrito"
     },
     {
       "id": "mateo",
       "nombre": "Mateo",
       "rol": "tu contenido",
-      "dia_estimado": 11,
+      "dia_estimado": 85,
       "se_abre_con": "oferta_sellada"
     },
     {
       "id": "caro",
       "nombre": "Caro",
       "rol": "tu cámara",
-      "dia_estimado": 16,
+      "dia_estimado": 17,
       "se_abre_con": "perfil_cerrado"
     },
     {
       "id": "lucas",
       "nombre": "Lucas",
       "rol": "tus llamadas",
-      "dia_estimado": 17,
+      "dia_estimado": 22,
       "se_abre_con": "w_dibujada"
     },
     {
@@ -791,7 +791,7 @@
     },
     {
       "id": "F-PAGINA",
-      "regla": "Del día 16 en adelante, nada abre sin el enlace de la página",
+      "regla": "Del día 17 en adelante, nada abre sin el enlace de la página",
       "apertura": "adn.sistema.url_pagina",
       "mensaje": "Sin página publicada, el guion del video no tiene dónde vivir."
     },
@@ -1019,7 +1019,7 @@
           "nombre": "Tus seis números de entrada",
           "valida": "los seis números de entrada cargados",
           "del_mercado": false,
-          "pide": "Contesta las seis preguntas. Quedan guardadas hasta el día 42, cuando vuelves a medir."
+          "pide": "Contesta las seis preguntas. Quedan guardadas hasta el día 40, cuando vuelves a medir."
         },
         {
           "tipo": "imagen",
@@ -1054,7 +1054,7 @@
       "cinturon": "10gup",
       "jornada_larga": false,
       "lleva": "Tu medición de entrada y tu hora real neta, escritas.",
-      "veredicto": "Ya sabes de dónde partes. El día 42 y el 84 lo vuelves a medir.",
+      "veredicto": "Ya sabes de dónde partes. El día 40 y el 82 lo vuelves a medir.",
       "acciones_campo": [],
       "nota": null,
       "paso_esencial": 5,
@@ -1347,7 +1347,7 @@
       "cinturon": null,
       "jornada_larga": false,
       "lleva": "Tu protocolo: si pasa esto, hago esto otro. Con tu gesto para arrancarlo.",
-      "veredicto": "Ese es tu reset y es tuyo: nadie te va a decir qué comer ni a qué hora levantarte. Lo pruebas esta semana y lo corriges el día 32.",
+      "veredicto": "Ese es tu reset y es tuyo: nadie te va a decir qué comer ni a qué hora levantarte. Lo pruebas esta semana y lo corriges el día 31.",
       "acciones_campo": [],
       "nota": null,
       "paso_esencial": 5,
@@ -1524,7 +1524,7 @@
         ],
         [
           "Una línea: a quién no",
-          "Guárdala para el día 53"
+          "Guárdala para el día 52"
         ]
       ]
     },
@@ -1616,23 +1616,28 @@
     {
       "dia": 8,
       "tipo": "sesion",
-      "titulo": "A quién le hablas",
+      "titulo": "A quién le hablas y tu método",
       "sistema": 2,
-      "minutos": 60,
+      "minutos": 120,
       "piezas": [
         "P4.1c",
-        "P7.2"
+        "P7.2",
+        "P2.1"
       ],
       "tutoriales": [],
-      "agente": null,
-      "manual": null,
+      "agente": "diego",
+      "manual": "CLI-1",
       "acceso": null,
       "pasos": [
         "Elige al consultante que mejor te salió",
         "Escribe su dolor con sus palabras, como te lo dijo",
         "Escribe qué quería lograr y qué ya había probado",
         "Arma tu lista de veinte: nombres, no categorías",
-        "Al lado de cada nombre, su canal"
+        "Al lado de cada nombre, su canal",
+        "Escribe las etapas de lo que ya haces, en orden. Ejemplo: entrevista, medición, devolución",
+        "Define con qué entra la persona y con qué sale",
+        "Define cómo se mide: qué número miras al empezar y al terminar",
+        "Arma las siglas con una letra por etapa y ponle nombre"
       ],
       "evidencias": [
         {
@@ -1648,23 +1653,35 @@
           "valida": "veinte filas con nombre y canal",
           "del_mercado": false,
           "pide": "Escribe tu lista, con el canal de cada uno."
+        },
+        {
+          "tipo": "texto",
+          "nombre": "Método con nombre, siglas y etapas",
+          "valida": "Diego devuelve lo que falta",
+          "del_mercado": false,
+          "pide": "Escribe tu método: nombre, etapas en orden y cómo se mide."
         }
       ],
       "adn_escribe": [
         "trafico.audiencia_contada",
         "trafico.rama",
-        "trafico.red_propia"
+        "trafico.red_propia",
+        "metodo"
       ],
       "freno_activa": [],
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Tu avatar con sus palabras y tu lista de veinte.",
-      "veredicto": "Ya no le hablas a todos. Le hablas a una persona, y tienes veinte nombres.",
+      "lleva": "Tu avatar con sus palabras y tu lista de veinte. Tu forma de trabajar, con etapas en orden y un nombre.",
+      "veredicto": "Eso que ya hacías ahora se puede explicar, vender y repetir sin ti adelante.",
       "acciones_campo": [],
       "nota": "Menos de 500 → frío. 500 o más → tibio. Cambia solo los días 31 y 32.",
-      "paso_esencial": 5,
+      "paso_esencial": 9,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        9
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [],
       "pausa": null,
       "paso_afuera": "Escribe a uno de los veinte de tu lista. Sin ofrecer nada: solo cómo está.",
@@ -1690,54 +1707,7 @@
         [
           "WhatsApp, Instagram, correo o en persona",
           "Si no sabes el canal, déjalo marcado y sigue"
-        ]
-      ]
-    },
-    {
-      "dia": 9,
-      "tipo": "sesion",
-      "titulo": "Tu método, escrito con sus etapas",
-      "sistema": 2,
-      "minutos": 60,
-      "piezas": [
-        "P2.1"
-      ],
-      "tutoriales": [],
-      "agente": "diego",
-      "manual": "CLI-1",
-      "acceso": null,
-      "pasos": [
-        "Escribe las etapas de lo que ya haces, en orden. Ejemplo: entrevista, medición, devolución",
-        "Define con qué entra la persona y con qué sale",
-        "Define cómo se mide: qué número miras al empezar y al terminar",
-        "Arma las siglas con una letra por etapa y ponle nombre"
-      ],
-      "evidencias": [
-        {
-          "tipo": "texto",
-          "nombre": "Método con nombre, siglas y etapas",
-          "valida": "Diego devuelve lo que falta",
-          "del_mercado": false,
-          "pide": "Escribe tu método: nombre, etapas en orden y cómo se mide."
-        }
-      ],
-      "adn_escribe": [
-        "metodo"
-      ],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Tu forma de trabajar, con etapas en orden y un nombre.",
-      "veredicto": "Eso que ya hacías ahora se puede explicar, vender y repetir sin ti adelante.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 4,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": "Cuéntale las etapas de tu método a alguien que no sea de tu rubro. Si no se entiende, anótalo.",
-      "micro": [
+        ],
         [
           "Piensa en tu último proceso completo con alguien",
           "Una etapa por renglón, en orden"
@@ -1758,26 +1728,65 @@
       ]
     },
     {
+      "dia": 9,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
       "dia": 10,
       "tipo": "sesion",
-      "titulo": "Tu programa de 1.000 USD",
+      "titulo": "Tu programa de 1.000 USD y tus guiones",
       "sistema": 2,
-      "minutos": 75,
+      "minutos": 165,
       "piezas": [
         "P3.1",
         "P3.3",
-        "P3.2b"
+        "P3.2b",
+        "P4.1a",
+        "P4.1",
+        "P4.3e",
+        "P4.3"
       ],
       "tutoriales": [],
       "agente": "vera",
       "manual": "CLI-2",
-      "acceso": null,
+      "acceso": "Entrega 2 del Sistema — sitios, formularios y contactos",
       "pasos": [
         "Promesa: un resultado, no una actividad. Ejemplo: duermes seis horas seguidas, no diez sesiones",
         "Plazo, con fecha de cierre",
         "Entregables: lo que la persona recibe, no lo que tú haces",
         "Precio con número, nunca menor al que sellaste el día 5",
-        "Para cada palanca, una acción tuya: más resultado, más certeza, menos tiempo, menos esfuerzo"
+        "Para cada palanca, una acción tuya: más resultado, más certeza, menos tiempo, menos esfuerzo",
+        "Escribe tu presentación de treinta segundos: lo que viviste, tu transformación, a quién ayudas, contra qué obstáculo y con qué método",
+        "Escribe el guion del video de tu página, que arranca con esa misma historia",
+        "Escribe tres piezas que abren distinto y terminan igual",
+        "Dibuja la W de tu llamada",
+        "Arma la lista de lo que grabas el lunes"
       ],
       "evidencias": [
         {
@@ -1786,22 +1795,43 @@
           "valida": "precio >= precio_digno",
           "del_mercado": false,
           "pide": "Escribe tu oferta completa, en una página."
+        },
+        {
+          "tipo": "imagen",
+          "nombre": "Tu captación dibujada",
+          "valida": "dos ramas: recurso y video de venta",
+          "del_mercado": false,
+          "pide": "Pega tu presentación de treinta segundos."
+        },
+        {
+          "tipo": "texto",
+          "nombre": "Tu recurso elegido",
+          "valida": "masterclass, guía o diagnóstico",
+          "del_mercado": false,
+          "pide": "Escribe la lista de lo que grabas el lunes."
         }
       ],
       "adn_escribe": [
         "oferta",
-        "garantia"
+        "garantia",
+        "trafico.recurso"
       ],
       "freno_activa": [],
-      "freno_levanta": [],
+      "freno_levanta": [
+        "F-PAGINA"
+      ],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Tu oferta en una página, con su garantía.",
-      "veredicto": "Dejaste de vender horas. Desde hoy vendes un resultado con plazo y precio.",
+      "lleva": "Tu oferta en una página, con su garantía. Tu presentación de treinta segundos y todos los guiones que grabas el lunes.",
+      "veredicto": "El lunes no improvisas: grabas lo que ya está escrito.",
       "acciones_campo": [],
       "nota": null,
-      "paso_esencial": 5,
+      "paso_esencial": 10,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        11
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [
         {
           "libro": "lago",
@@ -1842,67 +1872,7 @@
           "Más resultado: una acción",
           "Más certeza: una acción",
           "Menos tiempo y menos esfuerzo: una acción para cada uno"
-        ]
-      ]
-    },
-    {
-      "dia": 11,
-      "tipo": "sesion",
-      "titulo": "Tus guiones",
-      "sistema": 3,
-      "minutos": 90,
-      "piezas": [
-        "P4.1a",
-        "P4.1",
-        "P4.3e",
-        "P4.3"
-      ],
-      "tutoriales": [],
-      "agente": "mateo",
-      "manual": "CAM-1",
-      "acceso": "Entrega 2 del Sistema — sitios, formularios y contactos",
-      "pasos": [
-        "Escribe tu presentación de treinta segundos: lo que viviste, tu transformación, a quién ayudas, contra qué obstáculo y con qué método",
-        "Escribe el guion del video de tu página, que arranca con esa misma historia",
-        "Escribe tres piezas que abren distinto y terminan igual",
-        "Dibuja la W de tu llamada",
-        "Arma la lista de lo que grabas el lunes"
-      ],
-      "evidencias": [
-        {
-          "tipo": "imagen",
-          "nombre": "Tu captación dibujada",
-          "valida": "dos ramas: recurso y video de venta",
-          "del_mercado": false,
-          "pide": "Pega tu presentación de treinta segundos."
-        },
-        {
-          "tipo": "texto",
-          "nombre": "Tu recurso elegido",
-          "valida": "masterclass, guía o diagnóstico",
-          "del_mercado": false,
-          "pide": "Escribe la lista de lo que grabas el lunes."
-        }
-      ],
-      "adn_escribe": [
-        "trafico.recurso"
-      ],
-      "freno_activa": [],
-      "freno_levanta": [
-        "F-PAGINA"
-      ],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Tu presentación de treinta segundos y todos los guiones que grabas el lunes.",
-      "veredicto": "El lunes no improvisas: grabas lo que ya está escrito.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 5,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null,
-      "micro": [
+        ],
         [
           "Cinco frases, una por parte",
           "Léela en voz alta con cronómetro: treinta segundos o menos"
@@ -1926,6 +1896,36 @@
           "El video de preparación para la llamada"
         ]
       ]
+    },
+    {
+      "dia": 11,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
     },
     {
       "dia": 12,
@@ -2158,17 +2158,56 @@
     },
     {
       "dia": 16,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
+      "dia": 17,
       "tipo": "sesion",
-      "titulo": "Tu perfil y tu página, publicados",
+      "titulo": "Tu página, tu agenda y tu cobro",
       "sistema": 3,
-      "minutos": 90,
+      "minutos": 165,
       "piezas": [
         "P4.2b",
-        "P4.2d"
+        "P4.2d",
+        "P4.2e-i",
+        "P0.4",
+        "P1.2"
       ],
       "tutoriales": [
         "L-05",
-        "L-06"
+        "L-06",
+        "L-07",
+        "L-08",
+        "L-09",
+        "L-10",
+        "L-02",
+        "L-04"
       ],
       "agente": "caro",
       "manual": null,
@@ -2178,7 +2217,12 @@
         "Nombre buscable: cómo te buscarían, no tu título completo",
         "Frase: tu promesa, no tu profesión. Ejemplo: ayudo a X a lograr Y",
         "Enlace a tu página",
-        "Cierra y no toques nada más hoy"
+        "Cierra y no toques nada más hoy",
+        "Sube el video a tu página",
+        "Arma el formulario con las cinco preguntas que filtran",
+        "Arma el calendario en dos pasos y conéctalo a tu correo",
+        "Arma la página de preparación que ve después de agendar",
+        "Agéndate a ti mismo desde el teléfono, de punta a punta, como si fueras un desconocido"
       ],
       "evidencias": [
         {
@@ -2194,10 +2238,28 @@
           "valida": "200, contiene la promesa, botón de agenda, carga en móvil",
           "del_mercado": false,
           "pide": "Pega el enlace de tu página publicada."
+        },
+        {
+          "tipo": "evento",
+          "nombre": "Agenda de prueba",
+          "valida": "formulario + calendario + confirmación del mismo contacto",
+          "del_mercado": false,
+          "pide": "Se marca solo cuando entre tu propia agenda de prueba."
+        },
+        {
+          "tipo": "imagen",
+          "nombre": "Panel con consultantes",
+          "valida": "al menos 5 filas con nombre y monto",
+          "del_mercado": false,
+          "pide": "Sube la captura de tu página de preparación."
         }
       ],
       "adn_escribe": [
-        "sistema.url_pagina"
+        "sistema.url_pagina",
+        "sistema.url_vsl",
+        "sistema.url_formulario",
+        "numeros.ingreso_mensual_actual",
+        "numeros.precio_viejo"
       ],
       "freno_activa": [
         "F-PAGINA"
@@ -2205,12 +2267,16 @@
       "freno_levanta": [],
       "cinturon": "7gup",
       "jornada_larga": false,
-      "lleva": "Tu perfil con foto, nombre, frase y enlace.",
-      "veredicto": "Con esas cuatro alcanza. El resto de tu perfil se trabaja el día 85, con tu ecosistema.",
+      "lleva": "Tu perfil con foto, nombre, frase y enlace. Tu circuito probado de punta a punta: formulario, agenda y confirmación.",
+      "veredicto": "Te agendaste a ti mismo y funcionó. Desde ahora alguien puede llegar sin que tú hagas nada.",
       "acciones_campo": [],
       "nota": null,
-      "paso_esencial": 5,
+      "paso_esencial": 10,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        16
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [],
       "pausa": null,
       "paso_afuera": null,
@@ -2235,74 +2301,7 @@
         [
           "Sácale captura a tu perfil",
           "Cierra y no toques nada más hoy"
-        ]
-      ]
-    },
-    {
-      "dia": 17,
-      "tipo": "sesion",
-      "titulo": "Tu agenda y tu cobro, andando",
-      "sistema": 3,
-      "minutos": 75,
-      "piezas": [
-        "P4.2e-i",
-        "P0.4",
-        "P1.2"
-      ],
-      "tutoriales": [
-        "L-07",
-        "L-08",
-        "L-09",
-        "L-10",
-        "L-02",
-        "L-04"
-      ],
-      "agente": "lucas",
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "Sube el video a tu página",
-        "Arma el formulario con las cinco preguntas que filtran",
-        "Arma el calendario en dos pasos y conéctalo a tu correo",
-        "Arma la página de preparación que ve después de agendar",
-        "Agéndate a ti mismo desde el teléfono, de punta a punta, como si fueras un desconocido"
-      ],
-      "evidencias": [
-        {
-          "tipo": "evento",
-          "nombre": "Agenda de prueba",
-          "valida": "formulario + calendario + confirmación del mismo contacto",
-          "del_mercado": false,
-          "pide": "Se marca solo cuando entre tu propia agenda de prueba."
-        },
-        {
-          "tipo": "imagen",
-          "nombre": "Panel con consultantes",
-          "valida": "al menos 5 filas con nombre y monto",
-          "del_mercado": false,
-          "pide": "Sube la captura de tu página de preparación."
-        }
-      ],
-      "adn_escribe": [
-        "sistema.url_vsl",
-        "sistema.url_formulario",
-        "numeros.ingreso_mensual_actual",
-        "numeros.precio_viejo"
-      ],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Tu circuito probado de punta a punta: formulario, agenda y confirmación.",
-      "veredicto": "Te agendaste a ti mismo y funcionó. Desde ahora alguien puede llegar sin que tú hagas nada.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 5,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null,
-      "micro": [
+        ],
         [
           "Arriba de todo en tu página",
           "Mira que se vea bien en el teléfono"
@@ -2327,21 +2326,58 @@
     },
     {
       "dia": 18,
-      "tipo": "sesion",
-      "titulo": "Le avisas a tu entorno",
-      "sistema": 3,
-      "minutos": 60,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
       "piezas": [],
       "tutoriales": [],
-      "agente": "sofi",
+      "agente": null,
       "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
+      "dia": 19,
+      "tipo": "protocolo",
+      "titulo": "Le avisas a tu entorno y ensayas tu llamada",
+      "sistema": 3,
+      "minutos": 120,
+      "piezas": [
+        "P5.1"
+      ],
+      "tutoriales": [],
+      "agente": "sofi",
+      "manual": "LLA-1",
       "acceso": null,
       "pasos": [
         "Edita la plantilla con tu voz: no vende, pide veinte minutos",
         "Manda veinte hoy, empezando por los más fáciles",
         "Marca en la app a quién le escribiste",
         "Abre la plantilla del grupo uno y escríbela con tu voz",
-        "Escribe desde cuándo rige el precio nuevo. Ejemplo: desde el 1 del mes que viene"
+        "Escribe desde cuándo rige el precio nuevo. Ejemplo: desde el 1 del mes que viene",
+        "Elige un gesto físico chico y repetible. Ejemplo: apoyar la mano en la mesa",
+        "Grábate diciendo tu número veinte veces, con el gesto antes de cada una",
+        "Escucha la primera y la veinte, una después de la otra",
+        "Dibuja tu W sobre la plantilla",
+        "Escribe tus preguntas de cada tramo"
       ],
       "evidencias": [
         {
@@ -2357,22 +2393,42 @@
           "valida": ">= 20",
           "del_mercado": false,
           "pide": "Escribe cuántos mandaste hoy."
+        },
+        {
+          "tipo": "archivo",
+          "nombre": "Audio del ancla",
+          "valida": "compara tono y velocidad de la primera y la última",
+          "del_mercado": false,
+          "pide": "Sube el audio de las veinte repeticiones."
+        },
+        {
+          "tipo": "texto",
+          "nombre": "Tu W con tus preguntas",
+          "valida": "los siete tramos",
+          "del_mercado": false,
+          "pide": "Escribe tu W con tus preguntas."
         }
       ],
       "adn_escribe": [
         "trafico.mensajes_enviados",
-        "cartera.avisados"
+        "cartera.avisados",
+        "cuaderno",
+        "voz.frases_propias"
       ],
       "freno_activa": [],
       "freno_levanta": [],
-      "cinturon": null,
+      "cinturon": "6gup",
       "jornada_larga": false,
-      "lleva": "Tus primeros veinte mensajes enviados y tu primera pieza publicada.",
-      "veredicto": "Ya estás vendiendo. Sin pauta y con tu nombre.",
+      "lleva": "Tus primeros veinte mensajes enviados y tu primera pieza publicada. Tu precio dicho sin que tiemble y tu llamada ensayada.",
+      "veredicto": "Escucha la primera y la última: ahí se oye si el precio ya es tuyo.",
       "acciones_campo": [],
-      "nota": "Desde hoy son dos por día, sostenidos. Deja de ser tarea y pasa a ser estado.",
-      "paso_esencial": 5,
+      "nota": "Desde hoy son dos por día, sostenidos. Deja de ser tarea y pasa a ser estado. Si todavía sube el tono, devuelve «repite mañana» y no aprueba.",
+      "paso_esencial": 10,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        18
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [
         {
           "libro": "lago",
@@ -2382,6 +2438,15 @@
           "pausa": "caminata-de-asombro",
           "pausa_dicha": "Caminata de asombro",
           "logro": "Tus mensajes enviados y la respuesta que más miedo te daba, anotada al lado de la que llegó."
+        },
+        {
+          "libro": "lago",
+          "numero": 31,
+          "titulo": "Ensaya antes de la llamada",
+          "freno": "El miedo escénico",
+          "pausa": "hablarte-por-tu-nombre",
+          "pausa_dicha": "Hablarte por tu nombre",
+          "logro": "Tu llamada ensayada dos veces en voz alta."
         }
       ],
       "pausa": {
@@ -2413,79 +2478,7 @@
         [
           "Elige la fecha",
           "Escríbela en el mensaje"
-        ]
-      ]
-    },
-    {
-      "dia": 19,
-      "tipo": "protocolo",
-      "titulo": "Tu número y tu llamada",
-      "sistema": 3,
-      "minutos": 60,
-      "piezas": [
-        "P5.1"
-      ],
-      "tutoriales": [],
-      "agente": "espejo",
-      "manual": "LLA-1",
-      "acceso": null,
-      "pasos": [
-        "Elige un gesto físico chico y repetible. Ejemplo: apoyar la mano en la mesa",
-        "Grábate diciendo tu número veinte veces, con el gesto antes de cada una",
-        "Escucha la primera y la veinte, una después de la otra",
-        "Dibuja tu W sobre la plantilla",
-        "Escribe tus preguntas de cada tramo"
-      ],
-      "evidencias": [
-        {
-          "tipo": "archivo",
-          "nombre": "Audio del ancla",
-          "valida": "compara tono y velocidad de la primera y la última",
-          "del_mercado": false,
-          "pide": "Sube el audio de las veinte repeticiones."
-        },
-        {
-          "tipo": "texto",
-          "nombre": "Tu W con tus preguntas",
-          "valida": "los siete tramos",
-          "del_mercado": false,
-          "pide": "Escribe tu W con tus preguntas."
-        }
-      ],
-      "adn_escribe": [
-        "cuaderno",
-        "voz.frases_propias"
-      ],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": "6gup",
-      "jornada_larga": false,
-      "lleva": "Tu precio dicho sin que tiemble y tu llamada ensayada.",
-      "veredicto": "Escucha la primera y la última: ahí se oye si el precio ya es tuyo.",
-      "acciones_campo": [],
-      "nota": "Si todavía sube el tono, devuelve «repite mañana» y no aprueba.",
-      "paso_esencial": 5,
-      "avanza_sin_evidencia": false,
-      "leccion": [
-        {
-          "libro": "lago",
-          "numero": 31,
-          "titulo": "Ensaya antes de la llamada",
-          "freno": "El miedo escénico",
-          "pausa": "hablarte-por-tu-nombre",
-          "pausa_dicha": "Hablarte por tu nombre",
-          "logro": "Tu llamada ensayada dos veces en voz alta."
-        }
-      ],
-      "pausa": {
-        "id": "hablarte-por-tu-nombre",
-        "nombre": "Hablarte por tu nombre",
-        "marca": "●",
-        "base": "Kross y otros 2014 (seis estudios con metaanálisis interno)",
-        "dicha": "Hablarte por tu nombre"
-      },
-      "paso_afuera": "Grábate diciendo tu número y mándaselo a alguien que te vaya a decir la verdad.",
-      "micro": [
+        ],
         [
           "Prueba dos gestos",
           "Quédate con uno que puedas repetir en una llamada"
@@ -2571,23 +2564,32 @@
     {
       "dia": 22,
       "tipo": "sesion",
-      "titulo": "Tus primeras llamadas",
+      "titulo": "Tus primeras llamadas, grabadas",
       "sistema": 3,
-      "minutos": 60,
+      "minutos": 90,
       "piezas": [
         "P5.4",
-        "P5.2"
+        "P5.2",
+        "P5.4-i",
+        "P5.6"
       ],
-      "tutoriales": [],
+      "tutoriales": [
+        "L-17"
+      ],
       "agente": "lucas",
-      "manual": null,
+      "manual": "LLA-4",
       "acceso": null,
       "pasos": [
         "Elige a quién de tu red le ofreciste y todavía no cerraste",
         "Repasa tu W una vez, no más",
         "Haz la llamada",
         "Escribe qué objeción apareció",
-        "Escribe tu mensaje previo"
+        "Escribe tu mensaje previo",
+        "Activa la grabación en el Sistema",
+        "Escribe la frase con la que avisas",
+        "Sube o elige una llamada real",
+        "Escúchala entera: la app no deja saltar",
+        "Anota los cuatro números"
       ],
       "evidencias": [
         {
@@ -2596,6 +2598,20 @@
           "valida": "textual, con las palabras de la persona",
           "del_mercado": false,
           "pide": "Escribe la primera objeción real."
+        },
+        {
+          "tipo": "evento",
+          "nombre": "Grabación activada",
+          "valida": "en el Sistema",
+          "del_mercado": false,
+          "pide": "Se marca solo: grabación activada."
+        },
+        {
+          "tipo": "numero",
+          "nombre": "Los cuatro números",
+          "valida": "minuto, preguntas, silencio, pidió decisión",
+          "del_mercado": false,
+          "pide": "Escribe tus cuatro números."
         }
       ],
       "adn_escribe": [
@@ -2605,12 +2621,16 @@
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "La primera objeción real, dicha por alguien, no imaginada.",
-      "veredicto": "Esa objeción vale más que un mes de pensar la oferta. Aparece después de ofrecer, nunca antes.",
+      "lleva": "La primera objeción real, dicha por alguien, no imaginada. Tus llamadas grabadas desde hoy, con tu aviso escrito.",
+      "veredicto": "Tu llamada mejora escuchándote. Desde hoy tienes con qué.",
       "acciones_campo": [],
-      "nota": "Esa objeción vale más que veinte sesiones de teoría. Alimenta el día 42.",
-      "paso_esencial": 5,
+      "nota": "Esa objeción vale más que veinte sesiones de teoría. Alimenta tu oferta.",
+      "paso_esencial": 10,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        23
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [
         {
           "libro": "lago",
@@ -2650,63 +2670,7 @@
         [
           "El que mandas antes de cada llamada",
           "Que confirme día, hora y para qué es"
-        ]
-      ]
-    },
-    {
-      "dia": 23,
-      "tipo": "sesion",
-      "titulo": "Grabar y revisar tus llamadas",
-      "sistema": 3,
-      "minutos": 30,
-      "piezas": [
-        "P5.4-i",
-        "P5.6"
-      ],
-      "tutoriales": [
-        "L-17"
-      ],
-      "agente": "lucas",
-      "manual": "LLA-4",
-      "acceso": null,
-      "pasos": [
-        "Activa la grabación en el Sistema",
-        "Escribe la frase con la que avisas",
-        "Sube o elige una llamada real",
-        "Escúchala entera: la app no deja saltar",
-        "Anota los cuatro números"
-      ],
-      "evidencias": [
-        {
-          "tipo": "evento",
-          "nombre": "Grabación activada",
-          "valida": "en el Sistema",
-          "del_mercado": false,
-          "pide": "Se marca solo: grabación activada."
-        },
-        {
-          "tipo": "numero",
-          "nombre": "Los cuatro números",
-          "valida": "minuto, preguntas, silencio, pidió decisión",
-          "del_mercado": false,
-          "pide": "Escribe tus cuatro números."
-        }
-      ],
-      "adn_escribe": [],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Tus llamadas grabadas desde hoy, con tu aviso escrito.",
-      "veredicto": "Tu llamada mejora escuchándote. Desde hoy tienes con qué.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 5,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null,
-      "micro": [
+        ],
         [
           "Abre la configuración de llamadas en el Sistema",
           "Actívala y haz una prueba"
@@ -2730,13 +2694,48 @@
       ]
     },
     {
-      "dia": 24,
-      "tipo": "sesion",
-      "titulo": "Tu preventa: los tres primeros",
-      "sistema": 2,
-      "minutos": 60,
+      "dia": 23,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
       "piezas": [],
       "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
+      "dia": 24,
+      "tipo": "sesion",
+      "titulo": "Tu preventa y tu recuperador",
+      "sistema": 2,
+      "minutos": 120,
+      "piezas": [
+        "P4.5"
+      ],
+      "tutoriales": [
+        "L-18",
+        "L-19"
+      ],
       "agente": "vera",
       "manual": null,
       "acceso": null,
@@ -2745,7 +2744,11 @@
         "Al mismo precio que el resto",
         "Escribe el mensaje de preventa con esos dos bonos adentro",
         "Envíalo a quienes ya te dijeron que sí o casi",
-        "Anota a quién le escribiste y qué te contestó"
+        "Anota a quién le escribiste y qué te contestó",
+        "Arma tu bandeja con los cuatro estados",
+        "A cada «no ahora» ponle fecha de vuelta",
+        "Arma las respuestas automáticas",
+        "Protocolo: escribe la lista de lo que te deben y táchala"
       ],
       "evidencias": [
         {
@@ -2754,6 +2757,20 @@
           "valida": "nombra los dos bonos elegidos y el precio completo",
           "del_mercado": false,
           "pide": "Pega tu mensaje de preventa."
+        },
+        {
+          "tipo": "evento",
+          "nombre": "Bandeja clasificada",
+          "valida": "al menos cinco conversaciones con estado y fecha",
+          "del_mercado": false,
+          "pide": "Se marca solo: bandeja clasificada."
+        },
+        {
+          "tipo": "imagen",
+          "nombre": "La lista tachada",
+          "valida": "tachado visible",
+          "del_mercado": false,
+          "pide": "Sube una foto de la lista tachada."
         }
       ],
       "adn_escribe": [
@@ -2763,12 +2780,16 @@
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Tu preventa escrita y enviada.",
-      "veredicto": "Los tres primeros compran lo mismo que el resto, y construyen contigo lo que viene.",
+      "lleva": "Tu preventa escrita y enviada. Tu bandeja clasificada y el recuperador andando.",
+      "veredicto": "El que comentó y no avanzó vuelve solo. Deja de depender de tu memoria.",
       "acciones_campo": [],
       "nota": null,
-      "paso_esencial": 5,
+      "paso_esencial": 9,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        25
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [
         {
           "libro": "lago",
@@ -2787,7 +2808,7 @@
         "base": "Emmons y McCullough 2003",
         "dicha": "Gratitud"
       },
-      "paso_afuera": null,
+      "paso_afuera": "Escríbele a uno que te dijo «después» y ponle fecha de vuelta.",
       "micro": [
         [
           "Abre el menú de bonos en la app",
@@ -2808,62 +2829,7 @@
         [
           "Nombre y respuesta, uno por renglón",
           "Al que dijo «después», ponle fecha"
-        ]
-      ]
-    },
-    {
-      "dia": 25,
-      "tipo": "sesion",
-      "titulo": "Tu recuperador",
-      "sistema": 3,
-      "minutos": 60,
-      "piezas": [
-        "P4.5"
-      ],
-      "tutoriales": [
-        "L-18",
-        "L-19"
-      ],
-      "agente": "espejo",
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "Arma tu bandeja con los cuatro estados",
-        "A cada «no ahora» ponle fecha de vuelta",
-        "Arma las respuestas automáticas",
-        "Protocolo: escribe la lista de lo que te deben y táchala"
-      ],
-      "evidencias": [
-        {
-          "tipo": "evento",
-          "nombre": "Bandeja clasificada",
-          "valida": "al menos cinco conversaciones con estado y fecha",
-          "del_mercado": false,
-          "pide": "Se marca solo: bandeja clasificada."
-        },
-        {
-          "tipo": "imagen",
-          "nombre": "La lista tachada",
-          "valida": "tachado visible",
-          "del_mercado": false,
-          "pide": "Sube una foto de la lista tachada."
-        }
-      ],
-      "adn_escribe": [],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Tu bandeja clasificada y el recuperador andando.",
-      "veredicto": "El que comentó y no avanzó vuelve solo. Deja de depender de tu memoria.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 4,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": "Escríbele a uno que te dijo «después» y ponle fecha de vuelta.",
-      "micro": [
+        ],
         [
           "Crea los cuatro estados en el Sistema",
           "Pasa cada conversación a su estado"
@@ -2882,6 +2848,36 @@
           "Tacha cada pago que entra"
         ]
       ]
+    },
+    {
+      "dia": 25,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
     },
     {
       "dia": 26,
@@ -3045,9 +3041,9 @@
     {
       "dia": 29,
       "tipo": "sesion",
-      "titulo": "Meta conectado y tu pixel midiendo",
+      "titulo": "Meta, tu pixel y tus tres anuncios",
       "sistema": 3,
-      "minutos": 90,
+      "minutos": 150,
       "piezas": [],
       "tutoriales": [
         "L-11",
@@ -3062,7 +3058,10 @@
         "Conecta tu página y tu perfil profesional",
         "Crea tu cuenta publicitaria dentro de tu cuenta comercial de Meta",
         "Carga tu forma de pago",
-        "Instala el pixel en tu página y pruébalo abriéndola desde el teléfono"
+        "Instala el pixel en tu página y pruébalo abriéndola desde el teléfono",
+        "Edita corto: sin música, sin intro y sin logo animado",
+        "Ponles subtítulos quemados: la mayoría los mira sin sonido",
+        "Súbelos al banco de creativos y márcalos como listos"
       ],
       "evidencias": [
         {
@@ -3071,6 +3070,13 @@
           "valida": "verificado desde la app",
           "del_mercado": false,
           "pide": "Se marca solo cuando la app vea tu pixel disparar."
+        },
+        {
+          "tipo": "archivo",
+          "nombre": "Tres anuncios",
+          "valida": "estado listo en el banco",
+          "del_mercado": false,
+          "pide": "Sube los tres anuncios editados."
         }
       ],
       "adn_escribe": [
@@ -3082,15 +3088,19 @@
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Tu cuenta publicitaria, tu forma de pago y tu pixel disparando.",
-      "veredicto": "Tu pixel ya le avisa a Meta quién sirve y quién no. Sin eso, la plataforma te trae a cualquiera.",
+      "lleva": "Tu cuenta publicitaria, tu forma de pago y tu pixel disparando. Los tres anuncios editados y cargados, listos para encender.",
+      "veredicto": "Tres anuncios distintos compitiendo entre sí. El que gane lo decide el número, no tu gusto.",
       "acciones_campo": [],
       "nota": null,
-      "paso_esencial": 4,
+      "paso_esencial": 7,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        30
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [],
       "pausa": null,
-      "paso_afuera": null,
+      "paso_afuera": "Muéstrale tus tres anuncios a alguien que no te conoce y pregúntale qué entendió.",
       "micro": [
         [
           "Entra a tu cuenta comercial de Meta",
@@ -3108,49 +3118,7 @@
           "Copia el código del pixel",
           "Pégalo en tu página desde el Sistema",
           "Ábrela desde el teléfono y mira que dispare"
-        ]
-      ]
-    },
-    {
-      "dia": 30,
-      "tipo": "sesion",
-      "titulo": "Tus tres anuncios, listos para salir",
-      "sistema": 3,
-      "minutos": 60,
-      "piezas": [],
-      "tutoriales": [],
-      "agente": null,
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "Edita corto: sin música, sin intro y sin logo animado",
-        "Ponles subtítulos quemados: la mayoría los mira sin sonido",
-        "Súbelos al banco de creativos y márcalos como listos"
-      ],
-      "evidencias": [
-        {
-          "tipo": "archivo",
-          "nombre": "Tres anuncios",
-          "valida": "estado listo en el banco",
-          "del_mercado": false,
-          "pide": "Sube los tres anuncios editados."
-        }
-      ],
-      "adn_escribe": [],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Los tres anuncios editados y cargados, listos para encender.",
-      "veredicto": "Tres anuncios distintos compitiendo entre sí. El que gane lo decide el número, no tu gusto.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 3,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": "Muéstrale tus tres anuncios a alguien que no te conoce y pregúntale qué entendió.",
-      "micro": [
+        ],
         [
           "Arranca en la primera palabra",
           "Sin música, sin intro y sin logo"
@@ -3166,11 +3134,41 @@
       ]
     },
     {
+      "dia": 30,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
       "dia": 31,
       "tipo": "sesion",
-      "titulo": "Encender tus dos campañas",
+      "titulo": "Encender tus campañas y cerrar sin culpa",
       "sistema": 3,
-      "minutos": 90,
+      "minutos": 135,
       "piezas": [
         "P4.4",
         "P4.4b",
@@ -3180,7 +3178,7 @@
         "L-15",
         "L-16"
       ],
-      "agente": null,
+      "agente": "espejo",
       "manual": null,
       "acceso": null,
       "pasos": [
@@ -3188,7 +3186,12 @@
         "Campaña 2, para quienes ya te vieron: los que vieron tu recurso, tus videos o tu perfil. Va directo a tu video de venta",
         "Reparte el presupuesto mitad y mitad",
         "Los tres anuncios adentro del mismo conjunto, para que compitan entre ellos",
-        "Enciende y anota la fecha y la hora"
+        "Enciende y anota la fecha y la hora",
+        "A quien termina, escríbele cuándo cierra su proceso y qué se lleva",
+        "A quien se deriva, pásale un nombre concreto y preséntalos",
+        "Carga las fechas de cierre en tu agenda",
+        "Escribe qué recibe tu consultante a cambio del dinero",
+        "Escribe de qué se libera tu consultante al pagar. Ejemplo: deja de postergar su propio comienzo"
       ],
       "evidencias": [
         {
@@ -3197,68 +3200,7 @@
           "valida": "detectada por la conexión con Meta",
           "del_mercado": false,
           "pide": "Se marca solo cuando la app vea tus campañas activas."
-        }
-      ],
-      "adn_escribe": [],
-      "freno_activa": [
-        "F-14DIAS",
-        "F-TABLERO"
-      ],
-      "freno_levanta": [],
-      "cinturon": "4gup",
-      "jornada_larga": false,
-      "lleva": "Tus dos campañas corriendo: la que atrae y la que vende.",
-      "veredicto": "Están encendidas. Ahora vienen catorce días sin tocar nada: al tercero vas a querer cambiar algo, y por eso a la mayoría no le funciona.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 5,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null,
-      "micro": [
-        [
-          "Sin intereses",
-          "Solo país, ciudad y edad",
-          "Destino: tu recurso"
-        ],
-        [
-          "Público: quienes vieron tu recurso, tus videos o tu perfil",
-          "Destino: tu video de venta"
-        ],
-        [
-          "Decide el total por día",
-          "Mitad y mitad"
-        ],
-        [
-          "Los tres en el mismo conjunto",
-          "No los separes"
-        ],
-        [
-          "Revisa todo una vez",
-          "Enciende y anota fecha y hora"
-        ]
-      ]
-    },
-    {
-      "dia": 32,
-      "tipo": "sesion",
-      "titulo": "Cerrar y derivar sin culpa",
-      "sistema": 1,
-      "minutos": 45,
-      "piezas": [],
-      "tutoriales": [],
-      "agente": "espejo",
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "A quien termina, escríbele cuándo cierra su proceso y qué se lleva",
-        "A quien se deriva, pásale un nombre concreto y preséntalos",
-        "Carga las fechas de cierre en tu agenda",
-        "Escribe qué recibe tu consultante a cambio del dinero",
-        "Escribe de qué se libera tu consultante al pagar. Ejemplo: deja de postergar su propio comienzo"
-      ],
-      "evidencias": [
+        },
         {
           "tipo": "imagen",
           "nombre": "Agenda con fechas de cierre",
@@ -3278,16 +3220,23 @@
         "cartera.cierres",
         "cuaderno"
       ],
-      "freno_activa": [],
+      "freno_activa": [
+        "F-14DIAS",
+        "F-TABLERO"
+      ],
       "freno_levanta": [],
-      "cinturon": null,
+      "cinturon": "4gup",
       "jornada_larga": false,
-      "lleva": "Cada proceso que termina, con su fecha de alta.",
+      "lleva": "Tus dos campañas corriendo: la que atrae y la que vende. Cada proceso que termina, con su fecha de alta.",
       "veredicto": "Nadie queda a medias. Eso también es parte de tu trabajo.",
       "acciones_campo": [],
       "nota": null,
-      "paso_esencial": 5,
+      "paso_esencial": 10,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        32
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [
         {
           "libro": "lago",
@@ -3309,6 +3258,27 @@
       "paso_afuera": "Preséntale por mensaje a dos colegas que se puedan derivar entre ellos.",
       "micro": [
         [
+          "Sin intereses",
+          "Solo país, ciudad y edad",
+          "Destino: tu recurso"
+        ],
+        [
+          "Público: quienes vieron tu recurso, tus videos o tu perfil",
+          "Destino: tu video de venta"
+        ],
+        [
+          "Decide el total por día",
+          "Mitad y mitad"
+        ],
+        [
+          "Los tres en el mismo conjunto",
+          "No los separes"
+        ],
+        [
+          "Revisa todo una vez",
+          "Enciende y anota fecha y hora"
+        ],
+        [
           "Fecha de cierre",
           "Qué se lleva, en una línea"
         ],
@@ -3329,6 +3299,36 @@
           "Desde lo que siente tu consultante, no desde lo que haces tú"
         ]
       ]
+    },
+    {
+      "dia": 32,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
     },
     {
       "dia": 33,
@@ -3467,11 +3467,12 @@
     {
       "dia": 36,
       "tipo": "sesion",
-      "titulo": "La cinta",
+      "titulo": "La cinta y el alta",
       "sistema": 4,
-      "minutos": 45,
+      "minutos": 90,
       "piezas": [
-        "P6.1"
+        "P6.1",
+        "P6.2"
       ],
       "tutoriales": [],
       "agente": "bruno",
@@ -3481,7 +3482,11 @@
         "Parte tu programa en dos columnas: grabado y en vivo",
         "Nombra tus estaciones, en orden",
         "Define tu línea base",
-        "Haz la cuenta: horas para uno, horas para diez"
+        "Haz la cuenta: horas para uno, horas para diez",
+        "Escribe tu mensaje de bienvenida",
+        "Escribe tus tres límites",
+        "Ordena tus siete pasos del alta",
+        "Conecta la línea base al triage"
       ],
       "evidencias": [
         {
@@ -3497,66 +3502,7 @@
           "valida": "> 0",
           "del_mercado": false,
           "pide": "Escribe tus horas por consultante, por semana."
-        }
-      ],
-      "adn_escribe": [
-        "entrega.estaciones",
-        "entrega.que_va_grabado",
-        "entrega.que_va_en_vivo",
-        "entrega.linea_base"
-      ],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Tus dos columnas, tus estaciones y tu línea base.",
-      "veredicto": "Ya sabes qué se graba y qué va en vivo. Eso es lo que te deja atender diez sin quemarte.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 4,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null,
-      "micro": [
-        [
-          "Grabado: lo que se repite igual con todos",
-          "En vivo: lo que necesita tu presencia"
-        ],
-        [
-          "Una estación por etapa de tu método",
-          "Con nombre corto"
-        ],
-        [
-          "El número con el que entra cada consultante",
-          "Cómo lo mides el primer día"
-        ],
-        [
-          "Horas por consultante, por semana",
-          "Multiplícalas por diez"
-        ]
-      ]
-    },
-    {
-      "dia": 37,
-      "tipo": "sesion",
-      "titulo": "El alta",
-      "sistema": 4,
-      "minutos": 45,
-      "piezas": [
-        "P6.2"
-      ],
-      "tutoriales": [],
-      "agente": null,
-      "manual": "CLI-5",
-      "acceso": null,
-      "pasos": [
-        "Escribe tu mensaje de bienvenida",
-        "Escribe tus tres límites",
-        "Ordena tus siete pasos del alta",
-        "Conecta la línea base al triage"
-      ],
-      "evidencias": [
+        },
         {
           "tipo": "texto",
           "nombre": "Bienvenida, tres límites y siete pasos",
@@ -3566,6 +3512,10 @@
         }
       ],
       "adn_escribe": [
+        "entrega.estaciones",
+        "entrega.que_va_grabado",
+        "entrega.que_va_en_vivo",
+        "entrega.linea_base",
         "entrega.alta_7_pasos",
         "entrega.tres_limites"
       ],
@@ -3573,12 +3523,16 @@
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Tu bienvenida, tus tres límites y tus siete pasos del alta.",
+      "lleva": "Tus dos columnas, tus estaciones y tu línea base. Tu bienvenida, tus tres límites y tus siete pasos del alta.",
       "veredicto": "Un límite dicho el primer día es un acuerdo. El mismo límite en la semana seis es un reclamo.",
       "acciones_campo": [],
       "nota": null,
-      "paso_esencial": 4,
+      "paso_esencial": 8,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        37
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [
         {
           "libro": "lago",
@@ -3600,6 +3554,22 @@
       "paso_afuera": null,
       "micro": [
         [
+          "Grabado: lo que se repite igual con todos",
+          "En vivo: lo que necesita tu presencia"
+        ],
+        [
+          "Una estación por etapa de tu método",
+          "Con nombre corto"
+        ],
+        [
+          "El número con el que entra cada consultante",
+          "Cómo lo mides el primer día"
+        ],
+        [
+          "Horas por consultante, por semana",
+          "Multiplícalas por diez"
+        ],
+        [
           "Qué pasa en la primera semana",
           "Cómo y cuándo te escribe"
         ],
@@ -3619,23 +3589,58 @@
       ]
     },
     {
-      "dia": 38,
-      "tipo": "sesion",
-      "titulo": "Tu app, con tu marca",
-      "sistema": 4,
-      "minutos": 45,
-      "piezas": [
-        "P8.1"
-      ],
+      "dia": 37,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
       "tutoriales": [],
       "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
+      "dia": 38,
+      "tipo": "sesion",
+      "titulo": "Tu app con tu marca y tus etapas",
+      "sistema": 4,
+      "minutos": 135,
+      "piezas": [
+        "P8.1",
+        "P8.2"
+      ],
+      "tutoriales": [],
+      "agente": "bruno",
       "manual": null,
       "acceso": null,
       "pasos": [
         "Carga tu nombre, tu color y tu logo. Nada más por hoy",
         "La app se publica sola en tu dirección",
         "Ábrela desde tu teléfono y mírala como la va a ver tu consultante",
-        "Guarda tus dos accesos: el del código y el de la publicación"
+        "Guarda tus dos accesos: el del código y el de la publicación",
+        "Aprieta el botón que trae todo desde tu ADN",
+        "Revisa que haya llegado bien y corrige",
+        "Arma cuatro semanas con lo que desbloquea cada una",
+        "Carga cuatro, no doce"
       ],
       "evidencias": [
         {
@@ -3651,6 +3656,13 @@
           "valida": "abre en el teléfono",
           "del_mercado": false,
           "pide": "Pega la dirección de tu app."
+        },
+        {
+          "tipo": "evento",
+          "nombre": "Cuatro etapas cargadas",
+          "valida": "con contenido asignado",
+          "del_mercado": false,
+          "pide": "Se marca solo: cuatro etapas cargadas."
         }
       ],
       "adn_escribe": [
@@ -3660,13 +3672,17 @@
       "freno_activa": [],
       "freno_levanta": [],
       "cinturon": "3gup",
-      "jornada_larga": false,
-      "lleva": "Tu app publicada, con tu nombre, tu color y tu logo.",
-      "veredicto": "Es tuya: el repositorio y la cuenta están a tu nombre. Puedes llevártela cuando quieras.",
+      "jornada_larga": true,
+      "lleva": "Tu app publicada, con tu nombre, tu color y tu logo. Tus cuatro etapas cargadas, en orden.",
+      "veredicto": "Tu método entró a tu app. Lo que enseñas ya no se repite: se abre.",
       "acciones_campo": [],
       "nota": null,
-      "paso_esencial": 4,
+      "paso_esencial": 8,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        39
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [],
       "pausa": null,
       "paso_afuera": null,
@@ -3688,52 +3704,7 @@
           "El del código",
           "El de la publicación",
           "Guárdalos en un lugar seguro"
-        ]
-      ]
-    },
-    {
-      "dia": 39,
-      "tipo": "sesion",
-      "titulo": "Tus etapas, con lo que pidieron los tres",
-      "sistema": 4,
-      "minutos": 90,
-      "piezas": [
-        "P8.2"
-      ],
-      "tutoriales": [],
-      "agente": "bruno",
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "Aprieta el botón que trae todo desde tu ADN",
-        "Revisa que haya llegado bien y corrige",
-        "Arma cuatro semanas con lo que desbloquea cada una",
-        "Carga cuatro, no doce"
-      ],
-      "evidencias": [
-        {
-          "tipo": "evento",
-          "nombre": "Cuatro etapas cargadas",
-          "valida": "con contenido asignado",
-          "del_mercado": false,
-          "pide": "Se marca solo: cuatro etapas cargadas."
-        }
-      ],
-      "adn_escribe": [],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": true,
-      "lleva": "Tus cuatro etapas cargadas, en orden.",
-      "veredicto": "Tu método entró a tu app. Lo que enseñas ya no se repite: se abre.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 4,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null,
-      "micro": [
+        ],
         [
           "Desde la sección de tu app",
           "Espera que termine de traer todo"
@@ -3753,11 +3724,41 @@
       ]
     },
     {
+      "dia": 39,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
       "dia": 40,
       "tipo": "sesion",
-      "titulo": "Invitar al primero y tocar algo tú",
+      "titulo": "Invitar al primero y tus números de mitad de camino",
       "sistema": 4,
-      "minutos": 60,
+      "minutos": 80,
       "piezas": [
         "P8.5"
       ],
@@ -3769,7 +3770,10 @@
         "Cómprate a ti mismo con una tarjeta real y recorre lo que recorre tu consultante",
         "Invita a tu primer consultante y mándale la frase exacta",
         "Cambia un texto de tu app con Claude: pídeselo en una línea y publica",
-        "Sácale captura a lo que cambiaste"
+        "Sácale captura a lo que cambiaste",
+        "Abre tu medición de entrada, la del día 0",
+        "Contesta los mismos seis números con lo que hay hoy",
+        "Marca el que más se movió y el que no se movió"
       ],
       "evidencias": [
         {
@@ -3785,6 +3789,13 @@
           "valida": "el texto nuevo, en vivo",
           "del_mercado": false,
           "pide": "Sube la captura del cambio que hiciste tú."
+        },
+        {
+          "tipo": "numero",
+          "nombre": "Tu facturación de este mes",
+          "valida": "los seis números de mitad de camino cargados",
+          "del_mercado": false,
+          "pide": "Escribe cuánto facturaste este mes."
         }
       ],
       "adn_escribe": [
@@ -3794,12 +3805,16 @@
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Tu primer consultante adentro, y un cambio hecho por ti en la app.",
-      "veredicto": "Ya entregas por tu app y ya sabes cambiarle algo. Eso es no depender de nadie.",
+      "lleva": "Tu primer consultante adentro, y un cambio hecho por ti en la app. Tus seis números de hoy, al lado de los del día 0.",
+      "veredicto": "A mitad de camino ya se ve hacia dónde se mueve cada número.",
       "acciones_campo": [],
       "nota": null,
-      "paso_esencial": 4,
+      "paso_esencial": 7,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        42
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [
         {
           "libro": "lago",
@@ -3835,6 +3850,18 @@
         [
           "Del texto nuevo, ya publicado",
           "Súbela a la app"
+        ],
+        [
+          "La del día 0",
+          "Sin mirar todavía los números de hoy"
+        ],
+        [
+          "Con lo que hay hoy",
+          "Sin redondear"
+        ],
+        [
+          "Uno al lado del otro",
+          "El que más se movió y el que no"
         ]
       ]
     },
@@ -3870,66 +3897,43 @@
     },
     {
       "dia": 42,
-      "tipo": "sesion",
-      "titulo": "Tus seis números de mitad de camino",
-      "sistema": 0,
-      "minutos": 20,
+      "tipo": "campo",
+      "titulo": "Fin de semana",
+      "sistema": null,
+      "minutos": 0,
       "piezas": [],
       "tutoriales": [],
       "agente": null,
       "manual": null,
       "acceso": null,
-      "pasos": [
-        "Abre tu medición de entrada, la del día 0",
-        "Contesta los mismos seis números con lo que hay hoy",
-        "Marca el que más se movió y el que no se movió"
-      ],
-      "evidencias": [
-        {
-          "tipo": "numero",
-          "nombre": "Tu facturación de este mes",
-          "valida": "los seis números de mitad de camino cargados",
-          "del_mercado": false,
-          "pide": "Escribe cuánto facturaste este mes."
-        }
-      ],
+      "pasos": [],
+      "evidencias": [],
       "adn_escribe": [],
       "freno_activa": [],
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Tus seis números de hoy, al lado de los del día 0.",
-      "veredicto": "A mitad de camino ya se ve hacia dónde se mueve cada número.",
-      "acciones_campo": [],
+      "lleva": "Un fin de semana tuyo.",
+      "veredicto": "El descanso también construye. El lunes retomas donde quedaste.",
+      "acciones_campo": [
+        "Hoy descansas. El lunes sigue tu camino"
+      ],
       "nota": null,
-      "paso_esencial": 3,
+      "paso_esencial": null,
       "avanza_sin_evidencia": false,
       "leccion": [],
       "pausa": null,
-      "paso_afuera": null,
-      "micro": [
-        [
-          "La del día 0",
-          "Sin mirar todavía los números de hoy"
-        ],
-        [
-          "Con lo que hay hoy",
-          "Sin redondear"
-        ],
-        [
-          "Uno al lado del otro",
-          "El que más se movió y el que no"
-        ]
-      ]
+      "paso_afuera": null
     },
     {
       "dia": 43,
-      "tipo": "sesion",
-      "titulo": "Crecer o apagar",
+      "tipo": "rodaje",
+      "titulo": "Crecer o apagar, y el rodaje de tu app",
       "sistema": 3,
-      "minutos": 45,
+      "minutos": 195,
       "piezas": [
-        "P4.4c"
+        "P4.4c",
+        "P8.4"
       ],
       "tutoriales": [],
       "agente": "ramiro",
@@ -3938,7 +3942,11 @@
       "pasos": [
         "Mira tu costo por agenda de los catorce días",
         "La app habilita un solo botón según tu número",
-        "Escribe la decisión y el número que la justifica"
+        "Escribe la decisión y el número que la justifica",
+        "Elige de tu columna «va grabado» del día 36",
+        "Uno por etapa, de tres a siete minutos",
+        "Una sola toma por video",
+        "Sin edición: se sube como salió"
       ],
       "evidencias": [
         {
@@ -3947,6 +3955,13 @@
           "valida": "con el costo por agenda al lado",
           "del_mercado": false,
           "pide": "Escribe la decisión."
+        },
+        {
+          "tipo": "archivo",
+          "nombre": "Cuatro videos",
+          "valida": "subidos y asignados a su etapa",
+          "del_mercado": false,
+          "pide": "Sube tus cuatro videos."
         }
       ],
       "adn_escribe": [],
@@ -3956,13 +3971,17 @@
         "F-TABLERO"
       ],
       "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Tu decisión escrita: qué sigue, qué se apaga y con cuánto.",
-      "veredicto": "Decidiste con el número, no con la sensación. Así se sube el presupuesto sin miedo.",
+      "jornada_larga": true,
+      "lleva": "Tu decisión escrita: qué sigue, qué se apaga y con cuánto. Tus cuatro videos de entrega grabados.",
+      "veredicto": "Un día de rodaje, un mes tranquilo. Eso que grabaste hoy lo vas a usar con cada consultante.",
       "acciones_campo": [],
       "nota": "Desde hoy se repite todos los lunes. Un escalón por semana, +20%, nunca duplicar.",
-      "paso_esencial": 3,
+      "paso_esencial": 7,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        44
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [],
       "pausa": null,
       "paso_afuera": "Cuenta en una historia qué número estás mirando esta semana. Sin resultado todavía.",
@@ -3978,52 +3997,7 @@
         [
           "La decisión en una línea",
           "El número que la justifica"
-        ]
-      ]
-    },
-    {
-      "dia": 44,
-      "tipo": "rodaje",
-      "titulo": "Rodaje de tu app",
-      "sistema": 4,
-      "minutos": 150,
-      "piezas": [
-        "P8.4"
-      ],
-      "tutoriales": [],
-      "agente": null,
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "Elige de tu columna «va grabado» del día 36",
-        "Uno por etapa, de tres a siete minutos",
-        "Una sola toma por video",
-        "Sin edición: se sube como salió"
-      ],
-      "evidencias": [
-        {
-          "tipo": "archivo",
-          "nombre": "Cuatro videos",
-          "valida": "subidos y asignados a su etapa",
-          "del_mercado": false,
-          "pide": "Sube tus cuatro videos."
-        }
-      ],
-      "adn_escribe": [],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": true,
-      "lleva": "Tus cuatro videos de entrega grabados.",
-      "veredicto": "Un día de rodaje, un mes tranquilo. Eso que grabaste hoy lo vas a usar con cada consultante.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 4,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null,
-      "micro": [
+        ],
         [
           "Abre tus dos columnas",
           "Marca lo que va grabado"
@@ -4043,24 +4017,59 @@
       ]
     },
     {
-      "dia": 45,
-      "tipo": "sesion",
-      "titulo": "Tu primer consultante nuevo",
-      "sistema": 3,
-      "minutos": 30,
-      "piezas": [
-        "P6.3"
-      ],
+      "dia": 44,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
       "tutoriales": [],
       "agente": null,
       "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
+      "dia": 45,
+      "tipo": "sesion",
+      "titulo": "Tu primer consultante nuevo y tus cinco niveles",
+      "sistema": 3,
+      "minutos": 75,
+      "piezas": [
+        "P6.3",
+        "P3.3b",
+        "P3.4"
+      ],
+      "tutoriales": [],
+      "agente": null,
+      "manual": "CLI-3",
       "acceso": null,
       "pasos": [
         "Prueba tu enlace de pago desde el teléfono de otra persona: que llegue hasta el comprobante",
         "Revisa que tu página cargue en menos de tres segundos en datos móviles",
         "Abre tus números y mira de dónde vino cada consulta de esta semana",
         "Si alguien pagó y no te conocía, regístralo con su origen",
-        "Contesta las conversaciones sin responder, y no toques la campaña"
+        "Contesta las conversaciones sin responder, y no toques la campaña",
+        "Diseña los cinco niveles, de la puerta de entrada al acompañamiento más completo",
+        "Marca el tercero: es el único que vendes hoy",
+        "Elige qué nivel ofreces primero después de tu programa"
       ],
       "evidencias": [
         {
@@ -4069,19 +4078,41 @@
           "valida": "contacto con origen campaña",
           "del_mercado": true,
           "pide": "Se marca solo: cobro del sistema."
+        },
+        {
+          "tipo": "texto",
+          "nombre": "Los cinco niveles",
+          "valida": "el tercero marcado",
+          "del_mercado": false,
+          "pide": "Escribe tus cinco niveles y marca el tercero."
+        },
+        {
+          "tipo": "evento",
+          "nombre": "Rodaje agendado",
+          "valida": "fecha y hora bloqueadas",
+          "del_mercado": false,
+          "pide": "Escribe qué nivel ofreces primero después de tu programa."
         }
       ],
-      "adn_escribe": [],
-      "freno_activa": [],
+      "adn_escribe": [
+        "oferta.escalera"
+      ],
+      "freno_activa": [
+        "F-RODAJE"
+      ],
       "freno_levanta": [],
       "cinturon": "2gup",
       "jornada_larga": false,
-      "lleva": "El cobro de alguien que no te conocía, con su origen.",
-      "veredicto": "La máquina camina: alguien pagó sin conocerte. Eso ya no depende de tu agenda.",
+      "lleva": "El cobro de alguien que no te conocía, con su origen. Tu escalera de cinco niveles, con el tercero marcado.",
+      "veredicto": "Vendes uno solo: el tercero. Los otros existen para que ese se entienda.",
       "acciones_campo": [],
       "nota": "Si no llega, el camino no se frena: lo registras el día que entre.",
-      "paso_esencial": 5,
-      "avanza_sin_evidencia": true,
+      "paso_esencial": 8,
+      "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        46
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [
         {
           "libro": "lago",
@@ -4121,63 +4152,7 @@
         [
           "Todas las pendientes",
           "La campaña, intacta"
-        ]
-      ]
-    },
-    {
-      "dia": 46,
-      "tipo": "sesion",
-      "titulo": "Tus cinco niveles",
-      "sistema": 2,
-      "minutos": 45,
-      "piezas": [
-        "P3.3b",
-        "P3.4"
-      ],
-      "tutoriales": [],
-      "agente": null,
-      "manual": "CLI-3",
-      "acceso": null,
-      "pasos": [
-        "Diseña los cinco niveles, de la puerta de entrada al acompañamiento más completo",
-        "Marca el tercero: es el único que vendes hoy",
-        "Elige qué nivel ofreces primero después de tu programa"
-      ],
-      "evidencias": [
-        {
-          "tipo": "texto",
-          "nombre": "Los cinco niveles",
-          "valida": "el tercero marcado",
-          "del_mercado": false,
-          "pide": "Escribe tus cinco niveles y marca el tercero."
-        },
-        {
-          "tipo": "evento",
-          "nombre": "Rodaje agendado",
-          "valida": "fecha y hora bloqueadas",
-          "del_mercado": false,
-          "pide": "Escribe qué nivel ofreces primero después de tu programa."
-        }
-      ],
-      "adn_escribe": [
-        "oferta.escalera"
-      ],
-      "freno_activa": [
-        "F-RODAJE"
-      ],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Tu escalera de cinco niveles, con el tercero marcado.",
-      "veredicto": "Vendes uno solo: el tercero. Los otros existen para que ese se entienda.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 3,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null,
-      "micro": [
+        ],
         [
           "De la puerta de entrada al acompañamiento más completo",
           "Un nombre para cada uno"
@@ -4193,9 +4168,39 @@
       ]
     },
     {
+      "dia": 46,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
       "dia": 47,
       "tipo": "sesion",
-      "titulo": "La máquina de 10",
+      "titulo": "Tu máquina del 10K",
       "sistema": 3,
       "minutos": 45,
       "piezas": [
@@ -4236,7 +4241,7 @@
         {
           "libro": "lago",
           "numero": 8,
-          "titulo": "Diez de 1.000, en 90 días",
+          "titulo": "Diez de 1.000, en 84 días: tu objetivo",
           "freno": "El miedo a los números",
           "pausa": "suspiro-ciclico",
           "pausa_dicha": "Suspiro cíclico",
@@ -4253,7 +4258,7 @@
       "paso_afuera": null,
       "micro": [
         [
-          "Abre la máquina de 10",
+          "Abre tu máquina del 10K",
           "Revisa que los números estén bien"
         ],
         [
@@ -4262,7 +4267,7 @@
         ],
         [
           "Cuántas de cada una por semana",
-          "Para llegar a diez"
+          "Para llegar al 10K"
         ],
         [
           "Mira dónde se corta la cadena",
@@ -4333,9 +4338,9 @@
     {
       "dia": 50,
       "tipo": "ciclo",
-      "titulo": "Tu semana 8",
+      "titulo": "Tu semana 8 y tu cobranza",
       "sistema": 3,
-      "minutos": 45,
+      "minutos": 70,
       "piezas": [],
       "tutoriales": [],
       "agente": null,
@@ -4346,7 +4351,10 @@
         "Contesta a todos los que escribieron, cada uno con una pregunta",
         "Da las llamadas de la semana con tu W adelante",
         "Atiende a tus consultantes activos: marca quién está en su semana 2 y quién en la 7",
-        "Carga tus cuatro números: conversaciones, agendas, llamadas y ventas"
+        "Carga tus cuatro números: conversaciones, agendas, llamadas y ventas",
+        "Lista las cuotas que tocaban esta semana y cuáles entraron",
+        "Escríbele hoy a cada uno que no pagó, uno por uno",
+        "Anota en tus números lo cobrado, no lo facturado"
       ],
       "evidencias": [
         {
@@ -4355,15 +4363,24 @@
           "valida": "conversaciones, agendas, llamadas y ventas, con la semana anterior al lado",
           "del_mercado": false,
           "pide": "Carga tus cuatro números de esta semana."
+        },
+        {
+          "tipo": "numero",
+          "nombre": "Cuotas que tocaban y cuotas que entraron",
+          "valida": "los dos números de esta semana",
+          "del_mercado": false,
+          "pide": "Carga los dos números: cuántas tocaban y cuántas entraron."
         }
       ],
-      "adn_escribe": [],
+      "adn_escribe": [
+        "numeros.cuotas_cobradas"
+      ],
       "freno_activa": [],
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Una semana cerrada, con sus cuatro números.",
-      "veredicto": "Ahí está tu cuello de esta semana. Se arregla uno a la vez, y siempre el de más arriba.",
+      "lleva": "Una semana cerrada, con sus cuatro números. La lista de lo que falta cobrar, con un mensaje enviado a cada uno.",
+      "veredicto": "Lo que vendiste y no cobraste no es una venta todavía.",
       "acciones_campo": [
         "Todos los días · dos mensajes nuevos a tu red",
         "Lunes · los números: costo por agenda y la decisión",
@@ -4373,8 +4390,12 @@
         "Viernes · la autopsia: una llamada, cuatro números"
       ],
       "nota": null,
-      "paso_esencial": 5,
+      "paso_esencial": 8,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        51
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [],
       "pausa": null,
       "paso_afuera": null,
@@ -4398,51 +4419,7 @@
         [
           "Conversaciones, agendas, llamadas y ventas",
           "Cárgalos en la app"
-        ]
-      ]
-    },
-    {
-      "dia": 51,
-      "tipo": "sesion",
-      "titulo": "Tu cobranza de la semana",
-      "sistema": 3,
-      "minutos": 25,
-      "piezas": [],
-      "tutoriales": [],
-      "agente": null,
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "Lista las cuotas que tocaban esta semana y cuáles entraron",
-        "Escríbele hoy a cada uno que no pagó, uno por uno",
-        "Anota en tus números lo cobrado, no lo facturado"
-      ],
-      "evidencias": [
-        {
-          "tipo": "numero",
-          "nombre": "Cuotas que tocaban y cuotas que entraron",
-          "valida": "los dos números de esta semana",
-          "del_mercado": false,
-          "pide": "Carga los dos números: cuántas tocaban y cuántas entraron."
-        }
-      ],
-      "adn_escribe": [
-        "numeros.cuotas_cobradas"
-      ],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "La lista de lo que falta cobrar, con un mensaje enviado a cada uno.",
-      "veredicto": "Lo que vendiste y no cobraste no es una venta todavía.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 3,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": "Escríbele hoy a cada uno que no pagó. Uno por uno, con la fecha.",
-      "micro": [
+        ],
         [
           "Las que tocaban esta semana",
           "Marca las que entraron"
@@ -4458,11 +4435,41 @@
       ]
     },
     {
+      "dia": 51,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
       "dia": 52,
       "tipo": "sesion",
-      "titulo": "Tu entrega, revisada con los primeros",
+      "titulo": "Tu entrega revisada y el que no entra",
       "sistema": 4,
-      "minutos": 45,
+      "minutos": 65,
       "piezas": [],
       "tutoriales": [],
       "agente": null,
@@ -4471,7 +4478,10 @@
       "pasos": [
         "Pregúntale a cada uno qué le sirvió y qué le faltó",
         "Anota lo que se repite",
-        "Cambia una cosa de tu entrega esta semana"
+        "Cambia una cosa de tu entrega esta semana",
+        "Escribe en una línea a quién no atiendes",
+        "Elige a dos colegas a quienes derivar, y escríbeles para avisarles",
+        "Guarda el mensaje con el que derivas, para no improvisarlo"
       ],
       "evidencias": [
         {
@@ -4480,19 +4490,32 @@
           "valida": "un cambio concreto, con el pedido que lo originó",
           "del_mercado": false,
           "pide": "Escribe qué cambiaste y por qué."
+        },
+        {
+          "tipo": "texto",
+          "nombre": "Tu criterio de derivación y tus dos colegas",
+          "valida": "a quién no atiendes y a quién le derivas",
+          "del_mercado": false,
+          "pide": "Escribe a quién no atiendes y los dos colegas a quienes derivas."
         }
       ],
-      "adn_escribe": [],
+      "adn_escribe": [
+        "oferta.criterio_derivacion"
+      ],
       "freno_activa": [],
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Una mejora real en tu entrega.",
-      "veredicto": "Tu producto ahora tiene la forma que pidieron los que pagaron.",
+      "lleva": "Una mejora real en tu entrega. Tu criterio escrito y dos colegas avisados.",
+      "veredicto": "Una agenda llena del que no puede pagar es una agenda vacía con más trabajo.",
       "acciones_campo": [],
       "nota": null,
-      "paso_esencial": 3,
+      "paso_esencial": 6,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        53
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [
         {
           "libro": "lago",
@@ -4524,51 +4547,7 @@
         [
           "Una sola cosa",
           "Escribe qué cambiaste y por qué"
-        ]
-      ]
-    },
-    {
-      "dia": 53,
-      "tipo": "sesion",
-      "titulo": "El que no entra, derivado",
-      "sistema": 1,
-      "minutos": 20,
-      "piezas": [],
-      "tutoriales": [],
-      "agente": null,
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "Escribe en una línea a quién no atiendes",
-        "Elige a dos colegas a quienes derivar, y escríbeles para avisarles",
-        "Guarda el mensaje con el que derivas, para no improvisarlo"
-      ],
-      "evidencias": [
-        {
-          "tipo": "texto",
-          "nombre": "Tu criterio de derivación y tus dos colegas",
-          "valida": "a quién no atiendes y a quién le derivas",
-          "del_mercado": false,
-          "pide": "Escribe a quién no atiendes y los dos colegas a quienes derivas."
-        }
-      ],
-      "adn_escribe": [
-        "oferta.criterio_derivacion"
-      ],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Tu criterio escrito y dos colegas avisados.",
-      "veredicto": "Una agenda llena del que no puede pagar es una agenda vacía con más trabajo.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 3,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null,
-      "micro": [
+        ],
         [
           "Una línea",
           "Usa la del día 5 si la escribiste"
@@ -4582,6 +4561,36 @@
           "Guárdalo donde lo encuentres"
         ]
       ]
+    },
+    {
+      "dia": 53,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
     },
     {
       "dia": 54,
@@ -4700,9 +4709,9 @@
     {
       "dia": 57,
       "tipo": "ciclo",
-      "titulo": "Tu semana 9",
+      "titulo": "Tu semana 9 y la renovación",
       "sistema": 3,
-      "minutos": 45,
+      "minutos": 75,
       "piezas": [],
       "tutoriales": [],
       "agente": null,
@@ -4713,7 +4722,10 @@
         "Contesta a todos los que escribieron, cada uno con una pregunta",
         "Da las llamadas de la semana con tu W adelante",
         "Atiende a tus consultantes activos: marca quién está en su semana 2 y quién en la 7",
-        "Carga tus cuatro números: conversaciones, agendas, llamadas y ventas"
+        "Carga tus cuatro números: conversaciones, agendas, llamadas y ventas",
+        "Mira quiénes terminan en las próximas tres semanas",
+        "Escríbele a cada uno para hablar antes de que termine",
+        "Prepara qué le ofreces después: no es el mismo programa otra vez"
       ],
       "evidencias": [
         {
@@ -4722,69 +4734,7 @@
           "valida": "conversaciones, agendas, llamadas y ventas, con la semana anterior al lado",
           "del_mercado": false,
           "pide": "Carga tus cuatro números de esta semana."
-        }
-      ],
-      "adn_escribe": [],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Una semana cerrada, con sus cuatro números.",
-      "veredicto": "Ahí está tu cuello de esta semana. Se arregla uno a la vez, y siempre el de más arriba.",
-      "acciones_campo": [
-        "Todos los días · dos mensajes nuevos a tu red",
-        "Lunes · los números: costo por agenda y la decisión",
-        "Martes · las llamadas, con tu W adelante",
-        "Miércoles · el recuperador: los 'no ahora' con fecha vencida",
-        "Jueves · la entrega: tus consultantes en tu app",
-        "Viernes · la autopsia: una llamada, cuatro números"
-      ],
-      "nota": null,
-      "paso_esencial": 5,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null,
-      "micro": [
-        [
-          "Ábrela y publícala tal cual",
-          "Sin reescribir"
-        ],
-        [
-          "A todos los que escribieron",
-          "Cada respuesta termina en una pregunta"
-        ],
-        [
-          "Con la W a la vista",
-          "Anota la objeción de cada llamada"
-        ],
-        [
-          "Marca quién está en su semana 2",
-          "Marca quién está en su semana 7"
-        ],
-        [
-          "Conversaciones, agendas, llamadas y ventas",
-          "Cárgalos en la app"
-        ]
-      ]
-    },
-    {
-      "dia": 58,
-      "tipo": "sesion",
-      "titulo": "La conversación de renovación",
-      "sistema": 2,
-      "minutos": 30,
-      "piezas": [],
-      "tutoriales": [],
-      "agente": null,
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "Mira quiénes terminan en las próximas tres semanas",
-        "Escríbele a cada uno para hablar antes de que termine",
-        "Prepara qué le ofreces después: no es el mismo programa otra vez"
-      ],
-      "evidencias": [
+        },
         {
           "tipo": "texto",
           "nombre": "Tu oferta de continuidad, en tres líneas",
@@ -4800,12 +4750,23 @@
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Tu oferta de continuidad escrita y las conversaciones agendadas.",
+      "lleva": "Una semana cerrada, con sus cuatro números. Tu oferta de continuidad escrita y las conversaciones agendadas.",
       "veredicto": "Al que termina se le habla antes. Después ya decidió.",
-      "acciones_campo": [],
+      "acciones_campo": [
+        "Todos los días · dos mensajes nuevos a tu red",
+        "Lunes · los números: costo por agenda y la decisión",
+        "Martes · las llamadas, con tu W adelante",
+        "Miércoles · el recuperador: los 'no ahora' con fecha vencida",
+        "Jueves · la entrega: tus consultantes en tu app",
+        "Viernes · la autopsia: una llamada, cuatro números"
+      ],
       "nota": null,
-      "paso_esencial": 3,
+      "paso_esencial": 8,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        58
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [
         {
           "libro": "lago",
@@ -4827,6 +4788,26 @@
       "paso_afuera": null,
       "micro": [
         [
+          "Ábrela y publícala tal cual",
+          "Sin reescribir"
+        ],
+        [
+          "A todos los que escribieron",
+          "Cada respuesta termina en una pregunta"
+        ],
+        [
+          "Con la W a la vista",
+          "Anota la objeción de cada llamada"
+        ],
+        [
+          "Marca quién está en su semana 2",
+          "Marca quién está en su semana 7"
+        ],
+        [
+          "Conversaciones, agendas, llamadas y ventas",
+          "Cárgalos en la app"
+        ],
+        [
           "En las próximas tres semanas",
           "Con nombre y fecha"
         ],
@@ -4841,11 +4822,41 @@
       ]
     },
     {
+      "dia": 58,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
       "dia": 59,
       "tipo": "sesion",
-      "titulo": "Tus ejercicios en la app",
+      "titulo": "Tus ejercicios en la app y tu agenda",
       "sistema": 4,
-      "minutos": 45,
+      "minutos": 65,
       "piezas": [],
       "tutoriales": [],
       "agente": null,
@@ -4854,7 +4865,10 @@
       "pasos": [
         "Elige los tres ejercicios que más te piden",
         "Súbelos a tu app con sus instrucciones",
-        "Pídeles a tus consultantes que los prueben esta semana"
+        "Pídeles a tus consultantes que los prueben esta semana",
+        "Bloquea tus horas de construcción antes que las de atender",
+        "Deja dos espacios libres para lo que se caiga",
+        "Pon el bloque de números del viernes, con hora"
       ],
       "evidencias": [
         {
@@ -4863,6 +4877,13 @@
           "valida": "se ven los tres adentro de su app",
           "del_mercado": false,
           "pide": "Sube la captura de tus tres ejercicios cargados."
+        },
+        {
+          "tipo": "imagen",
+          "nombre": "Tu semana bloqueada",
+          "valida": "los bloques de construcción visibles en el calendario",
+          "del_mercado": false,
+          "pide": "Sube la captura de tu semana con los bloques puestos."
         }
       ],
       "adn_escribe": [],
@@ -4870,12 +4891,16 @@
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Tres ejercicios tuyos, adentro de tu app.",
-      "veredicto": "Lo que antes explicabas en cada sesión ahora vive en tu app.",
+      "lleva": "Tres ejercicios tuyos, adentro de tu app. La semana que viene, bloqueada antes de que la llenen.",
+      "veredicto": "La hora que no bloqueaste la ocupa la urgencia de otro.",
       "acciones_campo": [],
       "nota": null,
-      "paso_esencial": 3,
+      "paso_esencial": 6,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        60
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [
         {
           "libro": "lago",
@@ -4885,6 +4910,15 @@
           "pausa": "pies-en-la-tierra",
           "pausa_dicha": "Pies en la tierra",
           "logro": "Una semana sin lo que más te tiñe, y lo que entra en su lugar."
+        },
+        {
+          "libro": "lago",
+          "numero": 24,
+          "titulo": "Descansar es parte del trabajo",
+          "freno": "La culpa de parar",
+          "pausa": "caminata-de-asombro",
+          "pausa_dicha": "Caminata de asombro",
+          "logro": "Tu medio día libre agendado y cuidado."
         }
       ],
       "pausa": {
@@ -4907,65 +4941,7 @@
         [
           "Un mensaje a cada consultante",
           "Pregunta cómo les fue al final de la semana"
-        ]
-      ]
-    },
-    {
-      "dia": 60,
-      "tipo": "sesion",
-      "titulo": "Tu agenda de la semana que viene",
-      "sistema": 4,
-      "minutos": 20,
-      "piezas": [],
-      "tutoriales": [],
-      "agente": null,
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "Bloquea tus horas de construcción antes que las de atender",
-        "Deja dos espacios libres para lo que se caiga",
-        "Pon el bloque de números del viernes, con hora"
-      ],
-      "evidencias": [
-        {
-          "tipo": "imagen",
-          "nombre": "Tu semana bloqueada",
-          "valida": "los bloques de construcción visibles en el calendario",
-          "del_mercado": false,
-          "pide": "Sube la captura de tu semana con los bloques puestos."
-        }
-      ],
-      "adn_escribe": [],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "La semana que viene, bloqueada antes de que la llenen.",
-      "veredicto": "La hora que no bloqueaste la ocupa la urgencia de otro.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 3,
-      "avanza_sin_evidencia": false,
-      "leccion": [
-        {
-          "libro": "lago",
-          "numero": 24,
-          "titulo": "Descansar es parte del trabajo",
-          "freno": "La culpa de parar",
-          "pausa": "caminata-de-asombro",
-          "pausa_dicha": "Caminata de asombro",
-          "logro": "Tu medio día libre agendado y cuidado."
-        }
-      ],
-      "pausa": {
-        "id": "caminata-de-asombro",
-        "nombre": "Caminata de asombro",
-        "marca": "◐",
-        "base": "Sturm y otros 2020: 60 adultos mayores, 8 semanas",
-        "dicha": "Caminata de asombro"
-      },
-      "paso_afuera": "Avísale a tu casa en qué bloques no estás disponible la semana que viene.",
-      "micro": [
+        ],
         [
           "Antes que las de atender",
           "El mismo horario que elegiste el día 1"
@@ -4979,6 +4955,36 @@
           "En la agenda, no en la cabeza"
         ]
       ]
+    },
+    {
+      "dia": 60,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
     },
     {
       "dia": 61,
@@ -5099,9 +5105,9 @@
     {
       "dia": 64,
       "tipo": "ciclo",
-      "titulo": "Tu semana 10",
+      "titulo": "Tu semana 10 y tus números contra tu banda",
       "sistema": 3,
-      "minutos": 45,
+      "minutos": 70,
       "piezas": [],
       "tutoriales": [],
       "agente": null,
@@ -5112,7 +5118,10 @@
         "Contesta a todos los que escribieron, cada uno con una pregunta",
         "Da las llamadas de la semana con tu W adelante",
         "Atiende a tus consultantes activos: marca quién está en su semana 2 y quién en la 7",
-        "Carga tus cuatro números: conversaciones, agendas, llamadas y ventas"
+        "Carga tus cuatro números: conversaciones, agendas, llamadas y ventas",
+        "Mira tu costo por agenda y tu costo por conversación de esta semana",
+        "Compáralos con la referencia de tu país, no con la semana pasada",
+        "Elige un solo número para mover, y anota qué vas a cambiar"
       ],
       "evidencias": [
         {
@@ -5121,6 +5130,13 @@
           "valida": "conversaciones, agendas, llamadas y ventas, con la semana anterior al lado",
           "del_mercado": false,
           "pide": "Carga tus cuatro números de esta semana."
+        },
+        {
+          "tipo": "numero",
+          "nombre": "El número que eliges mover",
+          "valida": "un indicador y qué vas a cambiar",
+          "del_mercado": false,
+          "pide": "Elige el número y escribe en una línea qué vas a cambiar."
         }
       ],
       "adn_escribe": [],
@@ -5128,8 +5144,8 @@
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Una semana cerrada, con sus cuatro números.",
-      "veredicto": "Ahí está tu cuello de esta semana. Se arregla uno a la vez, y siempre el de más arriba.",
+      "lleva": "Una semana cerrada, con sus cuatro números. Un solo número elegido, con su cambio escrito.",
+      "veredicto": "Compararte contra tu semana pasada te dice si mejoraste. Contra tu banda, si te alcanza.",
       "acciones_campo": [
         "Todos los días · dos mensajes nuevos a tu red",
         "Lunes · los números: costo por agenda y la decisión",
@@ -5139,8 +5155,12 @@
         "Viernes · la autopsia: una llamada, cuatro números"
       ],
       "nota": null,
-      "paso_esencial": 5,
+      "paso_esencial": 8,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        65
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [],
       "pausa": null,
       "paso_afuera": null,
@@ -5164,49 +5184,7 @@
         [
           "Conversaciones, agendas, llamadas y ventas",
           "Cárgalos en la app"
-        ]
-      ]
-    },
-    {
-      "dia": 65,
-      "tipo": "sesion",
-      "titulo": "Tus números contra tu banda",
-      "sistema": 3,
-      "minutos": 25,
-      "piezas": [],
-      "tutoriales": [],
-      "agente": null,
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "Mira tu costo por agenda y tu costo por conversación de esta semana",
-        "Compáralos con la referencia de tu país, no con la semana pasada",
-        "Elige un solo número para mover, y anota qué vas a cambiar"
-      ],
-      "evidencias": [
-        {
-          "tipo": "numero",
-          "nombre": "El número que eliges mover",
-          "valida": "un indicador y qué vas a cambiar",
-          "del_mercado": false,
-          "pide": "Elige el número y escribe en una línea qué vas a cambiar."
-        }
-      ],
-      "adn_escribe": [],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Un solo número elegido, con su cambio escrito.",
-      "veredicto": "Compararte contra tu semana pasada te dice si mejoraste. Contra tu banda, si te alcanza.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 3,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": "Pregúntale a un colega cuánto le cuesta a él una agenda. Comparen los dos números.",
-      "micro": [
+        ],
         [
           "Costo por agenda",
           "Costo por conversación"
@@ -5222,11 +5200,41 @@
       ]
     },
     {
+      "dia": 65,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
       "dia": 66,
       "tipo": "protocolo",
-      "titulo": "Agrandar el vaso",
+      "titulo": "Agrandar el vaso y el primero que termina",
       "sistema": 1,
-      "minutos": 30,
+      "minutos": 60,
       "piezas": [],
       "tutoriales": [],
       "agente": "espejo",
@@ -5234,7 +5242,10 @@
       "acceso": null,
       "pasos": [
         "Escribe tu día completo con el ingreso siguiente, en detalle físico",
-        "En presente, no en condicional"
+        "En presente, no en condicional",
+        "Cierra con él: qué se llevó, en sus palabras",
+        "Pídele el resultado en una frase y el permiso por escrito",
+        "Pídele el referido en vivo, al final de la llamada"
       ],
       "evidencias": [
         {
@@ -5243,21 +5254,33 @@
           "valida": "en presente",
           "del_mercado": false,
           "pide": "Escribe tu día siguiente."
+        },
+        {
+          "tipo": "texto",
+          "nombre": "Cierre, resultado y referido",
+          "valida": "la frase con permiso y el nombre del referido",
+          "del_mercado": false,
+          "pide": "Pega su frase con el permiso, y el nombre del referido si salió."
         }
       ],
       "adn_escribe": [
-        "cuaderno"
+        "cuaderno",
+        "prueba.casos_cerrados"
       ],
       "freno_activa": [],
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Tu día siguiente escrito, con lo que sostiene el ritmo.",
-      "veredicto": "Lo que aguanta no es la motivación: es el tamaño del vaso que construiste.",
+      "lleva": "Tu día siguiente escrito, con lo que sostiene el ritmo. Un cierre completo: resultado, permiso y referido.",
+      "veredicto": "El referido se pide en vivo. Por escrito casi nunca sale.",
       "acciones_campo": [],
       "nota": null,
-      "paso_esencial": 2,
+      "paso_esencial": 5,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        67
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [
         {
           "libro": "lago",
@@ -5285,51 +5308,7 @@
         [
           "Cambia cada «tendría» por «tengo»",
           "Léelo en voz alta"
-        ]
-      ]
-    },
-    {
-      "dia": 67,
-      "tipo": "sesion",
-      "titulo": "El primero que termina",
-      "sistema": 5,
-      "minutos": 30,
-      "piezas": [],
-      "tutoriales": [],
-      "agente": null,
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "Cierra con él: qué se llevó, en sus palabras",
-        "Pídele el resultado en una frase y el permiso por escrito",
-        "Pídele el referido en vivo, al final de la llamada"
-      ],
-      "evidencias": [
-        {
-          "tipo": "texto",
-          "nombre": "Cierre, resultado y referido",
-          "valida": "la frase con permiso y el nombre del referido",
-          "del_mercado": false,
-          "pide": "Pega su frase con el permiso, y el nombre del referido si salió."
-        }
-      ],
-      "adn_escribe": [
-        "prueba.casos_cerrados"
-      ],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Un cierre completo: resultado, permiso y referido.",
-      "veredicto": "El referido se pide en vivo. Por escrito casi nunca sale.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 3,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null,
-      "micro": [
+        ],
         [
           "Pregúntale qué se llevó",
           "Anota sus palabras textuales"
@@ -5343,6 +5322,36 @@
           "Un nombre y un contacto"
         ]
       ]
+    },
+    {
+      "dia": 67,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
     },
     {
       "dia": 68,
@@ -5464,9 +5473,9 @@
     {
       "dia": 71,
       "tipo": "ciclo",
-      "titulo": "Tu semana 11",
+      "titulo": "Tu semana 11 y los que se enfriaron",
       "sistema": 3,
-      "minutos": 45,
+      "minutos": 70,
       "piezas": [],
       "tutoriales": [],
       "agente": null,
@@ -5477,7 +5486,10 @@
         "Contesta a todos los que escribieron, cada uno con una pregunta",
         "Da las llamadas de la semana con tu W adelante",
         "Atiende a tus consultantes activos: marca quién está en su semana 2 y quién en la 7",
-        "Carga tus cuatro números: conversaciones, agendas, llamadas y ventas"
+        "Carga tus cuatro números: conversaciones, agendas, llamadas y ventas",
+        "Lista las agendas que no se presentaron y las llamadas sin cierre del último mes",
+        "Escríbele a cada uno con algo nuevo, nunca con «¿cómo vas?»",
+        "Anota cuántos contestaron"
       ],
       "evidencias": [
         {
@@ -5486,6 +5498,13 @@
           "valida": "conversaciones, agendas, llamadas y ventas, con la semana anterior al lado",
           "del_mercado": false,
           "pide": "Carga tus cuatro números de esta semana."
+        },
+        {
+          "tipo": "numero",
+          "nombre": "Contactados y contestados",
+          "valida": "los dos números de la recuperación",
+          "del_mercado": false,
+          "pide": "Carga a cuántos escribiste y cuántos contestaron."
         }
       ],
       "adn_escribe": [],
@@ -5493,8 +5512,8 @@
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Una semana cerrada, con sus cuatro números.",
-      "veredicto": "Ahí está tu cuello de esta semana. Se arregla uno a la vez, y siempre el de más arriba.",
+      "lleva": "Una semana cerrada, con sus cuatro números. Tu lista de enfriados, contactada en un día.",
+      "veredicto": "El que no se presentó sigue teniendo el problema. Lo que falta es un motivo nuevo.",
       "acciones_campo": [
         "Todos los días · dos mensajes nuevos a tu red",
         "Lunes · los números: costo por agenda y la decisión",
@@ -5504,8 +5523,12 @@
         "Viernes · la autopsia: una llamada, cuatro números"
       ],
       "nota": null,
-      "paso_esencial": 5,
+      "paso_esencial": 8,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        72
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [],
       "pausa": null,
       "paso_afuera": null,
@@ -5529,49 +5552,7 @@
         [
           "Conversaciones, agendas, llamadas y ventas",
           "Cárgalos en la app"
-        ]
-      ]
-    },
-    {
-      "dia": 72,
-      "tipo": "sesion",
-      "titulo": "Los que se enfriaron",
-      "sistema": 3,
-      "minutos": 25,
-      "piezas": [],
-      "tutoriales": [],
-      "agente": null,
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "Lista las agendas que no se presentaron y las llamadas sin cierre del último mes",
-        "Escríbele a cada uno con algo nuevo, nunca con «¿cómo vas?»",
-        "Anota cuántos contestaron"
-      ],
-      "evidencias": [
-        {
-          "tipo": "numero",
-          "nombre": "Contactados y contestados",
-          "valida": "los dos números de la recuperación",
-          "del_mercado": false,
-          "pide": "Carga a cuántos escribiste y cuántos contestaron."
-        }
-      ],
-      "adn_escribe": [],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Tu lista de enfriados, contactada en un día.",
-      "veredicto": "El que no se presentó sigue teniendo el problema. Lo que falta es un motivo nuevo.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 3,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null,
-      "micro": [
+        ],
         [
           "Agendas que no se presentaron",
           "Llamadas sin cierre del último mes"
@@ -5585,6 +5566,36 @@
           "Cuántos contestaron"
         ]
       ]
+    },
+    {
+      "dia": 72,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
     },
     {
       "dia": 73,
@@ -5644,6 +5655,36 @@
     },
     {
       "dia": 74,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
+      "dia": 75,
       "tipo": "sesion",
       "titulo": "Tu hora real, otra vez",
       "sistema": 1,
@@ -5680,6 +5721,10 @@
       "nota": null,
       "paso_esencial": 3,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        74
+      ],
+      "dias_de_trabajo": 1,
       "leccion": [
         {
           "libro": "lago",
@@ -5713,36 +5758,6 @@
           "Escribe la diferencia"
         ]
       ]
-    },
-    {
-      "dia": 75,
-      "tipo": "campo",
-      "titulo": "Día de atender",
-      "sistema": null,
-      "minutos": 0,
-      "piezas": [],
-      "tutoriales": [],
-      "agente": null,
-      "manual": null,
-      "acceso": null,
-      "pasos": [],
-      "evidencias": [],
-      "adn_escribe": [],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Un día de consulta, sin tarea de app.",
-      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
-      "acciones_campo": [
-        "Hoy atiendes. La app no te pide nada"
-      ],
-      "nota": null,
-      "paso_esencial": null,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null
     },
     {
       "dia": 76,
@@ -5807,9 +5822,9 @@
     {
       "dia": 78,
       "tipo": "ciclo",
-      "titulo": "Tu semana 12",
+      "titulo": "Tu semana 12 y lo que sigue sin ti",
       "sistema": 3,
-      "minutos": 45,
+      "minutos": 75,
       "piezas": [],
       "tutoriales": [],
       "agente": null,
@@ -5820,7 +5835,10 @@
         "Contesta a todos los que escribieron, cada uno con una pregunta",
         "Da las llamadas de la semana con tu W adelante",
         "Atiende a tus consultantes activos: marca quién está en su semana 2 y quién en la 7",
-        "Carga tus cuatro números: conversaciones, agendas, llamadas y ventas"
+        "Carga tus cuatro números: conversaciones, agendas, llamadas y ventas",
+        "Lista lo que pasa solo: anuncios, mensajes, agenda, cobro, entrega",
+        "Marca lo que se apaga si no entras una semana",
+        "Elige uno solo de los que se apagan y déjalo andando antes del día 90"
       ],
       "evidencias": [
         {
@@ -5829,15 +5847,24 @@
           "valida": "conversaciones, agendas, llamadas y ventas, con la semana anterior al lado",
           "del_mercado": false,
           "pide": "Carga tus cuatro números de esta semana."
+        },
+        {
+          "tipo": "texto",
+          "nombre": "Lo que se apaga y el que dejas andando",
+          "valida": "la lista marcada y el que elegiste",
+          "del_mercado": false,
+          "pide": "Pega la lista marcada y cuál elegiste dejar andando."
         }
       ],
-      "adn_escribe": [],
+      "adn_escribe": [
+        "sistema.lo_que_corre_solo"
+      ],
       "freno_activa": [],
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Una semana cerrada, con sus cuatro números.",
-      "veredicto": "Ahí está tu cuello de esta semana. Se arregla uno a la vez, y siempre el de más arriba.",
+      "lleva": "Una semana cerrada, con sus cuatro números. La lista de lo que corre solo, y uno más que ahora también.",
+      "veredicto": "Lo que se apaga cuando no entras una semana todavía es tu trabajo, no tu sistema.",
       "acciones_campo": [
         "Todos los días · dos mensajes nuevos a tu red",
         "Lunes · los números: costo por agenda y la decisión",
@@ -5847,8 +5874,12 @@
         "Viernes · la autopsia: una llamada, cuatro números"
       ],
       "nota": null,
-      "paso_esencial": 5,
+      "paso_esencial": 8,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        79
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [],
       "pausa": null,
       "paso_afuera": null,
@@ -5872,51 +5903,7 @@
         [
           "Conversaciones, agendas, llamadas y ventas",
           "Cárgalos en la app"
-        ]
-      ]
-    },
-    {
-      "dia": 79,
-      "tipo": "sesion",
-      "titulo": "Lo que sigue sin ti",
-      "sistema": 4,
-      "minutos": 30,
-      "piezas": [],
-      "tutoriales": [],
-      "agente": null,
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "Lista lo que pasa solo: anuncios, mensajes, agenda, cobro, entrega",
-        "Marca lo que se apaga si no entras una semana",
-        "Elige uno solo de los que se apagan y déjalo andando antes del día 90"
-      ],
-      "evidencias": [
-        {
-          "tipo": "texto",
-          "nombre": "Lo que se apaga y el que dejas andando",
-          "valida": "la lista marcada y el que elegiste",
-          "del_mercado": false,
-          "pide": "Pega la lista marcada y cuál elegiste dejar andando."
-        }
-      ],
-      "adn_escribe": [
-        "sistema.lo_que_corre_solo"
-      ],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "La lista de lo que corre solo, y uno más que ahora también.",
-      "veredicto": "Lo que se apaga cuando no entras una semana todavía es tu trabajo, no tu sistema.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 3,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null,
-      "micro": [
+        ],
         [
           "Anuncios, mensajes, agenda, cobro y entrega",
           "Uno por renglón"
@@ -5932,9 +5919,39 @@
       ]
     },
     {
+      "dia": 79,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
       "dia": 80,
       "tipo": "sesion",
-      "titulo": "Tu control de 7.000 USD",
+      "titulo": "Tu control del 10K",
       "sistema": 1,
       "minutos": 45,
       "piezas": [],
@@ -5944,9 +5961,9 @@
       "acceso": null,
       "pasos": [
         "Suma todo lo que vendiste desde el día 1",
+        "Réstalo de tu objetivo: 10.000 USD. Eso es lo que falta",
         "Cuenta cuántas horas recuperaste por semana",
-        "Si pasaste los 7.000, tu ecosistema se abre el día 85",
-        "Si todavía no, elige qué corriges: anuncios, video, oferta, triage o perfil"
+        "Elige qué corriges para cerrar lo que falta: anuncios, video, oferta, triage o perfil"
       ],
       "evidencias": [
         {
@@ -5964,8 +5981,8 @@
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Tu número vendido y tus horas recuperadas.",
-      "veredicto": "Con ese número se abre tu ecosistema, o se ve exactamente qué corregir antes.",
+      "lleva": "Tu número vendido, cuánto falta para el 10K y tus horas recuperadas.",
+      "veredicto": "El número no decide si avanzas: te dice qué corregir. El día 85 tu ecosistema se abre igual.",
       "acciones_campo": [],
       "nota": null,
       "paso_esencial": 4,
@@ -5979,12 +5996,12 @@
           "Con comprobantes"
         ],
         [
-          "Por semana",
-          "Comparadas con el día 1"
+          "10.000 menos lo vendido",
+          "Esa es la distancia, sin culpa"
         ],
         [
-          "Tu ecosistema se abre el día 85",
-          "Márcalo en tu agenda"
+          "Por semana",
+          "Comparadas con el día 1"
         ],
         [
           "Una sola cosa para corregir",
@@ -6024,66 +6041,6 @@
     },
     {
       "dia": 82,
-      "tipo": "campo",
-      "titulo": "Día de atender",
-      "sistema": null,
-      "minutos": 0,
-      "piezas": [],
-      "tutoriales": [],
-      "agente": null,
-      "manual": null,
-      "acceso": null,
-      "pasos": [],
-      "evidencias": [],
-      "adn_escribe": [],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Un día de consulta, sin tarea de app.",
-      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
-      "acciones_campo": [
-        "Hoy atiendes. La app no te pide nada"
-      ],
-      "nota": null,
-      "paso_esencial": null,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null
-    },
-    {
-      "dia": 83,
-      "tipo": "campo",
-      "titulo": "Fin de semana",
-      "sistema": null,
-      "minutos": 0,
-      "piezas": [],
-      "tutoriales": [],
-      "agente": null,
-      "manual": null,
-      "acceso": null,
-      "pasos": [],
-      "evidencias": [],
-      "adn_escribe": [],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Un fin de semana tuyo.",
-      "veredicto": "El descanso también construye. El lunes retomas donde quedaste.",
-      "acciones_campo": [
-        "Hoy descansas. El lunes sigue tu camino"
-      ],
-      "nota": null,
-      "paso_esencial": null,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null
-    },
-    {
-      "dia": 84,
       "tipo": "sesion",
       "titulo": "Tus seis números de hoy",
       "sistema": 0,
@@ -6115,12 +6072,16 @@
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Tus seis números de salida, al lado de los del día 0 y el 42.",
+      "lleva": "Tus seis números de salida, al lado de los del día 0 y el 40.",
       "veredicto": "Ahí está, en números, lo que cambió en noventa días.",
       "acciones_campo": [],
       "nota": null,
       "paso_esencial": 4,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        84
+      ],
+      "dias_de_trabajo": 1,
       "leccion": [],
       "pausa": null,
       "paso_afuera": "Muestra los dos números: el de entrada y el de hoy. Sin explicar.",
@@ -6144,22 +6105,91 @@
       ]
     },
     {
+      "dia": 83,
+      "tipo": "campo",
+      "titulo": "Celebras lo que construiste",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día para celebrar, sin pendientes.",
+      "veredicto": "Lo que construiste también se festeja. Eso lo hace durar.",
+      "acciones_campo": [
+        "Hoy no hay tarea. Celebra con los tuyos lo que hiciste en estas semanas"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
+      "dia": 84,
+      "tipo": "campo",
+      "titulo": "Miras lo que viene",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Tu próximo tramo, imaginado con calma.",
+      "veredicto": "El lunes empieza tu ecosistema. Hoy solo miras hacia adelante.",
+      "acciones_campo": [
+        "Mira tus números del día 82 y escribe cómo quieres que se vean dentro de 90 días",
+        "Mira los pases que siguen después del día 90, sin apuro"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
       "dia": 85,
       "tipo": "sesion",
-      "titulo": "Tu ecosistema circular",
+      "titulo": "Tu ecosistema y tus doce semanas",
       "sistema": 5,
-      "minutos": 45,
+      "minutos": 135,
       "piezas": [
         "P9.1",
-        "P2.3"
+        "P2.3",
+        "P9.4"
       ],
-      "tutoriales": [],
+      "tutoriales": [
+        "L-20",
+        "L-21"
+      ],
       "agente": "mateo",
       "manual": "CAM-9",
       "acceso": null,
       "pasos": [
         "Saca tus tres enfoques de la Matriz ABC",
-        "Para cada enfoque, escribe a quién filtra y a quién atrae"
+        "Para cada enfoque, escribe a quién filtra y a quién atrae",
+        "Reparte tus tres enfoques en doce semanas",
+        "Para cada semana, el gancho y el ángulo",
+        "Marca cuáles son de filtro y cuáles de autoridad",
+        "No grabes nada todavía"
       ],
       "evidencias": [
         {
@@ -6168,21 +6198,34 @@
           "valida": "con su filtro",
           "del_mercado": false,
           "pide": "Escribe los tres enfoques."
+        },
+        {
+          "tipo": "texto",
+          "nombre": "Doce semanas con sus ganchos",
+          "valida": "doce filas",
+          "del_mercado": false,
+          "pide": "Escribe doce semanas con sus ganchos."
         }
       ],
       "adn_escribe": [
         "avatar.matriz_abc"
       ],
-      "freno_activa": [],
+      "freno_activa": [
+        "F-ORGANICO"
+      ],
       "freno_levanta": [],
       "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Tus tres enfoques de marca, con a quién filtra cada uno.",
-      "veredicto": "Sesenta días sin publicar fue a propósito. Ahora tienes qué vender y cómo venderlo: recién ahora el contenido rinde.",
+      "jornada_larga": true,
+      "lleva": "Tus tres enfoques de marca, con a quién filtra cada uno. Tus doce semanas escritas, con su gancho y su ángulo.",
+      "veredicto": "Lo escribiste todo hoy. Se graba en un solo día y te deja un mes tranquilo.",
       "acciones_campo": [],
       "nota": null,
-      "paso_esencial": 2,
+      "paso_esencial": 6,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        86
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [],
       "pausa": null,
       "paso_afuera": "Escríbele a alguien que admires de otra disciplina y preséntate en tres líneas.",
@@ -6194,57 +6237,7 @@
         [
           "Para cada enfoque: a quién filtra",
           "Para cada enfoque: a quién atrae"
-        ]
-      ]
-    },
-    {
-      "dia": 86,
-      "tipo": "sesion",
-      "titulo": "Las doce semanas escritas",
-      "sistema": 5,
-      "minutos": 90,
-      "piezas": [
-        "P9.4"
-      ],
-      "tutoriales": [
-        "L-20",
-        "L-21"
-      ],
-      "agente": "mateo",
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "Reparte tus tres enfoques en doce semanas",
-        "Para cada semana, el gancho y el ángulo",
-        "Marca cuáles son de filtro y cuáles de autoridad",
-        "No grabes nada todavía"
-      ],
-      "evidencias": [
-        {
-          "tipo": "texto",
-          "nombre": "Doce semanas con sus ganchos",
-          "valida": "doce filas",
-          "del_mercado": false,
-          "pide": "Escribe doce semanas con sus ganchos."
-        }
-      ],
-      "adn_escribe": [],
-      "freno_activa": [
-        "F-ORGANICO"
-      ],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": true,
-      "lleva": "Tus doce semanas escritas, con su gancho y su ángulo.",
-      "veredicto": "Lo escribiste todo hoy. Se graba en un solo día y te deja un mes tranquilo.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 4,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": null,
-      "micro": [
+        ],
         [
           "Cuatro semanas por enfoque",
           "Numera las doce semanas"
@@ -6264,13 +6257,44 @@
       ]
     },
     {
+      "dia": 86,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
+    },
+    {
       "dia": 87,
       "tipo": "sesion",
-      "titulo": "Tu foto de llegada",
+      "titulo": "Tu foto de llegada y tu plan de 180 días",
       "sistema": 0,
-      "minutos": 45,
+      "minutos": 90,
       "piezas": [
-        "P10.2"
+        "P10.2",
+        "P10.3"
       ],
       "tutoriales": [],
       "agente": null,
@@ -6279,7 +6303,10 @@
       "pasos": [
         "Contesta las mismas preguntas del día 1",
         "Recalcula tu hora real neta con los datos de Mi Clínica",
-        "Recién ahí la app destapa el número del día 1"
+        "Recién ahí la app destapa el número del día 1",
+        "La app arma el borrador de tu plan de 180",
+        "Edítalo, apruébalo y descárgalo",
+        "Te lo llevas, sigas o no conmigo"
       ],
       "evidencias": [
         {
@@ -6288,6 +6315,13 @@
           "valida": "> 0",
           "del_mercado": false,
           "pide": "Escribe tu hora real neta de llegada."
+        },
+        {
+          "tipo": "texto",
+          "nombre": "Plan de 180 aprobado",
+          "valida": "doce semanas + tres meses",
+          "del_mercado": false,
+          "pide": "Marca tu plan de 180 días como aprobado."
         }
       ],
       "adn_escribe": [
@@ -6297,12 +6331,16 @@
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Tus dos números lado a lado: el del día 1 y el de hoy.",
-      "veredicto": "Ese es el cambio, medido. No te lo cuenta nadie: lo ves.",
+      "lleva": "Tus dos números lado a lado: el del día 1 y el de hoy. Tu plan de 180 días, tuyo, sigas o no conmigo.",
+      "veredicto": "Tienes la máquina andando. Lo que sigue es que te conozcan más personas, y eso es otro trabajo.",
       "acciones_campo": [],
       "nota": null,
-      "paso_esencial": 3,
+      "paso_esencial": 6,
       "avanza_sin_evidencia": false,
+      "dias_sumados": [
+        88
+      ],
+      "dias_de_trabajo": 2,
       "leccion": [],
       "pausa": null,
       "paso_afuera": "Cuenta tu foto de llegada en una historia, con tu cara.",
@@ -6318,51 +6356,7 @@
         [
           "Mira tu número de entonces y el de hoy",
           "Escribe la diferencia"
-        ]
-      ]
-    },
-    {
-      "dia": 88,
-      "tipo": "sesion",
-      "titulo": "Tu plan de 180 días",
-      "sistema": 0,
-      "minutos": 45,
-      "piezas": [
-        "P10.3"
-      ],
-      "tutoriales": [],
-      "agente": null,
-      "manual": null,
-      "acceso": null,
-      "pasos": [
-        "La app arma el borrador de tu plan de 180",
-        "Edítalo, apruébalo y descárgalo",
-        "Te lo llevas, sigas o no conmigo"
-      ],
-      "evidencias": [
-        {
-          "tipo": "texto",
-          "nombre": "Plan de 180 aprobado",
-          "valida": "doce semanas + tres meses",
-          "del_mercado": false,
-          "pide": "Marca tu plan de 180 días como aprobado."
-        }
-      ],
-      "adn_escribe": [],
-      "freno_activa": [],
-      "freno_levanta": [],
-      "cinturon": null,
-      "jornada_larga": false,
-      "lleva": "Tu plan de 180 días, tuyo, sigas o no conmigo.",
-      "veredicto": "Tienes la máquina andando. Lo que sigue es que te conozcan más personas, y eso es otro trabajo.",
-      "acciones_campo": [],
-      "nota": null,
-      "paso_esencial": 3,
-      "avanza_sin_evidencia": false,
-      "leccion": [],
-      "pausa": null,
-      "paso_afuera": "Mándale tu plan de 180 días a una persona que te lo vaya a recordar.",
-      "micro": [
+        ],
         [
           "Ábrelo en la app",
           "Léelo entero"
@@ -6376,6 +6370,36 @@
           "Imprime la primera página"
         ]
       ]
+    },
+    {
+      "dia": 88,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
+      "piezas": [],
+      "tutoriales": [],
+      "agente": null,
+      "manual": null,
+      "acceso": null,
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
+      "freno_activa": [],
+      "freno_levanta": [],
+      "cinturon": null,
+      "jornada_larga": false,
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
+      "nota": null,
+      "paso_esencial": null,
+      "avanza_sin_evidencia": false,
+      "leccion": [],
+      "pausa": null,
+      "paso_afuera": null
     },
     {
       "dia": 89,
@@ -6420,7 +6444,7 @@
       "micro": [
         [
           "Cuenta las que tienes",
-          "Cuenta las que te faltan para diez"
+          "Cuenta las que te faltan para el 10K"
         ],
         [
           "Revisa tu bandeja",

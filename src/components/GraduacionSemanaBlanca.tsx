@@ -84,7 +84,7 @@ export default function GraduacionSemanaBlanca() {
       </div>
 
       <p className="text-sm text-cream/85 mt-5 leading-relaxed">
-        Subiste tu precio. <strong className="text-gold">Lo que sigue es quién te lo paga:</strong> tu método, tu oferta y el sistema que llena tu agenda — los 90 días completos, hasta tus primeros 10 a tu precio nuevo.
+        Subiste tu precio. <strong className="text-gold">Lo que sigue es quién te lo paga:</strong> tu método, tu oferta y el sistema que llena tu agenda — los 90 días completos, con un objetivo a la vista: 10K en 84 días.
       </p>
 
       <button

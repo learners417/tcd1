@@ -130,12 +130,14 @@ ok(conRubrica.length >= 24, `el crítico tiene criterio en ${conRubrica.length} 
 // ahí el veredicto lo da Diego, no el Crítico.)
 const escritas = SEED_ROADMAP_V2.flatMap((p) => p.metas)
   .filter((m) => m.evidencia_requerida?.tipo === 'texto' && m.evidencia_requerida?.pide)
-  .filter((m) => m.codigo !== 'P3.d16');
+  .filter((m) => m.codigo !== 'P3.d17');
 const sinCriterio = escritas.filter((m) => !rubricaDe(m.codigo));
 ok(sinCriterio.length === 0, 'toda evidencia escrita tiene su criterio',
    sinCriterio.map((m) => `día ${m.dia_asignado}`).join(', '));
 
-ok(conPreguntas.length >= 32, `el Mentor entra con preguntas cargadas en ${conPreguntas.length} jornadas`);
+// La semana de tres (9 dic 2026) sumó jornadas de a dos: con 41 jornadas de
+// trabajo, las preguntas de las que se sumaron llegan a la jornada sumada.
+ok(conPreguntas.length >= 30, `el Mentor entra con preguntas cargadas en ${conPreguntas.length} jornadas`);
 
 console.log(fallas === 0 ? '\n✓ NINGÚN CÓDIGO APUNTA AL VACÍO\n' : `\n✗ ${fallas} GRUPOS DE CÓDIGOS ROTOS\n`);
 process.exit(fallas === 0 ? 0 : 1);

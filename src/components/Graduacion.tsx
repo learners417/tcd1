@@ -154,7 +154,7 @@ export default function Graduacion({ nombre, ventas, onClose, onIrAlChat, userId
               Puerta 2 · El Nivel 2 existe
             </p>
             <p className="text-xs text-cream/70 leading-relaxed">
-              De $10K en 90 días a <span className="text-cream font-semibold">$25K por mes</span>.
+              Del 10K en 84 días a <span className="text-cream font-semibold">tu próximo objetivo</span>.
               El cinturón negro tiene grados — y el 1er dan es la puerta, no el techo.
             </p>
           </div>

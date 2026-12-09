@@ -141,7 +141,7 @@ export function mensajeDeRitmo(diaHoy: number, diaDelPaso: number | null, atraso
   if (atrasoHabil <= 3) {
     return {
       tono: 'cerca',
-      texto: `Hoy toca tu paso del día ${diaDelPaso}. Llevas ${diaHoy} días y con uno por día recuperas el ritmo.`,
+      texto: `Hoy toca tu paso del día ${diaDelPaso}. Llevas ${diaHoy} días: con esta jornada retomas el ritmo.`,
     };
   }
   /*

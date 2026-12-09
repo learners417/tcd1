@@ -3,8 +3,8 @@
  *
  * Es lo que convierte noventa días en algo comparable. Al entrar se piden
  * antes de generar su ADN, porque sin punto de partida no hay nada contra qué
- * comparar después. A mitad de camino se piden el día 42 y al salir el 84
- * (TCD, 9 dic 2026: las fechas de los libros), para que el número llegue a
+ * comparar después. A mitad de camino se piden el día 40 y al salir el 82
+ * (TCD, 9 dic 2026: los dos viernes, así el 83 y el 84 quedan para celebrar), para que el número llegue a
  * la sesión de cierre.
  *
  * Los seis están elegidos para que la mejora se vea aunque facture parecido:
@@ -46,7 +46,7 @@ export type Medicion = Record<string, number>;
 
 export const KEY_ENTRADA = 'tcd_medicion_entrada_v1';
 export const KEY_SALIDA = 'tcd_medicion_salida_v1';
-/** La de mitad de camino, el día 42. Vive solo en el teléfono; la evidencia del día guarda la facturación. */
+/** La de mitad de camino, el día 40. Vive solo en el teléfono; la evidencia del día guarda la facturación. */
 export const KEY_MITAD = 'tcd_medicion_mitad_v1';
 
 /** Está completa cuando los seis tienen un número, aunque alguno sea cero. */
