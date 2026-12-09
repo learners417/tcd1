@@ -62,7 +62,8 @@ export type EventoDeAviso =
   | 'venta_registrada'
   | 'caso_dia_30'
   | 'caso_dia_90'
-  | 'numeros_sin_cargar';
+  | 'numeros_sin_cargar'
+  | 'revision_base';
 
 /** Qué es cada evento, para que el flujo de GHL se arme sin adivinar. */
 export const EVENTOS: Record<EventoDeAviso, string> = {
@@ -74,6 +75,7 @@ export const EVENTOS: Record<EventoDeAviso, string> = {
   caso_dia_30: 'Llegó al día 30: su caso se documenta, con antes y después.',
   caso_dia_90: 'Llegó al día 90: su caso se cierra y puede volverse testimonio.',
   numeros_sin_cargar: 'Cerró la semana sin cargar sus números.',
+  revision_base: 'La Base: cerró el día 12, 31 o 60 y le toca mandar su material para la revisión por video (la llave dice cuál: _1, _2 o _3).',
 };
 
 /**

@@ -785,7 +785,7 @@
   "frenos": [
     {
       "id": "F-ORDEN",
-      "regla": "No se abre una sesión sin cerrar la anterior, salvo que su evidencia dependa de que otro pague",
+      "regla": "No se abre una jornada sin cerrar la anterior, salvo que su evidencia dependa de que otro pague",
       "apertura": "evidencia_anterior_aprobada or anterior.avanza_sin_evidencia",
       "mensaje": "El orden es el método. Termina la de ayer."
     },
@@ -955,7 +955,7 @@
     {
       "dia": 0,
       "tipo": "entrega_tecnica",
-      "titulo": "Entrega técnica y llamada de bienvenida",
+      "titulo": "Tu alta y tu primer ingreso",
       "sistema": null,
       "minutos": 20,
       "piezas": [],
@@ -1019,7 +1019,7 @@
           "nombre": "Tus seis números de entrada",
           "valida": "los seis números de entrada cargados",
           "del_mercado": false,
-          "pide": "Contesta las seis preguntas. Quedan guardadas hasta el día 82, cuando vuelves a medir."
+          "pide": "Contesta las seis preguntas. Quedan guardadas hasta el día 42, cuando vuelves a medir."
         },
         {
           "tipo": "imagen",
@@ -1054,7 +1054,7 @@
       "cinturon": "10gup",
       "jornada_larga": false,
       "lleva": "Tu medición de entrada y tu hora real neta, escritas.",
-      "veredicto": "Ya sabes de dónde partes. El día 82 lo vuelves a medir.",
+      "veredicto": "Ya sabes de dónde partes. El día 42 y el 84 lo vuelves a medir.",
       "acciones_campo": [],
       "nota": null,
       "paso_esencial": 5,
@@ -3870,33 +3870,57 @@
     },
     {
       "dia": 42,
-      "tipo": "campo",
-      "titulo": "Fin de semana",
-      "sistema": null,
-      "minutos": 0,
+      "tipo": "sesion",
+      "titulo": "Tus seis números de mitad de camino",
+      "sistema": 0,
+      "minutos": 20,
       "piezas": [],
       "tutoriales": [],
       "agente": null,
       "manual": null,
       "acceso": null,
-      "pasos": [],
-      "evidencias": [],
+      "pasos": [
+        "Abre tu medición de entrada, la del día 0",
+        "Contesta los mismos seis números con lo que hay hoy",
+        "Marca el que más se movió y el que no se movió"
+      ],
+      "evidencias": [
+        {
+          "tipo": "numero",
+          "nombre": "Tu facturación de este mes",
+          "valida": "los seis números de mitad de camino cargados",
+          "del_mercado": false,
+          "pide": "Escribe cuánto facturaste este mes."
+        }
+      ],
       "adn_escribe": [],
       "freno_activa": [],
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Un fin de semana tuyo.",
-      "veredicto": "El descanso también construye. El lunes retomas donde quedaste.",
-      "acciones_campo": [
-        "Hoy descansas. El lunes sigue tu camino"
-      ],
+      "lleva": "Tus seis números de hoy, al lado de los del día 0.",
+      "veredicto": "A mitad de camino ya se ve hacia dónde se mueve cada número.",
+      "acciones_campo": [],
       "nota": null,
-      "paso_esencial": null,
+      "paso_esencial": 3,
       "avanza_sin_evidencia": false,
       "leccion": [],
       "pausa": null,
-      "paso_afuera": null
+      "paso_afuera": null,
+      "micro": [
+        [
+          "La del día 0",
+          "Sin mirar todavía los números de hoy"
+        ],
+        [
+          "Con lo que hay hoy",
+          "Sin redondear"
+        ],
+        [
+          "Uno al lado del otro",
+          "El que más se movió y el que no"
+        ]
+      ]
     },
     {
       "dia": 43,
@@ -6000,64 +6024,33 @@
     },
     {
       "dia": 82,
-      "tipo": "sesion",
-      "titulo": "Tus seis números de hoy",
-      "sistema": 0,
-      "minutos": 30,
+      "tipo": "campo",
+      "titulo": "Día de atender",
+      "sistema": null,
+      "minutos": 0,
       "piezas": [],
       "tutoriales": [],
       "agente": null,
       "manual": null,
       "acceso": null,
-      "pasos": [
-        "Abre tu medición de entrada, la del primer día",
-        "Contesta los mismos seis números con lo que hay hoy",
-        "Mira los seis pares lado a lado",
-        "Escribe en una frase el cambio que más te sorprende"
-      ],
-      "evidencias": [
-        {
-          "tipo": "numero",
-          "nombre": "Tu facturación de este mes",
-          "valida": "los seis números de salida cargados",
-          "del_mercado": false,
-          "pide": "Escribe cuánto facturaste este mes."
-        }
-      ],
-      "adn_escribe": [
-        "numeros.medicion_salida"
-      ],
+      "pasos": [],
+      "evidencias": [],
+      "adn_escribe": [],
       "freno_activa": [],
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Tus seis números de salida, al lado de los del día 1.",
-      "veredicto": "Ahí está, en números, lo que cambió en noventa días.",
-      "acciones_campo": [],
+      "lleva": "Un día de consulta, sin tarea de app.",
+      "veredicto": "El camino sigue mañana. Hoy tu trabajo es atender bien.",
+      "acciones_campo": [
+        "Hoy atiendes. La app no te pide nada"
+      ],
       "nota": null,
-      "paso_esencial": 4,
+      "paso_esencial": null,
       "avanza_sin_evidencia": false,
       "leccion": [],
       "pausa": null,
-      "paso_afuera": "Muestra los dos números: el de entrada y el de hoy. Sin explicar.",
-      "micro": [
-        [
-          "La del primer día",
-          "Sin mirar todavía los números de hoy"
-        ],
-        [
-          "Con lo que hay hoy",
-          "Sin redondear"
-        ],
-        [
-          "Uno al lado del otro",
-          "Marca el que más cambió"
-        ],
-        [
-          "Una sola frase",
-          "La que más te sorprende"
-        ]
-      ]
+      "paso_afuera": null
     },
     {
       "dia": 83,
@@ -6091,33 +6084,64 @@
     },
     {
       "dia": 84,
-      "tipo": "campo",
-      "titulo": "Fin de semana",
-      "sistema": null,
-      "minutos": 0,
+      "tipo": "sesion",
+      "titulo": "Tus seis números de hoy",
+      "sistema": 0,
+      "minutos": 30,
       "piezas": [],
       "tutoriales": [],
       "agente": null,
       "manual": null,
       "acceso": null,
-      "pasos": [],
-      "evidencias": [],
-      "adn_escribe": [],
+      "pasos": [
+        "Abre tu medición de entrada, la del primer día",
+        "Contesta los mismos seis números con lo que hay hoy",
+        "Mira los seis pares lado a lado",
+        "Escribe en una frase el cambio que más te sorprende"
+      ],
+      "evidencias": [
+        {
+          "tipo": "numero",
+          "nombre": "Tu facturación de este mes",
+          "valida": "los seis números de salida cargados",
+          "del_mercado": false,
+          "pide": "Escribe cuánto facturaste este mes."
+        }
+      ],
+      "adn_escribe": [
+        "numeros.medicion_salida"
+      ],
       "freno_activa": [],
       "freno_levanta": [],
       "cinturon": null,
       "jornada_larga": false,
-      "lleva": "Un fin de semana tuyo.",
-      "veredicto": "El descanso también construye. El lunes retomas donde quedaste.",
-      "acciones_campo": [
-        "Hoy descansas. El lunes sigue tu camino"
-      ],
+      "lleva": "Tus seis números de salida, al lado de los del día 0 y el 42.",
+      "veredicto": "Ahí está, en números, lo que cambió en noventa días.",
+      "acciones_campo": [],
       "nota": null,
-      "paso_esencial": null,
+      "paso_esencial": 4,
       "avanza_sin_evidencia": false,
       "leccion": [],
       "pausa": null,
-      "paso_afuera": null
+      "paso_afuera": "Muestra los dos números: el de entrada y el de hoy. Sin explicar.",
+      "micro": [
+        [
+          "La del primer día",
+          "Sin mirar todavía los números de hoy"
+        ],
+        [
+          "Con lo que hay hoy",
+          "Sin redondear"
+        ],
+        [
+          "Uno al lado del otro",
+          "Marca el que más cambió"
+        ],
+        [
+          "Una sola frase",
+          "La que más te sorprende"
+        ]
+      ]
     },
     {
       "dia": 85,

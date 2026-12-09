@@ -1197,10 +1197,10 @@ export default function WelcomeWizard({ profile, onComplete }: WelcomeWizardProp
               {VOC('Ya diste el primer paso más difícil: decidir que tu trabajo vale lo suficiente como para invertir en él. Eso mismo — cobrar con dignidad — es lo que vas a aprender a hacer con cada {{consultante}}.')}
             </p>
             <p className="text-sm text-cream/70 leading-relaxed mb-2">
-              {esCincoDias ? <>Estás por empezar <strong className="text-cream/90">tus 5 días</strong>: una micro-sesión guiada por día — 30 minutos, un paso por pantalla. El viernes muestras tu precio en la comunidad y el lunes lo cobras.</> : <>Estás por empezar un camino de 90 días: <strong className="text-cream/90">una sesión de trabajo por día</strong> (de 45 minutos a 2 horas; la primera semana, la del dinero, pide un poco más), de lunes a viernes. Cada sesión te deja algo construido. Cada hito se prueba con evidencia. Cada logro real gana un grado, del blanco al negro: <strong className="text-gold">{VOC('10 {{consultantes}} de $1.000')}</strong>.
+              {esCincoDias ? <>Estás por empezar <strong className="text-cream/90">tus 5 días</strong>: una jornada guiada por día — 30 minutos, un paso por pantalla. El viernes muestras tu precio en la comunidad y el lunes lo cobras.</> : <>Estás por empezar un camino de 90 días: <strong className="text-cream/90">una jornada de trabajo por día</strong> (de 45 minutos a 2 horas; la primera semana, la del dinero, pide un poco más), de lunes a viernes. Cada jornada te deja algo construido. Cada hito se prueba con evidencia. Cada logro real gana un grado, del blanco al negro: <strong className="text-gold">{VOC('10 {{consultantes}} de $1.000')}</strong>.
             </>}</p>
             <p className="text-sm text-cream/80 leading-relaxed mb-6">
-              <span className="text-gold font-semibold">Nuestro equipo</span> te acompaña en todo el proceso — seguimos tu progreso, respondemos tus dudas y te guiamos paso a paso. Puedes escribirnos en cualquier momento desde Contacto.
+              Lo haces a tu ritmo, con <span className="text-gold font-semibold">los libros y el Mentor</span>. Si te trabas, escribes en la comunidad y el equipo te responde por escrito.
             </p>
             </div>
 
@@ -1213,7 +1213,7 @@ export default function WelcomeWizard({ profile, onComplete }: WelcomeWizardProp
                * separar: si mañana cambia el ícono del menú, cambia acá solo.
                */}
               {[
-                { id: 'roadmap', label: 'El Camino', desc: 'Tu sesión de cada día. Todo pasa acá.' },
+                { id: 'roadmap', label: 'El Camino', desc: 'Tu jornada de cada día. Todo pasa acá.' },
                 { id: 'coach', label: 'Mentor IA', desc: 'Te acompaña y destraba. No hace tu trabajo.' },
                 { id: 'entrenadores', label: 'Entrenadores', desc: 'Especialistas que aparecen cuando toca' },
               ].map(({ id, label, desc }) => ({ icon: destinoPorId(id)?.icon ?? Map, label, desc })).map(item => (
@@ -1359,7 +1359,7 @@ export default function WelcomeWizard({ profile, onComplete }: WelcomeWizardProp
                 <strong className="text-cream">Y a ti:</strong> al profesional que hoy decide dejar de sobrevivir.
               </p>
               <p className="text-sm text-gold/90 leading-relaxed mt-3 font-medium">
-                {esCincoDias ? 'Mi primer compromiso: hacer mis 5 días completos y llegar a mi sesión del viernes con mi precio sellado.' : 'Mi primer compromiso: llegar al Cinturón Amarillo — sanar mi relación con el dinero — antes del día 10.'}
+                {esCincoDias ? 'Mi primer compromiso: hacer mis 5 días completos y llegar al viernes con mi precio sellado y mostrarlo en la comunidad.' : 'Mi primer compromiso: llegar al Cinturón Amarillo — sanar mi relación con el dinero — antes del día 10.'}
               </p>
             </div>
 
@@ -1419,7 +1419,7 @@ export default function WelcomeWizard({ profile, onComplete }: WelcomeWizardProp
                 {
                   num: '1',
                   title: 'Abre El Camino',
-                  desc: esCincoDias ? 'Tu Día 1 te espera: entras a tu micro-sesión y sales con tu número. 30 minutos.' : 'Tu sesión de hoy te espera: el Día 1 completo — tu Foto de Partida. Una sesión por día, todo se hace ahí.',
+                  desc: esCincoDias ? 'Tu Día 1 te espera: entras a tu jornada y sales con tu número. 30 minutos.' : 'Tu jornada de hoy te espera: el Día 1 completo — tu Foto de Partida. Una jornada por día, todo se hace ahí.',
                   styles: {
                     card: 'bg-gold/5 border-gold/20 hover:bg-gold/10',
                     icon: 'bg-gold/20',
@@ -1433,7 +1433,7 @@ export default function WelcomeWizard({ profile, onComplete }: WelcomeWizardProp
                 {
                   num: '2',
                   title: 'Conoce tu ritmo',
-                  desc: 'Lunes a viernes: tu sesión (45 min a 2 h). Sábado y domingo: descanso — tu racha queda protegida.',
+                  desc: 'Lunes a viernes: tu jornada (45 min a 2 h). Sábado y domingo: descanso — tu racha queda protegida.',
                   styles: {
                     card: 'bg-gold/5 border-gold/20 hover:bg-gold/10',
                     icon: 'bg-gold/20',
@@ -1447,7 +1447,7 @@ export default function WelcomeWizard({ profile, onComplete }: WelcomeWizardProp
                 {
                   num: '3',
                   title: 'Prueba el Mentor IA',
-                  desc: 'Tu guía del camino. Pregúntale cuando te trabes — te destraba y te devuelve a tu sesión. Él no hace tu trabajo: te acompaña.',
+                  desc: 'Tu guía del camino. Pregúntale cuando te trabes — te destraba y te devuelve a tu jornada. Él no hace tu trabajo: te acompaña.',
                   styles: {
                     card: 'bg-gold/5 border-gold/20 hover:bg-gold/10',
                     icon: 'bg-gold/20',

@@ -45,7 +45,7 @@ export const ENTREGAS: EntregaDelEquipo[] = [
       'Llamada de bienvenida agendada',
       'Escalón de servicio marcado en su ficha',
     ],
-    queDesbloquea: 'Entrar a la app y empezar su primera sesión.',
+    queDesbloquea: 'Entrar a la app y empezar su primera jornada.',
     minutos: 20,
   },
   {

@@ -208,9 +208,9 @@ export default function TaskCoach({ meta, onComplete, isCompleted }: TaskCoachPr
         {guionVivo && !isCompleted && (
           <button onClick={() => setPlayerAbierto(true)}
             className="w-full text-left rounded-2xl border border-gold/40 bg-gold/[0.12] p-5 hover:border-gold/60 transition-colors">
-            <p className="text-sm font-bold uppercase tracking-[0.28em] text-gold mb-1.5">Micro-sesión guiada</p>
+            <p className="text-sm font-bold uppercase tracking-[0.28em] text-gold mb-1.5">Jornada guiada</p>
             <p className="text-sm text-cream/85">{guionVivo.pasos.length} pasos · un paso por pantalla · el Mentor te guía y todo queda en tu ADN</p>
-            <p className="text-sm font-bold text-gold mt-3">Entrar a mi sesión →</p>
+            <p className="text-sm font-bold text-gold mt-3">Entrar a mi jornada →</p>
           </button>
         )}
         {playerAbierto && guionVivo && (
@@ -231,7 +231,7 @@ export default function TaskCoach({ meta, onComplete, isCompleted }: TaskCoachPr
               // Si le falta la evidencia, no la damos por cerrada — se lo decimos claro.
               if (!isCompleted) {
                 if (evidenciaLista) onComplete();
-                else setErrorSubida('Solo te falta tu evidencia para cerrar esta sesión. Súbela acá abajo.');
+                else setErrorSubida('Solo te falta tu evidencia para cerrar esta jornada. Súbela acá abajo.');
               }
             }}
           />
@@ -241,7 +241,7 @@ export default function TaskCoach({ meta, onComplete, isCompleted }: TaskCoachPr
         {!isCompleted && (
           <div className="card-panel p-4 border border-[var(--line, rgba(142,104,36,0.18))] mt-4">
             <p className="text-sm font-bold uppercase tracking-widest text-gold mb-2">Tu trabajo de hoy</p>
-            <p className="text-xs text-cream/55 mb-3">Lo que salga de esta sesión, déjalo acá. Puedes escribirlo o decirlo en voz alta.</p>
+            <p className="text-xs text-cream/55 mb-3">Lo que salga de esta jornada, déjalo acá. Puedes escribirlo o decirlo en voz alta.</p>
             <textarea
               value={nota}
               onChange={(e) => setNota(e.target.value)}
@@ -305,7 +305,7 @@ export default function TaskCoach({ meta, onComplete, isCompleted }: TaskCoachPr
         {checked ? (
           <div className="flex items-center justify-center gap-2 py-4 rounded-xl bg-success/10 border border-success/30 text-success text-base font-semibold">
             <CheckCircle2 className="w-5 h-5" />
-            Sesión completada
+            Jornada completada
           </div>
         ) : (
           <>

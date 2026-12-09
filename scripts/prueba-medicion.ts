@@ -81,15 +81,22 @@ ok(pasos.indexOf("'radiografia'") > 0 && pasos.indexOf("'radiografia'") < pasos.
 
 const roadmap = readFileSync('src/pages/Roadmap.tsx', 'utf8');
 const pantalla = readFileSync('src/components/tasks/AntesYDespues.tsx', 'utf8');
-ok(/AntesYDespues/.test(roadmap) && /codigoDelDia\(82\)/.test(roadmap), 'la salida se pide en la jornada del día 82');
+ok(/AntesYDespues/.test(roadmap) && /codigoDelDia\(84\)/.test(roadmap), 'la salida se pide en la jornada del día 84');
+ok(/codigoDelDia\(42\)/.test(roadmap) && /KEY_MITAD/.test(roadmap), 'y la de mitad de camino, en la del día 42');
 ok(/adn_medicion_salida/.test(roadmap), 'y queda guardada en su perfil');
 ok(/Corregir un número/.test(pantalla), 'se puede corregir un número después de verlo');
 ok(!/text-xs|text-sm/.test(pantalla), 'sin letra chica');
 
 const seed = JSON.parse(readFileSync('src/lib/roadmap.seed.json', 'utf8')) as { jornadas: Array<{ dia: number; minutos: number; titulo: string }> };
-const d82 = seed.jornadas.find((j) => j.dia === 82)!;
-ok(d82.minutos > 0 && /seis números/i.test(d82.titulo), 'el día 82 es una jornada con su tiempo');
-ok((82 - 1) % 7 < 5, 'y cae en día hábil, como el resto del Camino');
+/*
+ * 9 dic 2026: TCD decidió medir los días 0, 42 y 84, como dicen los libros
+ * («manda el libro»). El 42 y el 84 caen en domingo: son la única excepción
+ * al fin de semana libre, y son jornadas cortas de números.
+ */
+for (const dia of [42, 84]) {
+  const j = seed.jornadas.find((x) => x.dia === dia)!;
+  ok(j.minutos > 0 && j.minutos <= 30 && /seis números/i.test(j.titulo), `el día ${dia} es una jornada corta de seis números`);
+}
 
 console.log(fallas === 0 ? '\n✓ TODO EN VERDE\n' : `\n✗ ${fallas} FALLAS\n`);
 process.exit(fallas === 0 ? 0 : 1);

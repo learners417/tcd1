@@ -60,7 +60,7 @@ export type Escalon = 'base' | 'ascenso' | 'instalacion';
  *     programa que le vendieron de 90.
  *
  *     Lo que separa a los tres escalones no es cuánta app ve, es cuánto Javo
- *     tiene adentro: La Base son los 90 días con tres sesiones, la mentoría
+ *     tiene adentro: La Base son los 90 días con tres revisiones por video, la mentoría
  *     son los 90 días acompañados, y la instalación son los 90 días con todo
  *     montado por el equipo. Por eso el Camino se abre entero en los tres, y
  *     lo que se sigue repartiendo por escalón son las ENTREGAS del equipo,
@@ -68,7 +68,7 @@ export type Escalon = 'base' | 'ascenso' | 'instalacion';
  *     `leTocanLasEntregas`.
  */
 export const ESCALONES: Record<Escalon, { precio: string; hasta: string }> = {
-  base: { precio: '$997', hasta: 'los 90 días, con tres sesiones' },
+  base: { precio: '$1.000', hasta: 'los 90 días, con tres revisiones por video' },
   ascenso: { precio: '$3.000', hasta: 'los 90 días, acompañado' },
   instalacion: { precio: '$6.000', hasta: 'los 90 días, con todo montado' },
 };

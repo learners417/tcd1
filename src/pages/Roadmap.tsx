@@ -79,7 +79,7 @@ import { leccionesDelDia } from '../lib/miProtocolo';
 import ElJuegoDelSur from '../components/camino/ElJuegoDelSur';
 import { leerPasosAfuera } from '../lib/elJuegoDelSur';
 
-import { leer as leerMedicion, horaReal as horaRealDe, KEY_ENTRADA, KEY_SALIDA } from '../lib/medicion';
+import { leer as leerMedicion, horaReal as horaRealDe, KEY_ENTRADA, KEY_SALIDA, KEY_MITAD } from '../lib/medicion';
 import TaskFotoPartida from '../components/tasks/TaskFotoPartida';
 import TaskMapaMamuska from '../components/tasks/TaskMapaMamuska';
 import EspejoIdentidadModal from '../components/EspejoIdentidadModal';
@@ -748,10 +748,10 @@ export default function Roadmap({ userId, perfil, onNavigate, onProfileFieldUpda
   const [pasosAfueraMarcados] = useState<number[]>(() => leerPasosAfuera());
 
   /* Su hora real al entrar y la de hoy: es lo que abren las diez palabras, y
-     son los dos números que la app ya le pidió el día 1 y el día 82. */
+     son los números que la app ya le pidió al entrar (día 0) y el día 84. */
   const horaRealDeLosDos = useMemo(() => ({
     entrada: horaRealDe(leerMedicion(KEY_ENTRADA)),
-    hoy: horaRealDe(leerMedicion(KEY_SALIDA)) ?? horaRealDe(leerMedicion(KEY_ENTRADA)),
+    hoy: horaRealDe(leerMedicion(KEY_SALIDA)) ?? horaRealDe(leerMedicion(KEY_MITAD)) ?? horaRealDe(leerMedicion(KEY_ENTRADA)),
   }), []);
 
   // El paso en el que va: el primero sin completar, en el orden del Camino.
@@ -2097,8 +2097,13 @@ export default function Roadmap({ userId, perfil, onNavigate, onProfileFieldUpda
                           />
                         )}
 
-                        {/* Tu antes y después: la medición de salida, el día 82. */}
-                        {meta.codigo === codigoDelDia(82) && (
+                        {/* A mitad de camino: los mismos seis, el día 42. */}
+                        {meta.codigo === codigoDelDia(42) && (
+                          <AntesYDespues clave={KEY_MITAD} />
+                        )}
+
+                        {/* Tu antes y después: la medición de salida, el día 84. */}
+                        {meta.codigo === codigoDelDia(84) && (
                           <AntesYDespues
                             onGuardar={(salida) => void guardarPiezaDelADN({ adn_medicion_salida: salida })}
                           />

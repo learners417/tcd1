@@ -28,6 +28,7 @@ import { montajeDe } from '../lib/montajeDatos';
 import TableroDeLaSemana from '../components/TableroDeLaSemana';
 import { trabajoDeHoy } from '../lib/tablero';
 import TarjetaDeHoy from '../components/camino/TarjetaDeHoy';
+import RevisionDeLaBase from '../components/RevisionDeLaBase';
 import SinSoporteEstosDias from '../components/SinSoporteEstosDias';
 import SiTeCaiste from '../components/SiTeCaiste';
 import MiLago from '../components/MiLago';
@@ -525,6 +526,9 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
           hoy le ofrecía el día 8 arriba y la graduación quedaba abajo. */}
       <GraduacionSemanaBlanca />
 
+      {/* La Base: la revisión por video que toca (días 12, 31 y 60). */}
+      <RevisionDeLaBase perfil={perfil} onIrAlEquipo={() => setCurrentPage('mensajes')} />
+
       {/* ── La única acción importante de la pantalla (10-DISENO regla 1) ── */}
       {!enAntesala && data.tareasHoy[0] && !seGraduoDeLosCincoDias() && (
         <TarjetaDeHoy
@@ -719,7 +723,7 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
             return (
               <div className="card-panel p-6 border border-success/25 bg-gradient-to-b from-success/[0.05] to-transparent">
                 <p className="text-sm font-bold uppercase tracking-[0.25em] text-success mb-2">Sábado · Descanso activo</p>
-                <p className="text-sm text-cream/80 mb-1">Hoy no hay sesión. Hay vida.</p>
+                <p className="text-sm text-cream/80 mb-1">Hoy no hay jornada. Hay vida.</p>
                 <p className="text-xs text-cream/55 mb-4">Deja una línea de tu día — un momento compartido, un rato afuera, lo que te llenó. No viniste solo a hacer dinero: esto también es el camino.</p>
                 {guardado ? (
                   <p className="text-sm text-cream/85 italic border-l-2 border-success/40 pl-3">“{guardado}” <span className="not-italic text-success text-xs ml-2">✓ guardado</span></p>
@@ -768,7 +772,7 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
                 return (
                   <div className="rounded-xl border border-gold/25 bg-gold/[0.05] p-5">
                     <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold mb-1">Día de campo</p>
-                    <p className="text-sm text-cream/85">Hoy no hay sesión nueva. Hoy se juega.</p>
+                    <p className="text-sm text-cream/85">Hoy no hay jornada nueva. Hoy se juega.</p>
                     <p className="text-xs text-cream/50 mt-1 mb-4">Tu sistema está vivo: esto es lo que mueve tus números hoy.</p>
                     <div className="space-y-2 mb-4">
                       {[
@@ -844,7 +848,7 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
           const movimientos: { titulo: string; meta: string; done?: boolean; onClick?: () => void }[] = [];
           if (!hayTarjeta) {
             movimientos.push({
-              titulo: 'Tu sesión del Camino',
+              titulo: 'Tu jornada del Camino',
               meta: sesionHecha ? 'Hecha — hoy avanzaste' : '20-30 min · el plato del día',
               done: sesionHecha,
               onClick: () => setCurrentPage('roadmap'),

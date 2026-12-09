@@ -67,7 +67,7 @@ export const LIBROS: Libro[] = [
     queExplica:
       'La cosmovisión completa: las siete libertades que sostienen una vida, y lo que hay detrás de todos los proyectos.',
     rol: 'raiz',
-    estado: 'escribiendo',
+    estado: 'publicado',
   },
   {
     id: 'sanadores-libres',
@@ -135,7 +135,7 @@ export const LIBROS: Libro[] = [
     queExplica:
       'Lo que el éxito te está cobrando, y cómo se sostiene a quien sostiene a todos los demás.',
     rol: 'companero',
-    estado: 'escribiendo',
+    estado: 'publicado',
   },
 ];
 

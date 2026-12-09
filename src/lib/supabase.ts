@@ -60,7 +60,7 @@ export interface Profile {
   acceso_cuotas?: Array<{ vence: string; pagada: boolean }>;
   /** Días que estuvo cerrado esperando un pago y se le devolvieron. */
   acceso_dias_devueltos?: number;
-  /** Los seis números del primer día y los del día 83. */
+  /** Los seis números del día 0 y los del día 84. */
   adn_medicion_entrada?: Record<string, number>;
   adn_medicion_salida?: Record<string, number>;
 

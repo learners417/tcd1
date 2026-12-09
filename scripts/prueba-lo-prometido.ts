@@ -124,7 +124,7 @@ console.log('\n── y manda al día donde de verdad se vuelve a medir ──')
  * otro día, el cliente llega y no hay nada.
  */
 const diaDeSalida = roadmap.match(/meta\.codigo === codigoDelDia\((\d+)\) && \(\s*<TaskMedicionSalida/)?.[1]
-  ?? (/codigoDelDia\(82\)/.test(roadmap) ? '82' : null);
+  ?? (/codigoDelDia\(84\)/.test(roadmap) ? '84' : null);
 ok(Boolean(diaDeSalida), `la medición de salida está montada en el día ${diaDeSalida ?? '—'}`);
 if (diaDeSalida) {
   const otros = [...seed.matchAll(/día (\d{2}) lo vuelves a medir/g)].map((m) => m[1]);

@@ -43,7 +43,7 @@ ok(leToca('ascenso').grupalesPorSemana === 3,
   'El Ascenso son tres mentorías grupales por semana');
 ok(leToca('ascenso').arranque, 'y la sesión de arranque');
 ok(leToca('base').grupalesPorSemana === 0 && leToca('base').unoAUnoEnTotal === 3,
-  'La Base son tres uno a uno, una por mes, sin grupales');
+  'La Base son tres revisiones por video, una por mes, sin grupales');
 ok(!leToca('base').arranque, 'y no incluye la de arranque');
 ok(leToca('instalacion').unoAUnoEnTotal === 1,
   'La Instalación, una sola: lo demás lo monta el equipo por él');
@@ -90,8 +90,10 @@ ok(loQueSeLeDebe([], 'ascenso').some((x) => /arranque/.test(x)),
   'a quien no tuvo su arranque, se lo debemos');
 ok(loQueSeLeDebe([sesion('2026-10-01', 'arranque'), sesion('2026-10-02', 'uno_a_uno')], 'ascenso').length === 0,
   'con el arranque y su uno a uno, no se le debe nada de eso');
-ok(loQueSeLeDebe([], 'base').some((x) => /3 sesiones/.test(x)),
-  'a La Base se le deben las tres uno a uno');
+ok(loQueSeLeDebe([], 'base').some((x) => /3 revisiones por video/.test(x)),
+  'a La Base se le deben las tres revisiones por video (9 dic 2026: sin sesiones en vivo)');
+ok(leToca('base').formato === 'video' && leToca('ascenso').formato === 'en_vivo',
+  'La Base se da por video; la mentoría, en vivo');
 ok(cuantasDe([sesion('2026-10-01', 'grupal'), sesion('2026-10-03', 'grupal')], 'grupal') === 2,
   'y se cuentan por tipo');
 

@@ -75,7 +75,7 @@ export default function GraduacionSemanaBlanca() {
       </div>
 
       <div className="mt-5 pt-5 border-t border-cream/10">
-        <p className="text-sm font-bold uppercase tracking-wider text-gold mb-2">Y te dejo dos sesiones más, abiertas</p>
+        <p className="text-sm font-bold uppercase tracking-wider text-gold mb-2">Y te dejo dos jornadas más, abiertas</p>
         <p className="text-sm text-cream/70 leading-relaxed">
           <strong className="text-cream/90">El dinero en el cuerpo</strong> — para que tu precio también lo sostenga tu voz, no solo tu cabeza.<br />
           <strong className="text-cream/90">Tu creencia nueva y el Estandarte</strong> — la frase que vas a leer cada vez que dudes.
@@ -89,7 +89,7 @@ export default function GraduacionSemanaBlanca() {
 
       <button
         onClick={() => {
-          if (!window.confirm('¿Repetir tus 5 días desde el principio? Tu ADN sellado se conserva — solo se reabren las sesiones.')) return;
+          if (!window.confirm('¿Repetir tus 5 días desde el principio? Tu ADN sellado se conserva — solo se reabren las jornadas.')) return;
           try {
             // Los cinco días de Tu nuevo precio (1 a 5), los mismos que abren la
             // graduación.
@@ -105,6 +105,7 @@ export default function GraduacionSemanaBlanca() {
         ¿No subiste tu precio todavía? Repite tus 5 días — tu garantía, sin costo.
       </button>
       <p className="text-[15px] text-cream/65 mt-4 leading-relaxed">{oferta.abre}</p>
+      {oferta.aparte && <p className="text-sm text-cream/55 mt-2 leading-relaxed">{oferta.aparte}</p>}
       <a href={oferta.checkout || waLink(oferta.mensaje)} target="_blank" rel="noreferrer"
         className="inline-block mt-3 btn-primary text-cream text-sm font-bold px-5 py-3 rounded-xl">
         {oferta.boton} →

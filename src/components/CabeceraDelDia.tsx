@@ -28,6 +28,7 @@
  * el progreso. Repetido en Hoy no agrega un dato: agrega un renglón.
  */
 import type { Paisaje } from '../lib/losCincoPaisajes';
+import { letraYPaso } from '../lib/losCincoPaisajes';
 import PaisajeIlustrado from './PaisajeIlustrado';
 
 export default function CabeceraDelDia({
@@ -60,7 +61,7 @@ export default function CabeceraDelDia({
 
         <div className="flex-1 p-5 sm:p-7 flex flex-row items-center gap-4">
          <div className="flex-1 min-w-0 flex flex-col justify-center">
-          <p className="rotulo-libro oro-paisaje">{paisaje.sistema}</p>
+          <p className="rotulo-libro oro-paisaje">{letraYPaso(paisaje)} · {paisaje.sistema}</p>
 
           <h1 className="mt-2 sobre-paisaje"
             style={{

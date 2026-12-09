@@ -41,6 +41,7 @@ import {
  * de noviembre.
  */
 import { paisajeDelDia, tramoDelPaisaje } from '../../src/lib/losCincoPaisajes.js';
+import { esDeLaBase, REVISIONES_DE_LA_BASE } from '../../src/lib/revisionesDeLaBase.js';
 
 /** La semana ISO, igual que en el resto de la app: '2026-W31'. */
 function semanaISOde(d: Date): string {
@@ -99,7 +100,7 @@ async function handler(req: any, res: any) {
     // 1) clientes activos con fecha de inicio
     const { data: clientes, error: e1 } = await admin
       .from('profiles')
-      .select('id, nombre, email, fecha_inicio, rol, status, servicio_contratado, servicio_marcado_el, cinturon')
+      .select('id, nombre, email, fecha_inicio, rol, status, servicio_contratado, servicio_marcado_el, cinturon, plan_comercial')
       .neq('rol', 'admin');
     if (e1) throw e1;
 
@@ -226,6 +227,7 @@ async function handler(req: any, res: any) {
       caso_dia_30: 95,
       caso_dia_90: 97,
       numeros_sin_cargar: 95,
+      revision_base: 97,
     };
     /**
      * Manda un aviso UNA sola vez.
@@ -414,6 +416,20 @@ async function handler(req: any, res: any) {
          */
         if (diaDeTrabajo >= 30) await avisarUnaVez('caso_dia_30', cli, datos);
         if (diaDeTrabajo >= ULTIMO_DIA) await avisarUnaVez('caso_dia_90', cli, datos);
+
+        /*
+         * LAS REVISIONES DE LA BASE (9 dic 2026): al cerrar la jornada del
+         * día 12, 31 o 60, el Sistema se entera de que le toca mandar su
+         * material. Una por revisión, con su número en la llave.
+         */
+        if (esDeLaBase(cli)) {
+          for (const r of REVISIONES_DE_LA_BASE) {
+            const deEseDia = CAMINO.filter((m) => m.d === r.dia).map((m) => m.c);
+            if (deEseDia.length > 0 && deEseDia.every((c) => done.has(c))) {
+              await avisarUnaVez('revision_base', cli, datos, { sufijo: `_${r.n}` });
+            }
+          }
+        }
       }
     } catch (e) {
       Sentry.captureException(e);

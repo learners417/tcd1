@@ -162,6 +162,7 @@ function SemanaCompleta({ nombre, planReservado }: { nombre?: string; planReserv
         <div className="text-left mb-5 rounded-xl border border-[var(--line, rgba(142,104,36,0.18))] bg-black/20 px-3.5 py-3">
           <p className="text-sm font-bold text-cream">{oferta.nombre} · <span className="text-goldhi">{oferta.precio}</span></p>
           <p className="text-sm text-cream/60 mt-1 leading-relaxed">{oferta.abre}</p>
+          {oferta.aparte && <p className="text-xs text-cream/50 mt-2 leading-relaxed">{oferta.aparte}</p>}
         </div>
         <a href={oferta.checkout || waLink(oferta.mensaje)} target="_blank" rel="noreferrer"
            className="block btn-primary text-cream font-bold px-6 py-3.5 rounded-2xl mb-3">

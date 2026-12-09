@@ -148,8 +148,11 @@ export function nombreDelTramo(desde: number, hasta: number): string {
   const fin = estacionDelDia(hasta);
   if (!inicio || !fin) return `Días ${desde} a ${hasta}`;
   if (inicio.id === fin.id) return inicio.nombre;
-  const corto = (n: string) => n.replace(/^(El|La) /, '');
-  return `Del ${corto(inicio.nombre)} al ${corto(fin.nombre)}`;
+  // «Del montaña» decía: el artículo va con el género de cada paisaje.
+  const de = (n: string) => n.replace(/^El /, 'del ').replace(/^La /, 'de la ');
+  const a = (n: string) => n.replace(/^El /, 'al ').replace(/^La /, 'a la ');
+  const frase = `${de(inicio.nombre)} ${a(fin.nombre)}`;
+  return frase.charAt(0).toUpperCase() + frase.slice(1);
 }
 
 /** Cuántos días lleva andados dentro de su estación, y cuántos tiene. */

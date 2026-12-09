@@ -421,7 +421,7 @@ CAPTION: …`;
             </p>
             <p className="text-sm text-cream/70 mb-2">
               Estos anuncios salen de lo que ya sellaste en tu Camino. Te
-              {faltantes.length === 1 ? ' falta esta sesión' : ` faltan ${faltantes.length} sesiones`}:
+              {faltantes.length === 1 ? ' falta esta jornada' : ` faltan ${faltantes.length} jornadas`}:
             </p>
             <ul className="space-y-1">
               {faltantes.map((k) => (

@@ -96,7 +96,7 @@ export default function Mensajes({ userId, onUnreadChange }: MensajesProps) {
         a Comunidades de GHL y esta pantalla es su puerta.
       */}
       <p className="text-2xl font-bold text-cream mb-1" style={{ fontFamily: 'var(--font-display)' }}>Mi comunidad</p>
-      <p className="text-sm text-cream/55 mb-5">El grupo donde están los demás, y tu línea directa con Javo.</p>
+      <p className="text-sm text-cream/55 mb-5">El grupo donde están los demás, y un canal escrito con el equipo.</p>
 
       <div className="grid grid-cols-2 gap-2 mb-5">
         <button onClick={() => setTab('ia')}

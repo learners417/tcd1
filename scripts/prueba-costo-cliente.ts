@@ -32,7 +32,7 @@ const gasto = (id: string, usd: number, llamadas = 10): GastoDeUno =>
   ({ user_id: id, usd_total: usd, llamadas, usd_estimado: 0, ultima: '2026-10-09T10:00:00Z' });
 
 const CLIENTES = [
-  { id: 'a', nombre: 'Ana', servicio: 'base' },        // pagó La Base: 997
+  { id: 'a', nombre: 'Ana', servicio: 'base' },        // pagó La Base: 1.000
   { id: 'b', nombre: 'Beto', servicio: 'ascenso' },    // pagó 3.000
   { id: 'c', nombre: 'Cora', servicio: 'instalacion' }, // pagó 5.000
 ];
@@ -45,16 +45,16 @@ ok(filas[0].nombre === 'Beto' && filas[0].usd === 9, 'ordenado por plata, de may
 ok(filas[0].ticket === 3000, 'con el ticket de su escalón adentro');
 
 const ana = filas.find((f) => f.nombre === 'Ana')!;
-ok(Math.abs(ana.porcion - 4.2 / 997) < 1e-9, 'y la porción del ticket que se llevó la IA');
+ok(Math.abs(ana.porcion - 4.2 / 1000) < 1e-9, 'y la porción del ticket que se llevó la IA');
 ok(ana.senal === 'bien', '4,20 dólares sobre mil no es nada: queda en bien');
 
 // ── 2 · Las dos señales ────────────────────────────────────────────────────
 console.log('\n══ las dos señales ══');
-const alBorde = costoPorCliente([gasto('a', 997 * MIRAR)], CLIENTES)[0];
+const alBorde = costoPorCliente([gasto('a', 1000 * MIRAR)], CLIENTES)[0];
 ok(alBorde.senal === 'mirar', `justo en el ${Math.round(MIRAR * 100)} % del ticket ya se mira`);
-const grave = costoPorCliente([gasto('a', 997 * ACTUAR)], CLIENTES)[0];
+const grave = costoPorCliente([gasto('a', 1000 * ACTUAR)], CLIENTES)[0];
 ok(grave.senal === 'actuar', `y en el ${Math.round(ACTUAR * 100)} % hay que actuar`);
-ok(costoPorCliente([gasto('a', 997 * MIRAR - 0.01)], CLIENTES)[0].senal === 'bien',
+ok(costoPorCliente([gasto('a', 1000 * MIRAR - 0.01)], CLIENTES)[0].senal === 'bien',
   'un centavo por debajo todavía no enciende nada: el umbral no se cruza por redondeo');
 ok(ACTUAR > MIRAR, 'y actuar siempre está más arriba que mirar');
 
@@ -71,7 +71,7 @@ console.log('\n══ la plata que no tiene dueño ══');
 const huerfano = costoPorCliente([gasto('zzzzzzzz-1111', 50)], CLIENTES)[0];
 ok(huerfano != null, 'un gasto de alguien que ya no está en la lista se muestra igual: es plata que se fue');
 ok(/zzzzzzzz/.test(huerfano.nombre), `y lleva el id a la vista para rastrearlo: "${huerfano.nombre}"`);
-ok(huerfano.ticket === 997, 'sin servicio marcado se cuenta como La Base, el escalón más bajo');
+ok(huerfano.ticket === 1000, 'sin servicio marcado se cuenta como La Base, el escalón más bajo');
 
 // ── 4 · La línea que lee el dueño ──────────────────────────────────────────
 console.log('\n══ la línea de arriba ══');

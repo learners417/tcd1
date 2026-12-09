@@ -35,7 +35,7 @@ const mal = (m: string) => { fallas += 1; console.log(`  ✗ ${m}`); };
  * 6.000. Con dos lugares declarando lo que vale, el que se olvida gana.
  */
 export const LO_QUE_VENDE = {
-  base: { hoy: 997, enero: 997 },   // 6 dic 2026: La Base pasa a 997
+  base: { hoy: 1000, enero: 1000 }, // 8 dic 2026: TCD fija La Base en 1.000
   ascenso: { hoy: 3000, enero: 3500 },
   instalacion: { hoy: 6000, enero: 7000 },
 } as const;

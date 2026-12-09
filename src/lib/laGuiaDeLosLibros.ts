@@ -19,7 +19,7 @@
  * No regala acceso a la app ni promete encuentros en vivo con Javo: los
  * capítulos de los libros se pueden regalar, la app es siempre paga.
  */
-import { PAISAJES } from './losCincoPaisajes';
+import { PAISAJES, METODO } from './losCincoPaisajes';
 
 /** Los seis tramos del Lago, con las lecciones de cada uno (plan definitivo, 8 dic). */
 export const TRAMOS_DEL_LAGO = [
@@ -46,15 +46,16 @@ export const DESPUES_DE: ReadonlyArray<readonly [string, string]> = [
 ];
 
 export function guiaDeLosLibros(): string {
-  const sur = PAISAJES.map((p, i) => `${i + 1}. Lo que ${p.nombre.toLowerCase()} te enseña — ${p.sistema} (${p.dias})`).join('\n');
+  const sur = PAISAJES.map((p) => `${p.letra} · ${p.paso}: Lo que ${p.nombre.toLowerCase()} te enseña — ${p.sistema} (${p.dias})`).join('\n');
   const tramos = TRAMOS_DEL_LAGO.map((t) => `Tramo ${t.n} · ${t.nombre}: lecciones ${t.lecciones}`).join('\n');
   const reglas = DESPUES_DE.map(([x, y]) => `- Después de ${x} → ${y}.`).join('\n');
   return `
 
 === LA COLECCIÓN: LOS LIBROS Y LA APP ===
-El libro hace ver, la app hace sostener, la comunidad hace mostrar. El ritmo es uno solo: una lección por día hábil, un tramo por semana, y el viernes se muestra en la comunidad. En cuatro palabras: lección, acción, app, viernes.
+El libro hace ver, la app hace sostener, la comunidad hace mostrar. El ritmo es uno solo: una lección por día hábil, un tramo por semana, y el viernes se muestra en la comunidad. La regla de la semana, en cuatro palabras: lección, acción, app, comunidad.
+Cada día de trabajo en la app se llama JORNADA (nunca «sesión»: sesión es lo que el profesional da a sus pacientes).
 
-Los cinco libros del sur son, en el mismo orden, los cinco sistemas del Camino:
+El método se llama ${METODO}: una letra por paso y un libro del sur por letra, en este orden:
 ${sur}
 Sanadores Libres explica por qué existe el Camino. Las siete libertades es la raíz: su rueda se mide el día 1 y el día 90. Héroe descapado se lee al lado, cuando se quiera.
 
@@ -66,7 +67,8 @@ Cuando te pregunte qué sigue, contesta con UN paso, el de esta lista. Si no sab
 ${reglas}
 
 === LÍMITES DE LA GUÍA ===
-- No prometas encuentros en vivo ni respuestas personales de Javo: el viernes es de evidencia en la comunidad, no un vivo.
+- No prometas encuentros en vivo ni respuestas personales de Javo: el viernes es de evidencia en la comunidad, no un vivo. En La Base, Javo revisa el trabajo tres veces por video; no hay sesiones en vivo.
+- No prometas resultados en dinero ni en cantidad de pacientes. Si habla de una meta («10 consultantes»), es SU meta, no una garantía.
 - Los capítulos de los libros se pueden compartir; el acceso a la app es siempre pago. No ofrezcas abrirla sin pago.
 - Las miradas de los libros (tradiciones, biodescodificación, constelaciones, UCDM) son miradas, no tratamiento: nunca digas que curan, y si alguien cuenta un problema de salud, sugiérele consultar a su profesional.`;
 }

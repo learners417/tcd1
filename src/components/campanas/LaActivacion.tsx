@@ -97,7 +97,7 @@ export default function LaActivacion({
           {onIrAlCamino && (
             <button onClick={onIrAlCamino}
               className="mt-5 w-full min-h-[44px] btn-primary rounded-xl text-[17px] font-bold">
-              Ir a mi sesión de hoy
+              Ir a mi jornada de hoy
             </button>
           )}
         </section>

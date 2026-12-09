@@ -80,14 +80,14 @@ export default function LaAntesala({ antesala, onGuardar, onAbrirCamino, nombre 
     return (
       <section className="card-panel p-6 border border-gold/30">
         <p className="text-[15px] font-bold uppercase tracking-[0.2em] text-gold">
-          Antes de tu sesión 1
+          Antes de tu jornada 1
         </p>
         <h2 className="mt-2 text-[28px] leading-tight text-cream"
           style={{ fontFamily: 'var(--font-display)' }}>
           {nombre ? `${nombre}, tus ` : 'Tus '}cinco a siete días de descanso
         </h2>
         <p className="mt-3 text-[17px] leading-relaxed text-cream/70">
-          Tu Camino empieza con una sesión que te va a pedir cabeza: tus números,
+          Tu Camino empieza con una jornada que te va a pedir cabeza: tus números,
           tu hora real, tu pacto. Antes de eso hay cinco días que no construyen
           nada. Solo descansan.
         </p>
@@ -169,7 +169,7 @@ export default function LaAntesala({ antesala, onGuardar, onAbrirCamino, nombre 
       </p>
       <h2 className="mt-2 text-[28px] leading-tight text-cream"
         style={{ fontFamily: 'var(--font-display)' }}>
-        {abierto ? 'Tu sesión 1 está abierta' : 'Hoy descansas'}
+        {abierto ? 'Tu jornada 1 está abierta' : 'Hoy descansas'}
       </h2>
 
       {/* Los días, como noches contadas y no como barra de progreso. */}
@@ -183,7 +183,7 @@ export default function LaAntesala({ antesala, onGuardar, onAbrirCamino, nombre 
         ))}
       </div>
       <p className="mt-2 text-[15px] text-cream/55">
-        Los cinco primeros abren tu sesión 1. Los dos últimos son tuyos si los quieres.
+        Los cinco primeros abren tu jornada 1. Los dos últimos son tuyos si los quieres.
       </p>
 
       <ul className="mt-5 flex flex-col gap-2.5">
@@ -218,7 +218,7 @@ export default function LaAntesala({ antesala, onGuardar, onAbrirCamino, nombre 
         <button type="button" onClick={onAbrirCamino}
           className="mt-5 w-full rounded-full px-6 py-4 text-[19px] font-semibold
             border border-gold/60 text-cream hover:bg-gold/10 transition-colors">
-          Ir a mi sesión 1
+          Ir a mi jornada 1
         </button>
       )}
     </section>

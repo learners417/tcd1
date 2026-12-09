@@ -25,14 +25,14 @@ export interface Sesion {
 export const COMO_SE_LLAMA: Record<TipoDeSesion, string> = {
   arranque: 'Sesión de arranque',
   grupal: 'Mentoría grupal',
-  uno_a_uno: 'Sesión uno a uno',
+  uno_a_uno: 'Uno a uno o revisión por video',
 };
 
 /**
  * Lo que su servicio le da.
  *
  * El Ascenso son los 90 días completos: la de arranque y tres grupales por
- * semana. La Base son tres uno a uno, una por mes. La Instalación, una sola:
+ * semana. La Base son tres revisiones por video, una por mes. La Instalación, una sola:
  * lo demás lo monta el equipo por él.
  */
 export interface LoQueLeToca {
@@ -41,16 +41,35 @@ export interface LoQueLeToca {
   unoAUnoEnTotal: number;
   /** Cada cuántos días debería tener alguna. Pasado eso, algo se está cayendo. */
   cadaCuantosDias: number;
+  /**
+   * Cómo se dan las individuales. 9 dic 2026: TCD decidió que las tres de La
+   * Base son revisiones por video (Javo mira el trabajo y responde grabado),
+   * sin sesiones en vivo. En la base se siguen cargando como `uno_a_uno`
+   * —el tipo de la tabla no cambia— pero al cliente se le nombran como lo que son.
+   */
+  formato: 'en_vivo' | 'video';
 }
 
 export const LE_TOCA: Record<Ticket, LoQueLeToca> = {
-  base: { arranque: false, grupalesPorSemana: 0, unoAUnoEnTotal: 3, cadaCuantosDias: 30 },
-  ascenso: { arranque: true, grupalesPorSemana: 3, unoAUnoEnTotal: 1, cadaCuantosDias: 7 },
-  instalacion: { arranque: true, grupalesPorSemana: 0, unoAUnoEnTotal: 1, cadaCuantosDias: 30 },
+  base: { arranque: false, grupalesPorSemana: 0, unoAUnoEnTotal: 3, cadaCuantosDias: 30, formato: 'video' },
+  ascenso: { arranque: true, grupalesPorSemana: 3, unoAUnoEnTotal: 1, cadaCuantosDias: 7, formato: 'en_vivo' },
+  instalacion: { arranque: true, grupalesPorSemana: 0, unoAUnoEnTotal: 1, cadaCuantosDias: 30, formato: 'en_vivo' },
 };
 
 export function leToca(servicio: string | null | undefined): LoQueLeToca {
   return LE_TOCA[servicioDe(servicio)];
+}
+
+/** El nombre de una sesión para quien la recibe: en La Base, la individual es una revisión por video. */
+export function comoSeLlamaPara(tipo: TipoDeSesion, servicio: string | null | undefined): string {
+  if (tipo === 'uno_a_uno' && leToca(servicio).formato === 'video') return 'Revisión por video';
+  return COMO_SE_LLAMA[tipo];
+}
+
+/** «sesión uno a uno» o «revisión por video», en singular o plural. */
+function laIndividual(servicio: string | null | undefined, plural: boolean): string {
+  if (leToca(servicio).formato === 'video') return plural ? 'revisiones por video' : 'revisión por video';
+  return plural ? 'sesiones uno a uno' : 'sesión uno a uno';
 }
 
 const DIA = 24 * 60 * 60 * 1000;
@@ -197,7 +216,7 @@ export function loQueSeLeDebe(
   const unoAUno = cuantasDe(sesiones, 'uno_a_uno');
   if (unoAUno < t.unoAUnoEnTotal) {
     const n = t.unoAUnoEnTotal - unoAUno;
-    falta.push(n === 1 ? '1 sesión uno a uno' : `${n} sesiones uno a uno`);
+    falta.push(n === 1 ? `1 ${laIndividual(servicio, false)}` : `${n} ${laIndividual(servicio, true)}`);
   }
   return falta;
 }
@@ -250,8 +269,8 @@ export function queIncluye(servicio: string | null | undefined): string {
   }
   if (t.unoAUnoEnTotal > 0) {
     partes.push(t.unoAUnoEnTotal === 1
-      ? 'una sesión uno a uno'
-      : `${EN_PALABRAS[t.unoAUnoEnTotal] ?? t.unoAUnoEnTotal} sesiones uno a uno`);
+      ? `una ${laIndividual(servicio, false)}`
+      : `${EN_PALABRAS[t.unoAUnoEnTotal] ?? t.unoAUnoEnTotal} ${laIndividual(servicio, true)}`);
   }
   const nombre = TICKETS[servicioDe(servicio)].nombre;
   return partes.length ? `${nombre} incluye ${enumerar(partes)}.` : `${nombre}.`;

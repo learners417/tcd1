@@ -11,7 +11,7 @@
 import { useEffect, useState } from 'react';
 import { CalendarCheck } from 'lucide-react';
 import {
-  ordenadas, ultima, COMO_SE_LLAMA, enPalabras, queIncluye, type Sesion,
+  ordenadas, ultima, comoSeLlamaPara, enPalabras, queIncluye, leToca, type Sesion,
 } from '../lib/sesionesHumanas';
 import { sesionesDe } from '../lib/sesionesDatos';
 
@@ -42,7 +42,7 @@ export default function MisSesiones({
       <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
         <h2 className="text-[15px] font-bold uppercase tracking-[0.16em] text-goldhi"
           style={{ fontFamily: 'var(--font-body)' }}>
-          Tus sesiones
+          {leToca(servicio).formato === 'video' ? 'Tus revisiones' : 'Tus sesiones'}
         </h2>
         <p className="text-sm text-cream/60">
           {lista.length} {lista.length === 1 ? 'hasta ahora' : 'hasta ahora'}
@@ -67,7 +67,7 @@ export default function MisSesiones({
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-base font-semibold text-cream">
-                {COMO_SE_LLAMA[s.tipo]}
+                {comoSeLlamaPara(s.tipo, servicio)}
               </span>
               <span className="block text-sm text-cream/60">
                 {enPalabras(s.fecha)} · con {s.quien_la_dio}

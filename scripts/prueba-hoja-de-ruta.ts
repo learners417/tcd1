@@ -26,7 +26,8 @@ console.log('\n── las fechas ──');
 const lunes = '2026-10-05';
 ok(fechaDelDia(lunes, 1)?.getDay() === 1, 'el día 1 es el lunes de arranque');
 ok(fechaDelDia(lunes, 15)?.getDay() === 1, 'el día del rodaje cae lunes');
-ok(dias.filter((d) => d.finDeSemana).every((d) => d.minutos === 0), 'ningún fin de semana pide trabajo');
+// Única excepción (TCD, 9 dic 2026): las mediciones de los días 42 y 84, que caen en domingo porque mandan las fechas de los libros.
+ok(dias.filter((d) => d.finDeSemana && d.dia !== 42 && d.dia !== 84).every((d) => d.minutos === 0), 'ningún fin de semana pide trabajo, salvo las dos mediciones');
 ok(fechaCorta(lunes, 15).includes('lunes'), 'la fecha se lee en palabras', fechaCorta(lunes, 15));
 ok(fechaCorta(null, 15) === '', 'sin fecha de inicio no inventa fechas');
 

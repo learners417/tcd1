@@ -30,7 +30,7 @@ export const LAS_DOS_LLAVES = {
   camino: {
     nombre: 'El Camino',
     que: 'Donde te construyes',
-    como: 'Una sesión por día, cuarenta y cinco minutos. Acá armas tu método, tu oferta, tu página y tus campañas.',
+    como: 'Una jornada por día, cuarenta y cinco minutos. Acá armas tu método, tu oferta, tu página y tus campañas.',
     /*
       ═══ HASTA CUÁNDO DURA CADA UNA ═══
 

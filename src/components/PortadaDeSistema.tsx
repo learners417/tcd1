@@ -24,7 +24,7 @@
  */
 import React from 'react';
 import type { Paisaje } from '../lib/losCincoPaisajes';
-import { COLECCION } from '../lib/losCincoPaisajes';
+import { COLECCION, METODO, letraYPaso } from '../lib/losCincoPaisajes';
 import PaisajeIlustrado from './PaisajeIlustrado';
 
 export default function PortadaDeSistema(
@@ -90,8 +90,22 @@ export default function PortadaDeSistema(
             {paisaje.bajada}
           </p>
 
+          {/* EL LIBRO QUE TOCA (9 dic 2026, decidido por TCD): el Lago se lee
+              los 90 días; Montaña, Viento, Río y Bosque se abren al entrar a
+              su tramo, sin lecciones atadas a días. */}
+          <div className="flex items-center gap-3 mt-5">
+            <img src={`/tapas/${paisaje.id}.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async"
+              className="shrink-0 w-[46px] h-auto rounded-[3px]"
+              style={{ boxShadow: '0 8px 16px -8px rgba(0,0,0,0.6)' }} />
+            <p className="text-sm leading-snug sobre-paisaje-2">
+              {paisaje.id === 'lago'
+                ? <>Tu libro de los 90 días: <strong>{paisaje.libro}</strong>. Lo lees de punta a punta, tramo por tramo.</>
+                : <>Lee ahora este libro: <strong>{paisaje.libro}</strong>. A tu ritmo, mientras dura este tramo; el Lago sigue al lado.</>}
+            </p>
+          </div>
+
           <p className="rotulo-libro sobre-paisaje-3 mt-4">
-            {paisaje.sistema} · {paisaje.dias}
+            {METODO} · {letraYPaso(paisaje)} · {paisaje.sistema} · {paisaje.dias}
           </p>
         </div>
       </div>

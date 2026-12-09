@@ -118,7 +118,7 @@ export const PUERTAS: Puerta[] = [
   {
     n: 8, tipo: 'ventana', diaQueAbre: 30,
     titulo: 'Si al día 30 no vendiste nada',
-    queHacer: 'El problema no es la campaña: es la oferta o el precio. Vuelves a tu sesión de la oferta en el Camino y la corriges antes de seguir gastando.',
+    queHacer: 'El problema no es la campaña: es la oferta o el precio. Vuelves a tu jornada de la oferta en el Camino y la corriges antes de seguir gastando.',
     queNoTocar: 'No subas el presupuesto para ver si mejora. Treinta días de datos sin una venta ya dijeron lo que había que saber.',
   },
 ];
