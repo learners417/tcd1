@@ -2,7 +2,7 @@ import PuertaSiguienteNivel from '../components/PuertaSiguienteNivel';
 import { TarjetaViernes, BonosNumero } from '../components/ExtrasNumero';
 import MapaCincoDias from '../components/MapaCincoDias';
 import TableroNumeros from '../components/TableroNumeros';
-import GraduacionSemanaBlanca from '../components/GraduacionSemanaBlanca';
+import GraduacionSemanaBlanca, { seGraduoDeLosCincoDias } from '../components/GraduacionSemanaBlanca';
 import CabeceraDelDia from '../components/CabeceraDelDia';
 import { paisajeDelDia } from '../lib/losCincoPaisajes';
 import type { Profile } from '../lib/supabase';
@@ -518,8 +518,15 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
         );
       })()}
 
+      {/* ── LA GRADUACIÓN VA PRIMERO (9 dic 2026) ──
+          Quien compró Tu nuevo precio y cerró su día 5 no tiene un paso
+          siguiente abierto: el día 8 está con candado. Su paso de hoy es
+          leer lo que logró y elegir si abre los 90 días. Antes la tarjeta de
+          hoy le ofrecía el día 8 arriba y la graduación quedaba abajo. */}
+      <GraduacionSemanaBlanca />
+
       {/* ── La única acción importante de la pantalla (10-DISENO regla 1) ── */}
-      {!enAntesala && data.tareasHoy[0] && (
+      {!enAntesala && data.tareasHoy[0] && !seGraduoDeLosCincoDias() && (
         <TarjetaDeHoy
           hoy={{
             codigo: data.tareasHoy[0].codigo,
@@ -536,34 +543,6 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
           onEmpezar={() => { try { localStorage.setItem('tcd_abrir_pilar', String(data.tareasHoy[0].pilarNumero ?? '')); } catch { /* noop */ } setCurrentPage('roadmap'); }}
         />
       )}
-
-      {/* ── EL PACTO ──
-          El sanador lo escribe y lo FIRMA en la bienvenida, y hasta ahora se
-          guardaba en el navegador y no se lo devolvía nadie nunca. Pedirle a
-          alguien que firme algo y no volver a mostrárselo es lo contrario de
-          lo que hace que un compromiso sostenga. */}
-      {(() => {
-        let pacto: { texto?: string; firma?: string } | null = null;
-        try {
-          const raw = localStorage.getItem('tcd_pacto');
-          if (raw) pacto = JSON.parse(raw) as { texto?: string; firma?: string };
-        } catch { /* noop */ }
-        if (!pacto?.texto) return null;
-        return (
-          <div className="rounded-2xl border border-gold/25 bg-gold/[0.04] p-5">
-            <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold/70 mb-2">
-              Lo que te prometiste
-            </p>
-            <p className="text-base text-cream/90 leading-relaxed italic">
-              «{pacto.texto}»
-            </p>
-            {pacto.firma && (
-              <p className="text-xs text-cream/50 mt-2">— {pacto.firma}</p>
-            )}
-          </div>
-        );
-      })()}
-
 
       {/* ═══ La Semana Blanca: el plan reservado + la cuenta regresiva ═══ */}
       {planDelCliente(perfil) === 'blanco' && (() => {
@@ -617,6 +596,55 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
         return <EnMarcha dia={diaProg} estado={est} onIr={setCurrentPage} />;
       })()}
 
+
+      {/* TRAER SU TRABAJO — solo mientras el equipo le habilitó la migración y
+          no la terminó. Va arriba de todo porque hasta que no la hace, su
+          Camino le pide cosas que ya tiene hechas afuera. */}
+      <TraeTuTrabajo userId={userId} onIr={() => setCurrentPage('migracion')} />
+
+      {/*
+        ═══ MÁS PARA HOY, PLEGADO (9 dic 2026) ═══
+
+        Hoy apilaba unos veinte bloques debajo de la única acción importante,
+        y el lector no sabía por dónde empezar. Ahora arriba queda solo lo que
+        decide el día: el ritmo, la tarjeta de hoy, la graduación cuando toca
+        y la cuenta de sus 5 días. Lo demás sigue entero, pero acá, plegado:
+        se abre cuando él quiere, no compite con el paso del día.
+      */}
+      <details className="card-panel rounded-2xl p-4 group">
+        <summary className="cursor-pointer list-none flex items-center justify-between text-sm font-bold uppercase tracking-[0.2em] text-cream/60">
+          <span>Más para hoy</span>
+          <span className="text-gold transition-transform group-open:rotate-90">›</span>
+        </summary>
+        <div className="space-y-4 mt-4">
+      {/* ── EL PACTO ──
+          El sanador lo escribe y lo FIRMA en la bienvenida, y hasta ahora se
+          guardaba en el navegador y no se lo devolvía nadie nunca. Pedirle a
+          alguien que firme algo y no volver a mostrárselo es lo contrario de
+          lo que hace que un compromiso sostenga. */}
+      {(() => {
+        let pacto: { texto?: string; firma?: string } | null = null;
+        try {
+          const raw = localStorage.getItem('tcd_pacto');
+          if (raw) pacto = JSON.parse(raw) as { texto?: string; firma?: string };
+        } catch { /* noop */ }
+        if (!pacto?.texto) return null;
+        return (
+          <div className="rounded-2xl border border-gold/25 bg-gold/[0.04] p-5">
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold/70 mb-2">
+              Lo que te prometiste
+            </p>
+            <p className="text-base text-cream/90 leading-relaxed italic">
+              «{pacto.texto}»
+            </p>
+            {pacto.firma && (
+              <p className="text-xs text-cream/50 mt-2">— {pacto.firma}</p>
+            )}
+          </div>
+        );
+      })()}
+
+
       {/* ─── TUS SESIONES ─── lo que compró y no tenía dónde ver.
           No se dibuja hasta que tuvo la primera: un panel vacío enseña a
           ignorarlo. */}
@@ -660,13 +688,8 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
       <TarjetaViernes />
       <BonosNumero />
 
-      {/* ZIP A — La graduación de los 5 días (solo plan EL NÚMERO, tras el día 5) */}
-      <GraduacionSemanaBlanca />
-
-      {/* TRAER SU TRABAJO — solo mientras el equipo le habilitó la migración y
-          no la terminó. Va arriba de todo porque hasta que no la hace, su
-          Camino le pide cosas que ya tiene hechas afuera. */}
-      <TraeTuTrabajo userId={userId} onIr={() => setCurrentPage('migracion')} />
+        </div>
+      </details>
 
       {/*
         ═══ LA CADENA DEL ADN SALIÓ DE ACÁ ═══

@@ -16,8 +16,19 @@ function completadas(): Set<string> {
   try { return new Set(JSON.parse(localStorage.getItem('tcd_hoja_ruta_v2') ?? '[]') as string[]); } catch { return new Set(); }
 }
 
+/** ¿Cerró sus 5 días quien compró Tu nuevo precio? Lo usa Hoy para poner la graduación primero. */
+export function seGraduoDeLosCincoDias(): boolean {
+  return planLimitado() && completadas().has(claveDelDia(5));
+}
+
 export default function GraduacionSemanaBlanca() {
-  if (!planLimitado() || !completadas().has(claveDelDia(12))) return null;
+  /*
+   * Se abre al cerrar el día 5, que es el último que abre Tu nuevo precio
+   * (PILAR_MAX.blanco = 1: días 1 a 5). Hasta el 9 dic 2026 esperaba el
+   * día 12, que es del pilar 2 y está con candado para este plan: el que
+   * compraba a 97 nunca veía su graduación ni la puerta al 497.
+   */
+  if (!seGraduoDeLosCincoDias()) return null;
 
   const suyas = PIEZAS_ADN.filter((p) => p.pilar <= 1);
   const faltan = PIEZAS_ADN.filter((p) => p.pilar > 1);
@@ -44,7 +55,7 @@ export default function GraduacionSemanaBlanca() {
             return (
               <div key={p.id} className={`flex items-start gap-2.5 ${on ? '' : 'opacity-45'}`}>
                 <span className={`text-sm mt-0.5 ${on ? 'text-success' : 'text-cream/30'}`}>{on ? '✓' : '○'}</span>
-                <p className="text-sm text-cream/85 flex-1">{VOC(p.titulo)} <span className="text-cream/45">— {p.que}</span></p>
+                <p className="text-sm text-cream/85 flex-1">{VOC(p.titulo)} <span className="text-cream/45">— {VOC(p.que)}</span></p>
               </div>
             );
           })}
@@ -57,7 +68,7 @@ export default function GraduacionSemanaBlanca() {
           {faltan.map((p) => (
             <div key={p.id} className="flex items-start gap-2.5">
               <Lock className="w-4 h-4 text-cream/30 mt-0.5 shrink-0" />
-              <p className="text-sm text-cream/55 flex-1">{VOC(p.titulo)} <span className="text-cream/35">— {p.que}</span></p>
+              <p className="text-sm text-cream/55 flex-1">{VOC(p.titulo)} <span className="text-cream/35">— {VOC(p.que)}</span></p>
             </div>
           ))}
         </div>
@@ -80,9 +91,9 @@ export default function GraduacionSemanaBlanca() {
         onClick={() => {
           if (!window.confirm('¿Repetir tus 5 días desde el principio? Tu ADN sellado se conserva — solo se reabren las sesiones.')) return;
           try {
-            // Los doce primeros días del Camino de hoy. Antes eran códigos del Camino
-            // viejo y la graduación no se mostraba nunca.
-            const CODS = [1, 2, 3, 4, 5, 8, 9, 10, 11, 12].map(claveDelDia);
+            // Los cinco días de Tu nuevo precio (1 a 5), los mismos que abren la
+            // graduación.
+            const CODS = [1, 2, 3, 4, 5].map(claveDelDia);
             const hechas = (JSON.parse(localStorage.getItem('tcd_hoja_ruta_v2') ?? '[]') as string[]).filter((c) => !CODS.includes(c));
             localStorage.setItem('tcd_hoja_ruta_v2', JSON.stringify(hechas));
             localStorage.removeItem('tcd_sesion_pasos_v1');

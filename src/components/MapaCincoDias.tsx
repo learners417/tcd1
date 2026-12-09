@@ -12,7 +12,7 @@ const DIAS = [
   { d: 'Día 1', t: 'Mi número', s: 'lo calculas hoy mismo, en minutos' },
   { d: 'Días 2-4', t: 'Sostener tu precio', s: 'la parte que nadie te enseñó' },
   { d: 'Día 5', t: 'Tu precio y tu anuncio', s: 'lo sellas y sale el mensaje, listo para enviar' },
-  { d: 'Viernes', t: 'En vivo conmigo', s: 'revisamos tu precio, respondo tus dudas' },
+  { d: 'Viernes', t: 'Tu evidencia', s: 'subes tu precio a la comunidad y el equipo te responde' },
   { d: 'Lunes', t: 'Lo cobras', s: 'con guion y sin culpa' },
 ];
 
