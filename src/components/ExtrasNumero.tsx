@@ -1,8 +1,14 @@
 /**
  * EXTRAS DEL NÚMERO (Cirugía 3) — lo que la landing promete, visible en HOY:
- * la tarjeta de TU viernes en vivo (con el corte del jueves 12:00) y los
- * 🎁 bonos con dónde se cobra cada uno. Solo para el plan EL NÚMERO.
+ * la tarjeta de TU viernes de evidencia y los 🎁 bonos con dónde se cobra
+ * cada uno. Solo para el plan EL NÚMERO.
+ *
+ * 9 dic 2026 (Javo): el viernes deja de ser un vivo. Nadie tiene su presencia
+ * garantizada hasta que haya más ventas: el lector lo hace solo, guiado por
+ * los libros, la app y su guía con IA. El viernes es el día de MOSTRAR: cada
+ * uno sube su prueba de la semana a la comunidad y el equipo la responde.
  */
+import { VICTORIAS } from '../lib/miComunidad';
 import React from 'react';
 import { planLimitado } from '../lib/adnPiezas';
 import { RADAR_PRECIOS } from '../lib/radarPrecios';
@@ -27,11 +33,17 @@ export function TarjetaViernes() {
   const { fecha } = proximoViernes();
   return (
     <div className="card-panel p-5 border border-gold/30 bg-gold/[0.08]">
-      <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold mb-1">Tu sesión en vivo</p>
+      <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold mb-1">Tu viernes de evidencia</p>
       <p className="text-lg text-cream" style={{ fontFamily: 'var(--font-display)' }}>{fecha}</p>
       <p className="text-xs text-cream/55 mt-1">
-        1 hora, en vivo conmigo. Llega con tus 5 días hechos: ahí revisamos tu precio y respondo lo tuyo.
+        Sube a la comunidad una prueba de tu semana: tu precio nuevo, tu protocolo o tu lámina. El equipo te responde.
       </p>
+      {VICTORIAS && (
+        <a href={VICTORIAS} target="_blank" rel="noopener noreferrer"
+          className="inline-block mt-3 text-sm font-semibold text-gold hover:underline">
+          Ir a la comunidad →
+        </a>
+      )}
     </div>
   );
 }

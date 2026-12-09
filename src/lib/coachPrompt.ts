@@ -19,6 +19,7 @@ import { primero } from './primero';
 import { calcularPerfil, bloqueMentor, type PerfilBloqueo } from './perfilBloqueo';
 import { bloqueConsultorio } from './consultorio';
 import { manualDe } from './manuales';
+import { guiaDeLosLibros } from './laGuiaDeLosLibros';
 
 /** Estado REAL de los entrenadores según el pilar más alto completado (rediseño 4 fases). */
 function estadoEntrenadores(pilarActual: number): string {
@@ -186,7 +187,7 @@ ${esNumero ? '- Esta persona está en sus 5 días de EL NÚMERO. Tu alcance comp
 }
 
 export function buildCoachSystemPrompt(ctx: ContextoCoach): string {
-  return buildCoachSystemPromptBase(ctx) + compuertasDeProceso(ctx) + ESTRATEGIA_CUPOS;
+  return buildCoachSystemPromptBase(ctx) + guiaDeLosLibros() + compuertasDeProceso(ctx) + ESTRATEGIA_CUPOS;
 }
 
 function buildCoachSystemPromptBase(ctx: ContextoCoach): string {
