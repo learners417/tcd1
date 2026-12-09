@@ -647,7 +647,15 @@ MICRO = {
         ['Una sola cosa para corregir',
          'Escribe qué cambias esta semana'],
     ],
-    82: [
+    42: [
+        ['La del día 0',
+         'Sin mirar todavía los números de hoy'],
+        ['Con lo que hay hoy',
+         'Sin redondear'],
+        ['Uno al lado del otro',
+         'El que más se movió y el que no'],
+    ],
+    84: [
         ['La del primer día',
          'Sin mirar todavía los números de hoy'],
         ['Con lo que hay hoy',

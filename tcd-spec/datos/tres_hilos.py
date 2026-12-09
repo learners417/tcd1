@@ -219,7 +219,7 @@ PASOS_AFUERA = {
     66: "Gasta algo en otra persona hoy, sin motivo y sin avisar.",
     73: "Pídele a cada uno de los primeros su resultado en una frase, y el permiso para usarlo.",
     74: "Pon tu hora real de hoy al lado de la del día 1 y muéstrasela a alguien.",
-    82: "Muestra los dos números: el de entrada y el de hoy. Sin explicar.",
+    84: "Muestra los dos números: el de entrada y el de hoy. Sin explicar.",
     85: "Escríbele a alguien que admires de otra disciplina y preséntate en tres líneas.",
     87: "Cuenta tu foto de llegada en una historia, con tu cara.",
     88: "Mándale tu plan de 180 días a una persona que te lo vaya a recordar.",
@@ -233,7 +233,7 @@ PASOS_AFUERA = {
 # —y es la guarda de abajo— es que ninguno de los 28 tenga acciones de campo.
 DIAS_PASO_AFUERA = [
     1, 2, 3, 4, 8, 9, 10, 12, 18, 19, 25, 30, 32, 43, 51, 52,
-    59, 60, 65, 66, 73, 74, 82, 85, 87, 88, 89, 90,
+    59, 60, 65, 66, 73, 74, 84, 85, 87, 88, 89, 90,
 ]
 
 _PAUSA = {p[0]: p for p in PAUSAS}

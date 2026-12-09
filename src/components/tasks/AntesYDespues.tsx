@@ -1,7 +1,8 @@
 /**
  * AntesYDespues — los seis números del primer día al lado de los de hoy.
  *
- * Se abre en la jornada del día 82, y desde ahí queda a mano. Javo la usa en
+ * Se abre en la jornada del día 42 (mitad de camino) y en la del 84 (salida),
+ * los días que dicen los libros (TCD, 9 dic 2026). Desde ahí queda a mano. Javo la usa en
  * la sesión de cierre para grabar el testimonio: el cliente ve su propio
  * cambio en números antes de contarlo.
  *
@@ -11,23 +12,26 @@
 import { useMemo, useState } from 'react';
 import { CAMPOS, comparar, cuantosMejoraron, lecturaDelCierre, estaCompleta,
          guardar, leer, KEY_ENTRADA, KEY_SALIDA, type Medicion } from '../../lib/medicion';
+
 import { VOC } from '../../lib/vocabulario';
 
 interface Props {
   /** Para guardarlos también en su perfil. */
   onGuardar?: (salida: Medicion) => void;
+  /** Dónde se guardan: la salida (día 84) por defecto, o la de mitad de camino (día 42). */
+  clave?: string;
 }
 
-export default function AntesYDespues({ onGuardar }: Props) {
+export default function AntesYDespues({ onGuardar, clave = KEY_SALIDA }: Props) {
   const entrada = useMemo(() => leer(KEY_ENTRADA), []);
-  const [salida, setSalida] = useState<Medicion>(() => leer(KEY_SALIDA) ?? {});
-  const [cerrada, setCerrada] = useState(() => estaCompleta(leer(KEY_SALIDA)));
+  const [salida, setSalida] = useState<Medicion>(() => leer(clave) ?? {});
+  const [cerrada, setCerrada] = useState(() => estaCompleta(leer(clave)));
 
   const pares = useMemo(() => comparar(entrada, cerrada ? salida : null), [entrada, salida, cerrada]);
   const mejoraron = cuantosMejoraron(pares);
 
   const confirmar = () => {
-    guardar(KEY_SALIDA, salida);
+    guardar(clave, salida);
     setCerrada(true);
     onGuardar?.(salida);
   };

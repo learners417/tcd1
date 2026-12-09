@@ -28,6 +28,7 @@ import { montajeDe } from '../lib/montajeDatos';
 import TableroDeLaSemana from '../components/TableroDeLaSemana';
 import { trabajoDeHoy } from '../lib/tablero';
 import TarjetaDeHoy from '../components/camino/TarjetaDeHoy';
+import RevisionDeLaBase from '../components/RevisionDeLaBase';
 import SinSoporteEstosDias from '../components/SinSoporteEstosDias';
 import SiTeCaiste from '../components/SiTeCaiste';
 import MiLago from '../components/MiLago';
@@ -524,6 +525,9 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
           leer lo que logró y elegir si abre los 90 días. Antes la tarjeta de
           hoy le ofrecía el día 8 arriba y la graduación quedaba abajo. */}
       <GraduacionSemanaBlanca />
+
+      {/* La Base: la revisión por video que toca (días 12, 31 y 60). */}
+      <RevisionDeLaBase perfil={perfil} onIrAlEquipo={() => setCurrentPage('mensajes')} />
 
       {/* ── La única acción importante de la pantalla (10-DISENO regla 1) ── */}
       {!enAntesala && data.tareasHoy[0] && !seGraduoDeLosCincoDias() && (
