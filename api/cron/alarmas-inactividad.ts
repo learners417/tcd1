@@ -78,15 +78,6 @@ const CAMINO: { p: number; c: string; d: number }[] = SEED_ROADMAP_V3
     .map((m) => ({ p: pilar.numero, c: m.codigo, d: m.dia_asignado as number })))
   .sort((a, b) => a.d - b.d);
 
-// El descanso por CALENDARIO REAL: qué día de la semana ES el día N del
-// programa de ESTE cliente (no todos arrancan lunes). Espejo de la racha.
-const esDescansoReal = (fechaInicio: string, diaPrograma: number) => {
-  const f = new Date(fechaInicio);
-  f.setDate(f.getDate() + (diaPrograma - 1));
-  const wd = f.getDay();
-  return wd === 0 || wd === 6;
-};
-
 async function handler(req: any, res: any) {
   const cronSecret = process.env.CRON_SECRET;
   if (cronSecret) {
@@ -322,9 +313,12 @@ async function handler(req: any, res: any) {
       const done = completadasPor.get(cli.id) ?? new Set();
       const proxima = CAMINO.find((m) => !done.has(m.c));
       if (!proxima || proxima.d >= dia) continue;
-      // atraso en días hábiles
-      let atraso = 0;
-      for (let d = proxima.d + 1; d <= dia; d++) if (!esDescansoReal(cli.fecha_inicio, d)) atraso++;
+      /* Atraso en JORNADAS, no en días hábiles: desde la semana de tres
+         (9 dic 2026) martes y jueves no tienen jornada, y contarlos avisaba de
+         más. Se cuentan las jornadas que ya pasaron sin hacerse, la pendiente
+         incluida: tres jornadas sin avanzar es una semana entera. */
+      const atraso = new Set(
+        CAMINO.filter((m) => m.d >= proxima.d && m.d <= dia && !done.has(m.c)).map((m) => m.d)).size;
       if (atraso < 3) continue;
       const nombre = cli.nombre ?? 'Cliente';
       if (avisadosHoy.has(nombre)) continue;
@@ -333,8 +327,8 @@ async function handler(req: any, res: any) {
           admin.from('notificaciones').insert({
             usuario_id: aid,
             tipo: 'admin',
-            titulo: `🔴 ${nombre}: ${atraso} días atrasado`,
-            descripcion: `${nombre} lleva ${atraso} días hábiles sin avanzar (sesión pendiente: ${proxima.c}, día ${proxima.d}). Contacto humano hoy.`,
+            titulo: `🔴 ${nombre}: ${atraso} jornadas atrasado`,
+            descripcion: `${nombre} lleva ${atraso} jornadas sin avanzar (jornada pendiente: ${proxima.c}, día ${proxima.d}). Contacto humano hoy.`,
             accion_url: '/admin/clientes',
             leida: false,
           }),

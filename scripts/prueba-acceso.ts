@@ -71,7 +71,9 @@ const todas = jornadasCerradas(new Set(), inicio);
 // 63 y no 51: entraron doce sesiones cortas en los días 50 al 90, que estaban
 // vacíos justo cuando el cliente ya vende y más caro sale perderlo.
 // 64 desde el 9 dic 2026: se suma la medición de mitad de camino (día 42).
-ok(todas.length === 64, `mide las ${todas.length} jornadas con trabajo`);
+// 42 desde la semana de tres (9 dic 2026): lunes, miércoles y viernes. Son
+// las 41 jornadas del Camino (la graduación no cuenta: no tiene trabajo).
+ok(todas.length === 41, `mide las ${todas.length} jornadas con trabajo`);
 ok(todas.every((j) => j.dia >= 1), 'ninguna es un día de campo');
 
 const completo = new Set(todas.filter((j) => j.pedia).map((j) => j.clave));

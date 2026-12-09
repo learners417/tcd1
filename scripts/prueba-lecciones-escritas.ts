@@ -67,9 +67,16 @@ console.log('\n── toda jornada tiene su lección escrita ──');
 const SIN_CLASE_DECLARADAS = ['P4.5', 'P4.4c'];
 
 const sinLeccion = jornadas.filter((p) => !GUIONES[p.codigo]?.esencia?.trim());
-const sinVideoNiLeccion = sinLeccion.filter(
-  (p) => !(VIDEOS_POR_JORNADA[p.codigo] || VIDEOS_POR_JORNADA[p.diaReal]),
-);
+/* La semana de tres (9 dic 2026): una jornada sumada muestra también los
+   videos de los días que se le sumaron, que siguen guardados por ese día.
+*/
+const diasDe = (dia: number) => [dia, ...(roadmap.jornadas.find((j) => j.dia === dia)?.dias_sumados ?? [])];
+/* Las declaradas sin clase se miran solo contra su propio día: el video del
+   día sumado es otra clase, no la suya. */
+const sinVideoNiLeccion = sinLeccion.filter((p) => !(VIDEOS_POR_JORNADA[p.codigo] || (
+  SIN_CLASE_DECLARADAS.includes(p.codigo)
+    ? VIDEOS_POR_JORNADA[p.diaReal]
+    : diasDe(p.diaReal).some((d) => VIDEOS_POR_JORNADA[d]))));
 const noDeclaradas = sinVideoNiLeccion.filter((p) => !SIN_CLASE_DECLARADAS.includes(p.codigo));
 const declaradasQueYaEstan = SIN_CLASE_DECLARADAS.filter(
   (c) => !sinVideoNiLeccion.some((p) => p.codigo === c),

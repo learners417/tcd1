@@ -26,8 +26,8 @@ GRADOS = {1: "10gup", 5: "9gup", 12: "8gup", 16: "7gup", 19: "6gup", 26: "5gup",
           31: "4gup", 38: "3gup", 45: "2gup", 47: "1gup", 90: "1dan"}
 
 REUBICADAS = [{'dia': 0, 'origen': [0], 'titulo': 'Tu alta y tu primer ingreso', 'sistema': None, 'minutos': 20, 'pasos': [], 'lleva': '', 'veredicto': ''},
-    {'dia': 1, 'origen': [1, 3], 'titulo': 'Tu punto de partida', 'sistema': 1, 'minutos': 75, 'pasos': ['Confirma tus seis números de entrada: ya los cargaste al entrar, ajústalos si algo cambió', 'Elige dónde y a qué hora vas a construir esto cada día', 'Suma lo que cobraste el último mes y las horas que trabajaste de verdad', 'Divide: esa es tu hora real neta', 'Escríbela donde la veas'], 'lleva': 'Tu medición de entrada y tu hora real neta, escritas.', 'veredicto': 'Ya sabes de dónde partes. El día 42 y el 84 lo vuelves a medir.', 'cinturon': '9gup'},
-    {'dia': 4, 'origen': [7], 'titulo': 'Tu protocolo, escrito por ti', 'sistema': 1, 'minutos': 45, 'pasos': ['Para cada disparador de ayer, elige un reemplazo que ya te guste. Ejemplo: en vez del postre, salgo a caminar veinte minutos', 'Que el reemplazo se pueda hacer en menos de cinco minutos y no dependa de nadie', 'Elige un gesto físico chico que lo arranque. Ejemplo: apoyar las dos manos en la mesa y respirar hondo una vez', 'Escribe tu protocolo en tres líneas: si pasa X, hago Y, y empiezo con este gesto', 'Pégalo donde trabajas y pruébalo esta semana'], 'lleva': 'Tu protocolo: si pasa esto, hago esto otro. Con tu gesto para arrancarlo.', 'veredicto': 'Ese es tu reset y es tuyo: nadie te va a decir qué comer ni a qué hora levantarte. Lo pruebas esta semana y lo corriges el día 32.'},
+    {'dia': 1, 'origen': [1, 3], 'titulo': 'Tu punto de partida', 'sistema': 1, 'minutos': 75, 'pasos': ['Confirma tus seis números de entrada: ya los cargaste al entrar, ajústalos si algo cambió', 'Elige dónde y a qué hora vas a construir esto cada día', 'Suma lo que cobraste el último mes y las horas que trabajaste de verdad', 'Divide: esa es tu hora real neta', 'Escríbela donde la veas'], 'lleva': 'Tu medición de entrada y tu hora real neta, escritas.', 'veredicto': 'Ya sabes de dónde partes. El día 40 y el 82 lo vuelves a medir.', 'cinturon': '9gup'},
+    {'dia': 4, 'origen': [7], 'titulo': 'Tu protocolo, escrito por ti', 'sistema': 1, 'minutos': 45, 'pasos': ['Para cada disparador de ayer, elige un reemplazo que ya te guste. Ejemplo: en vez del postre, salgo a caminar veinte minutos', 'Que el reemplazo se pueda hacer en menos de cinco minutos y no dependa de nadie', 'Elige un gesto físico chico que lo arranque. Ejemplo: apoyar las dos manos en la mesa y respirar hondo una vez', 'Escribe tu protocolo en tres líneas: si pasa X, hago Y, y empiezo con este gesto', 'Pégalo donde trabajas y pruébalo esta semana'], 'lleva': 'Tu protocolo: si pasa esto, hago esto otro. Con tu gesto para arrancarlo.', 'veredicto': 'Ese es tu reset y es tuyo: nadie te va a decir qué comer ni a qué hora levantarte. Lo pruebas esta semana y lo corriges el día 31.'},
     {'dia': 5, 'origen': [8, 9], 'titulo': 'Tu precio nuevo y lo que sueltas', 'sistema': 1, 'minutos': 75, 'pasos': ['Pon lado a lado tu hora real neta y tu precio de hoy', 'Escribe tu precio nuevo y dilo tres veces en voz alta', 'Sella el precio y crea tu link de pago', 'Ordena a quienes atiendes en tres grupos: siguen, suben, sueltas', 'Si recién empiezas: escribe a quién no vas a atender'], 'lleva': 'Tu precio sellado, tu link de pago y tu cartera en tres grupos.', 'veredicto': 'Primero el número, después la cartera. Ya está hecho en ese orden.', 'tutoriales': ['L-03']},
     {'dia': 8, 'origen': [23, 13], 'titulo': 'A quién le hablas', 'sistema': 2, 'minutos': 60, 'pasos': ['Elige al consultante que mejor te salió', 'Escribe su dolor con sus palabras, como te lo dijo', 'Escribe qué quería lograr y qué ya había probado', 'Arma tu lista de veinte: nombres, no categorías', 'Al lado de cada nombre, su canal'], 'lleva': 'Tu avatar con sus palabras y tu lista de veinte.', 'veredicto': 'Ya no le hablas a todos. Le hablas a una persona, y tienes veinte nombres.'},
     {'dia': 9, 'origen': [15], 'titulo': 'Tu método, escrito con sus etapas', 'sistema': 2, 'minutos': 60, 'pasos': ['Escribe las etapas de lo que ya haces, en orden. Ejemplo: entrevista, medición, devolución', 'Define con qué entra la persona y con qué sale', 'Define cómo se mide: qué número miras al empezar y al terminar', 'Arma las siglas con una letra por etapa y ponle nombre'], 'lleva': 'Tu forma de trabajar, con etapas en orden y un nombre.', 'veredicto': 'Eso que ya hacías ahora se puede explicar, vender y repetir sin ti adelante.'},
@@ -57,7 +57,7 @@ REUBICADAS = [{'dia': 0, 'origen': [0], 'titulo': 'Tu alta y tu primer ingreso',
     {'dia': 44, 'origen': [52], 'titulo': 'Rodaje de tu app', 'sistema': 4, 'minutos': 150, 'pasos': ["Elige de tu columna «va grabado» del día 36", 'Uno por etapa, de tres a siete minutos', 'Una sola toma por video', 'Sin edición: se sube como salió'], 'lleva': 'Tus cuatro videos de entrega grabados.', 'veredicto': 'Un día de rodaje, un mes tranquilo. Eso que grabaste hoy lo vas a usar con cada consultante.'},
     {'dia': 45, 'origen': [45], 'titulo': 'Tu primer consultante nuevo', 'sistema': 3, 'minutos': 30, 'pasos': ['Prueba tu enlace de pago desde el teléfono de otra persona: que llegue hasta el comprobante', 'Revisa que tu página cargue en menos de tres segundos en datos móviles', 'Abre tus números y mira de dónde vino cada consulta de esta semana', 'Si alguien pagó y no te conocía, regístralo con su origen', 'Contesta las conversaciones sin responder, y no toques la campaña'], 'lleva': 'El cobro de alguien que no te conocía, con su origen.', 'veredicto': 'La máquina camina: alguien pagó sin conocerte. Eso ya no depende de tu agenda.'},
     {'dia': 46, 'origen': [19], 'titulo': 'Tus cinco niveles', 'sistema': 2, 'minutos': 45, 'pasos': ['Diseña los cinco niveles, de la puerta de entrada al acompañamiento más completo', 'Marca el tercero: es el único que vendes hoy', 'Elige qué nivel ofreces primero después de tu programa'], 'lleva': 'Tu escalera de cinco niveles, con el tercero marcado.', 'veredicto': 'Vendes uno solo: el tercero. Los otros existen para que ese se entienda.'},
-    {'dia': 47, 'origen': [55], 'titulo': 'La máquina de 10', 'sistema': 3, 'minutos': 45, 'pasos': ['La app trae tus números reales del tablero', 'Escribe la cadena: conversaciones, agendas, llamadas, ventas', 'Tradúcelo a lo que tiene que pasar cada semana', 'Marca cuál de los tres cuellos tienes'], 'lleva': 'Tu cadena con tus números: conversaciones, agendas, llamadas y ventas.', 'veredicto': 'Ahí está tu cuello. Se arregla uno a la vez, y siempre el de más arriba.'},
+    {'dia': 47, 'origen': [55], 'titulo': 'Tu máquina del 10K', 'sistema': 3, 'minutos': 45, 'pasos': ['La app trae tus números reales del tablero', 'Escribe la cadena: conversaciones, agendas, llamadas, ventas', 'Tradúcelo a lo que tiene que pasar cada semana', 'Marca cuál de los tres cuellos tienes'], 'lleva': 'Tu cadena con tus números: conversaciones, agendas, llamadas y ventas.', 'veredicto': 'Ahí está tu cuello. Se arregla uno a la vez, y siempre el de más arriba.'},
     {'dia': 50, 'origen': [56], 'titulo': 'Tu semana 8', 'sistema': 3, 'minutos': 45, 'pasos': ['Publica la pieza que ya tenías escrita. Hoy sale, no se escribe', 'Contesta a todos los que escribieron, cada uno con una pregunta', 'Da las llamadas de la semana con tu W adelante', 'Atiende a tus consultantes activos: marca quién está en su semana 2 y quién en la 7', 'Carga tus cuatro números: conversaciones, agendas, llamadas y ventas'], 'lleva': 'Una semana cerrada, con sus cuatro números.', 'veredicto': 'Ahí está tu cuello de esta semana. Se arregla uno a la vez, y siempre el de más arriba.'},
     {'dia': 57, 'origen': [56], 'titulo': 'Tu semana 9', 'sistema': 3, 'minutos': 45, 'pasos': ['Publica la pieza que ya tenías escrita. Hoy sale, no se escribe', 'Contesta a todos los que escribieron, cada uno con una pregunta', 'Da las llamadas de la semana con tu W adelante', 'Atiende a tus consultantes activos: marca quién está en su semana 2 y quién en la 7', 'Carga tus cuatro números: conversaciones, agendas, llamadas y ventas'], 'lleva': 'Una semana cerrada, con sus cuatro números.', 'veredicto': 'Ahí está tu cuello de esta semana. Se arregla uno a la vez, y siempre el de más arriba.'},
     {'dia': 64, 'origen': [56], 'titulo': 'Tu semana 10', 'sistema': 3, 'minutos': 45, 'pasos': ['Publica la pieza que ya tenías escrita. Hoy sale, no se escribe', 'Contesta a todos los que escribieron, cada uno con una pregunta', 'Da las llamadas de la semana con tu W adelante', 'Atiende a tus consultantes activos: marca quién está en su semana 2 y quién en la 7', 'Carga tus cuatro números: conversaciones, agendas, llamadas y ventas'], 'lleva': 'Una semana cerrada, con sus cuatro números.', 'veredicto': 'Ahí está tu cuello de esta semana. Se arregla uno a la vez, y siempre el de más arriba.'},
@@ -144,9 +144,9 @@ NUEVAS = [
                     "Pega los tres resultados.")],
        adn=["prueba.testimonios"]),
 
-  # 9 dic 2026 (TCD): se mide los días 0, 42 y 84, como dicen los libros. La
-  # entrada se carga al entrar (día 0); la de mitad de camino es nueva y la de
-  # salida pasó del 82 al 84. Caen en domingo: son 20 a 30 minutos de números.
+  # 9 dic 2026 (TCD): se mide los días 0, 40 y 82. La entrada se carga al
+  # entrar (día 0). Estas dos nacen en 42 y 84 y SEMANA_DE_TRES las lleva al
+  # viernes anterior (40 y 82), para dejar el 83 y el 84 de celebración.
   dict(dia=42, tipo="sesion", titulo="Tus seis números de mitad de camino", sistema=0, minutos=20,
        lleva="Tus seis números de hoy, al lado de los del día 0.",
        veredicto="A mitad de camino ya se ve hacia dónde se mueve cada número.",
@@ -158,7 +158,7 @@ NUEVAS = [
                     "Escribe cuánto facturaste este mes.")]),
 
   dict(dia=84, tipo="sesion", titulo="Tus seis números de hoy", sistema=0, minutos=30,
-       lleva="Tus seis números de salida, al lado de los del día 0 y el 42.",
+       lleva="Tus seis números de salida, al lado de los del día 0 y el 40.",
        veredicto="Ahí está, en números, lo que cambió en noventa días.",
        pasos=["Abre tu medición de entrada, la del primer día",
               "Contesta los mismos seis números con lo que hay hoy",
@@ -177,14 +177,14 @@ NUEVAS = [
                     "medición de entrada y de llegada, las dos cargadas",
                     "Se marca sola cuando cierras el día 89.")]),
 
-  dict(dia=80, tipo="sesion", titulo="Tu control de 7.000 USD", sistema=1, minutos=45,
+  dict(dia=80, tipo="sesion", titulo="Tu control del 10K", sistema=1, minutos=45,
        agente="ramiro",
-       lleva="Tu número vendido y tus horas recuperadas.",
-       veredicto="Con ese número se abre tu ecosistema, o se ve exactamente qué corregir antes.",
+       lleva="Tu número vendido, cuánto falta para el 10K y tus horas recuperadas.",
+       veredicto="El número no decide si avanzas: te dice qué corregir. El día 85 tu ecosistema se abre igual.",
        pasos=["Suma todo lo que vendiste desde el día 1",
+              "Réstalo de tu objetivo: 10.000 USD. Eso es lo que falta",
               "Cuenta cuántas horas recuperaste por semana",
-              "Si pasaste los 7.000, tu ecosistema se abre el día 85",
-              "Si todavía no, elige qué corriges: anuncios, video, oferta, triage o perfil"],
+              "Elige qué corriges para cerrar lo que falta: anuncios, video, oferta, triage o perfil"],
        evidencias=[("numero", "Tu total vendido",
                     "la suma de todo lo cobrado desde el día 1",
                     "Escribe cuánto vendiste en total.")],
@@ -328,3 +328,61 @@ NUEVAS = [
                     "Pega la lista marcada y cuál elegiste dejar andando.")],
        adn=["sistema.lo_que_corre_solo"]),
 ]
+
+
+# ── LA SEMANA DE TRES (9 dic 2026, decidido por TCD) ─────────────────────────
+#
+# De 63 jornadas a 41, sin sacar contenido: desde la semana 2 el cliente se
+# sienta tres veces por semana, lunes, miércoles y viernes. Las jornadas de
+# martes y jueves se suman a la de al lado (pasos, micro pasos, evidencias,
+# lecciones y piezas), y el viernes es la más corta. La semana 1 (días 1 a 5)
+# queda igual: es lo que se vende a 97.
+#
+# Las mediciones van el día 40 (mitad) y el 82 (salida), los dos viernes, así
+# los días 83 y 84 quedan para celebrar y mirar lo que sigue.
+#
+# Cada fila: día destino, días de origen en orden y el título de la jornada
+# sumada. Un origen solo, con otro día, es una jornada que se mueve.
+SEMANA_DE_TRES = [
+    (8,  [8, 9],   "A quién le hablas y tu método"),
+    (10, [10, 11], "Tu programa de 1.000 USD y tus guiones"),
+    (17, [16, 17], "Tu página, tu agenda y tu cobro"),
+    (19, [18, 19], "Le avisas a tu entorno y ensayas tu llamada"),
+    (22, [22, 23], "Tus primeras llamadas, grabadas"),
+    (24, [24, 25], "Tu preventa y tu recuperador"),
+    (29, [29, 30], "Meta, tu pixel y tus tres anuncios"),
+    (31, [31, 32], "Encender tus campañas y cerrar sin culpa"),
+    (36, [36, 37], "La cinta y el alta"),
+    (38, [38, 39], "Tu app con tu marca y tus etapas"),
+    (40, [40, 42], "Invitar al primero y tus números de mitad de camino"),
+    (43, [43, 44], "Crecer o apagar, y el rodaje de tu app"),
+    (45, [45, 46], "Tu primer consultante nuevo y tus cinco niveles"),
+    (50, [50, 51], "Tu semana 8 y tu cobranza"),
+    (52, [52, 53], "Tu entrega revisada y el que no entra"),
+    (57, [57, 58], "Tu semana 9 y la renovación"),
+    (59, [59, 60], "Tus ejercicios en la app y tu agenda"),
+    (64, [64, 65], "Tu semana 10 y tus números contra tu banda"),
+    (66, [66, 67], "Agrandar el vaso y el primero que termina"),
+    (71, [71, 72], "Tu semana 11 y los que se enfriaron"),
+    (75, [74],     "Tu hora real, otra vez"),
+    (78, [78, 79], "Tu semana 12 y lo que sigue sin ti"),
+    (82, [84],     "Tus seis números de hoy"),
+    (85, [85, 86], "Tu ecosistema y tus doce semanas"),
+    (87, [87, 88], "Tu foto de llegada y tu plan de 180 días"),
+]
+
+# Adónde fue cada día de origen que dejó de ser jornada.
+MOVIDO_A = {o: d for d, origenes, _ in SEMANA_DE_TRES for o in origenes if o != d}
+
+# Los dos días después de la medición de salida: sin tarea, para celebrar.
+CELEBRACION = {
+    83: ("Celebras lo que construiste",
+         ["Hoy no hay tarea. Celebra con los tuyos lo que hiciste en estas semanas"],
+         "Un día para celebrar, sin pendientes.",
+         "Lo que construiste también se festeja. Eso lo hace durar."),
+    84: ("Miras lo que viene",
+         ["Mira tus números del día 82 y escribe cómo quieres que se vean dentro de 90 días",
+          "Mira los pases que siguen después del día 90, sin apuro"],
+         "Tu próximo tramo, imaginado con calma.",
+         "El lunes empieza tu ecosistema. Hoy solo miras hacia adelante."),
+}

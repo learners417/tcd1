@@ -62,26 +62,32 @@ export const PASES: Pase[] = [
       'Tu propia app, con tus consultantes adentro',
     ],
   },
+  /*
+   * 9 dic 2026 (TCD): no hay membresía mensual aparte; después del día 90
+   * siguen estos tres pases. Y sin vivos: igual que La Base, lo que trae Javo
+   * son revisiones de tu trabajo por video. El equipo responde por escrito en
+   * la comunidad. Lo que se dice acá es lo que pasa adentro.
+   */
   {
     id: 'grupal',
-    nombre: 'La app y el grupo',
+    nombre: 'La app y la comunidad',
     precio: 497,
     para: 'Para no decidir solo lo que viene.',
     destacado: true,
     incluye: [
       'Todo lo de La app',
-      'Mentoría grupal en vivo, todas las semanas',
-      'Tus preguntas respondidas delante de otros que están en lo mismo',
+      'Tu canal en la comunidad, con el equipo respondiendo por escrito',
+      'Una revisión de tu trabajo por video, grabada por Javo, cada mes',
     ],
   },
   {
     id: 'privado',
-    nombre: 'La app y yo',
+    nombre: 'La app y Javo',
     precio: 997,
     para: 'Para construir lo próximo con Javo mirando tu caso.',
     incluye: [
-      'Todo lo del grupo',
-      'Mentoría uno a uno con Javo',
+      'Todo lo de la comunidad',
+      'Una revisión por video de Javo cada semana, sobre tu caso',
       'Tus números y tus decisiones revisados en tu caso, no en general',
     ],
   },

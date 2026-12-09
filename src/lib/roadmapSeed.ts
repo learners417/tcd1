@@ -194,6 +194,10 @@ export interface Jornada {
    * igual y lo que queda pendiente es el grado, no el camino.
    */
   avanza_sin_evidencia?: boolean
+  /** La semana de tres: los días que se sumaron a esta jornada. */
+  dias_sumados?: number[]
+  /** Cuántos días de trabajo de antes trae (1 si no se sumó nada). */
+  dias_de_trabajo?: number
   acciones_campo: string[]
   nota: string | null
   /** Lo que se lleva, en una línea. */
@@ -392,6 +396,8 @@ export interface RoadmapMeta {
   es_estrella: boolean
   /** El paso se cierra aunque la evidencia no llegue: la espera es del grado. */
   avanza_sin_evidencia: boolean
+  /** La semana de tres: los días que se sumaron a esta jornada (vacío si ninguno). */
+  dias_sumados: number[]
   adn_field: string | null
   adn_fields: string[]
   evidencia_requerida: Evidencia & { descripcion: string }
@@ -487,6 +493,7 @@ const comoMeta = (
   cinturon: j.cinturon,
   es_estrella: j.cinturon !== null || j.jornada_larga,
   avanza_sin_evidencia: j.avanza_sin_evidencia === true,
+  dias_sumados: j.dias_sumados ?? [],
   adn_field: j.adn_escribe[0] ?? null,
   adn_fields: j.adn_escribe,
   evidencia_requerida: {
@@ -613,7 +620,7 @@ export const calcularCinturon = (pilar: number | PilarId): CinturonConOrden => {
 /**
  * El código de una jornada por su DÍA.
  *
- * Los códigos llevan el día adentro ('P2.d8'), así que cada vez que el Camino
+ * Los códigos llevan el día adentro ('P2.d10'), así que cada vez que el Camino
  * se reordena cambian todos. Cualquier parte de la app que necesite señalar
  * una jornada la pide por su día y no por su código escrito a mano: el 19 de
  * septiembre había catorce referencias apuntando al vacío por esto.
@@ -677,7 +684,7 @@ export function diaDelCodigo(codigo: string): number | null {
   return null
 }
 
-/** La clave de progreso ('2-P2.d8') de la jornada de ese día. */
+/** La clave de progreso ('2-P2.d10') de la jornada de ese día. */
 export function claveDelDia(dia: number): string {
   for (const p of SEED_ROADMAP_V2) {
     const m = p.metas.find(x => x.dia_asignado === dia)

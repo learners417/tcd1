@@ -109,7 +109,7 @@ FRENOS = [
  ("F-ORDEN","No se abre una jornada sin cerrar la anterior, salvo que su evidencia dependa de que otro pague",
   "evidencia_anterior_aprobada or anterior.avanza_sin_evidencia",
   "El orden es el método. Terminá la de ayer."),
- ("F-PAGINA","Del día 16 en adelante, nada abre sin el enlace de la página","adn.sistema.url_pagina",
+ ("F-PAGINA","Del día 17 en adelante, nada abre sin el enlace de la página","adn.sistema.url_pagina",
   "Sin página publicada, el guion del video no tiene dónde vivir."),
  ("F-RODAJE","La fecha de rodaje se elige antes del día 15","evento.rodaje_agendado",
   "Elegí el día. El rodaje que no tiene fecha no ocurre."),
@@ -195,7 +195,7 @@ add(1,"sesion","Dónde y cuándo vas a construir esto",sistema=1,minutos=60,
            "Saca la foto del lugar con tu cuaderno sobre la mesa",
            "Firma tu pacto y publícalo donde lo vean"],
     evidencias=[ev("numero","Tus seis números de entrada","los seis números de entrada cargados",
-                   pide="Contesta las seis preguntas. Quedan guardadas hasta el día 42, cuando vuelves a medir."),
+                   pide="Contesta las seis preguntas. Quedan guardadas hasta el día 40, cuando vuelves a medir."),
                 ev("imagen","Foto del búnker","mesa, cuaderno visible, sin pantalla encendida",
                    pide="Sube la foto de tu lugar, con el cuaderno sobre la mesa."),
                 ev("imagen","Pacto publicado","se lee nombre y fecha",
@@ -606,7 +606,7 @@ add(37,"sesion","Tu primera llamada real",sistema=3,minutos=60,piezas=["P5.4"],a
            "Repasá tu W una vez, no más","Hacé la llamada","Escribí qué objeción apareció"],
     evidencias=[ev("texto","La primera objeción real","textual, con las palabras de la persona")],
     adn=["voz.objeciones_reales"],
-    nota="Esa objeción vale más que veinte sesiones de teoría. Alimenta el día 42.",
+    nota="Esa objeción vale más que veinte sesiones de teoría. Alimenta tu oferta.",
     lleva='La primera objeción real, dicha por alguien, no imaginada.', veredicto='Esa objeción vale más que un mes de pensar la oferta. Aparece después de ofrecer, nunca antes.')
 
 add(38,"sesion","Antes de la llamada",sistema=3,minutos=45,piezas=["P5.2"],agente="sofi",
@@ -886,6 +886,47 @@ for n in NUEVAS:
         cinturon=n.get("cinturon"),
         evidencias=[ev(t, nom, val, pide=pide) for t, nom, val, pide in n["evidencias"]])
 
+# ── LA SEMANA DE TRES (9 dic 2026) ─────────────────────────────────────────
+# Lunes, miércoles y viernes. Las jornadas de martes y jueves se suman a la de
+# al lado sin perder nada: pasos, evidencias, piezas, tutoriales y ADN. Los
+# micro pasos, las lecciones y los pasos afuera se mueven más abajo, con el
+# mismo mapa. La tabla vive en hoja_de_ruta.py.
+from hoja_de_ruta import SEMANA_DE_TRES, MOVIDO_A, CELEBRACION
+
+_SUMADAS = {}
+for _dest, _origenes, _titulo in SEMANA_DE_TRES:
+    _partes = [J.pop(o) for o in _origenes]
+    base = dict(_partes[0])
+    for o in _partes[1:]:
+        for campo in ("piezas", "tutoriales", "adn_escribe", "acciones_campo",
+                      "freno_activa", "freno_levanta", "pasos", "evidencias"):
+            base[campo] = base[campo] + [x for x in o[campo] if x not in base[campo]]
+        if base["tipo"] == "sesion": base["tipo"] = o["tipo"]
+        base["minutos"] += o["minutos"]
+        base["lleva"] = f'{base["lleva"]} {o["lleva"]}'
+        base["veredicto"] = o["veredicto"]
+        for campo in ("cinturon", "agente", "manual", "acceso"):
+            base[campo] = base[campo] or o[campo]
+        base["nota"] = " ".join(n for n in (base["nota"], o["nota"]) if n) or None
+        base["jornada_larga"] = base["jornada_larga"] or o["jornada_larga"]
+    base.update(dia=_dest, titulo=_titulo)
+    # Los días que se sumaron acá: las preguntas del Mentor y lo que se
+    # guardó por día los siguen encontrando.
+    base["dias_sumados"] = [o for o in _origenes if o != _dest]
+    # Cuántos días de trabajo de antes trae (una jornada que solo se mueve
+    # trae uno): el vaso del juego del sur cuenta una piedra por cada uno.
+    base["dias_de_trabajo"] = len(_origenes)
+    base["paso_esencial"] = len(base["pasos"]) or None
+    evs = base["evidencias"]
+    base["avanza_sin_evidencia"] = bool(evs) and all(e.get("del_mercado") for e in evs)
+    _SUMADAS[_dest] = _origenes
+    J[_dest] = base
+
+GRADOS = {MOVIDO_A.get(d, d): g for d, g in GRADOS.items()}
+
+for d, (titulo, campo, lleva, veredicto) in CELEBRACION.items():
+    add(d, "campo", titulo, campo=campo, lleva=lleva, veredicto=veredicto)
+
 # Los grados suben con los hitos: uno por hito, en orden de día.
 for d, g in GRADOS.items():
     if d in J: J[d]["cinturon"] = g
@@ -988,11 +1029,26 @@ if _sin_jornada != sorted(SIN_JORNADA):
 # una lección cae en un día que no existe, o una pausa no está en el
 # repertorio, el generador se cae en vez de escribir un seed mudo.
 from tres_hilos import colgar_los_hilos, pausas_del_seed
+import tres_hilos as _hilos
+
+# La semana de tres: la lección de un martes o un jueves se lee en la jornada
+# a la que se sumó su día. El paso afuera se queda con el primero de sus días
+# de origen, y no va donde la jornada ya pide salir al mundo.
+_hilos.LECCIONES = [(l, n, t, MOVIDO_A.get(d, d), *r)
+                    for l, n, t, d, *r in _hilos.LECCIONES]
+_afuera = {}
+for _d in sorted(_hilos.DIAS_PASO_AFUERA):
+    _destino = MOVIDO_A.get(_d, _d)
+    if _destino in _afuera or J[_destino]["acciones_campo"]:
+        continue
+    _afuera[_destino] = _hilos.PASOS_AFUERA[_d]
+_hilos.PASOS_AFUERA = _afuera
+_hilos.DIAS_PASO_AFUERA = sorted(_afuera)
 colgar_los_hilos(J)
 
 out = {
   "version":"2026.09","idioma":"es-neutro","dias":90,
-  "promesa":{"consultantes":10,"jornada_horas":4,"dias_semana":5},
+  "promesa":{"consultantes":10,"jornada_horas":4,"dias_semana":3},
   "sistemas":[
     # Los cinco sistemas se llaman igual que en la landing: el cliente compra
     # una cosa y tiene que entrar exactamente a esa.
@@ -1010,8 +1066,8 @@ out = {
     {"n":1,"nombre":"Tu reset","dias":"1-5"},
     {"n":2,"nombre":"Tu programa","dias":"8-12"},
     {"n":3,"nombre":"Tu captación","dias":"15-33"},
-    {"n":4,"nombre":"Tu propia app","dias":"36-44"},
-    {"n":5,"nombre":"Tu ecosistema","dias":"85-86"}],
+    {"n":4,"nombre":"Tu propia app","dias":"36-43"},
+    {"n":5,"nombre":"Tu ecosistema","dias":"85"}],
   # El día SALE del Camino (DIA_DE_LA_PIEZA). El de la lista queda solo para
   # la pieza que ninguna jornada pide, que está declarada en SIN_JORNADA.
   "piezas":[{"codigo":c,"titulo":t,"dia":DIA_DE_LA_PIEZA.get(c,d),
@@ -1063,7 +1119,16 @@ out = {
 # Van por POSICIÓN: micro[i] son los de pasos[i]. Por eso se atan acá,
 # después de que las jornadas quedaron armadas y reubicadas: atarlos
 # antes los dejaba colgando del día que la hoja de ruta movió.
-from los_micro_pasos import MICRO
+from los_micro_pasos import MICRO as _MICRO_POR_DIA
+
+# Los micro pasos de una jornada sumada son los de sus días de origen, en el
+# mismo orden que sus pasos.
+MICRO = dict(_MICRO_POR_DIA)
+for _dest, _origenes in _SUMADAS.items():
+    _m = []
+    for _o in _origenes:
+        _m += MICRO.pop(_o, [])
+    MICRO[_dest] = _m
 
 for _j in out["jornadas"]:
     _m = MICRO.get(_j["dia"])

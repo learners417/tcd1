@@ -113,6 +113,7 @@ import PortadaDeSistema from '../components/PortadaDeSistema';
 import PartesDelCamino from '../components/PartesDelCamino';
 import { baseDeOnboarding } from '../lib/onboardingBase';
 import VeredictoCriticoPanel from '../components/VeredictoCriticoPanel';
+import VideosSumados from '../components/tasks/VideosSumados';
 import { claveDelDia, codigoDelDia, jornadaDe } from '../lib/roadmapSeed';
 import { codigosEnRevision, revisionDelDia, pasosDeRevision, YA_TIENES } from '../lib/yaTienes';
 import TestEneagrama from '../components/tasks/TestEneagrama';
@@ -748,7 +749,7 @@ export default function Roadmap({ userId, perfil, onNavigate, onProfileFieldUpda
   const [pasosAfueraMarcados] = useState<number[]>(() => leerPasosAfuera());
 
   /* Su hora real al entrar y la de hoy: es lo que abren las diez palabras, y
-     son los números que la app ya le pidió al entrar (día 0) y el día 84. */
+     son los números que la app ya le pidió al entrar (día 0) y el día 82. */
   const horaRealDeLosDos = useMemo(() => ({
     entrada: horaRealDe(leerMedicion(KEY_ENTRADA)),
     hoy: horaRealDe(leerMedicion(KEY_SALIDA)) ?? horaRealDe(leerMedicion(KEY_MITAD)) ?? horaRealDe(leerMedicion(KEY_ENTRADA)),
@@ -2023,8 +2024,9 @@ export default function Roadmap({ userId, perfil, onNavigate, onProfileFieldUpda
                                   isCompleted={estaCompletada}
                                 />
                               ) : null;
-                              if (!suyo && !tuto) return undefined;
-                              return <div className="space-y-5">{suyo}{tuto}</div>;
+                              const sumados = meta.dias_sumados.length > 0 ? <VideosSumados dias={meta.dias_sumados} /> : null;
+                              if (!suyo && !tuto && !sumados) return undefined;
+                              return <div className="space-y-5">{suyo}{sumados}{tuto}</div>;
                             })()}
                             evidencia={(
                               <>
@@ -2080,7 +2082,12 @@ export default function Roadmap({ userId, perfil, onNavigate, onProfileFieldUpda
                             isCompleted={estaCompletada}
                             userId={userId}
                             onIr={(id) => onNavigate?.(id)}
-                            video={tutorialDelDia(meta.dia_asignado) ?? undefined}
+                            video={(() => {
+                              const tuto = tutorialDelDia(meta.dia_asignado);
+                              const sumados = meta.dias_sumados.length > 0 ? <VideosSumados dias={meta.dias_sumados} /> : null;
+                              if (!tuto && !sumados) return undefined;
+                              return <div className="space-y-5">{sumados}{tuto}</div>;
+                            })()}
                             evidencia={(
                               <>
                                 <EvidenciaUniversal userId={userId} metaCodigo={meta.codigo} />
@@ -2097,13 +2104,13 @@ export default function Roadmap({ userId, perfil, onNavigate, onProfileFieldUpda
                           />
                         )}
 
-                        {/* A mitad de camino: los mismos seis, el día 42. */}
-                        {meta.codigo === codigoDelDia(42) && (
+                        {/* A mitad de camino: los mismos seis, el día 40. */}
+                        {meta.codigo === codigoDelDia(40) && (
                           <AntesYDespues clave={KEY_MITAD} />
                         )}
 
-                        {/* Tu antes y después: la medición de salida, el día 84. */}
-                        {meta.codigo === codigoDelDia(84) && (
+                        {/* Tu antes y después: la medición de salida, el día 82. */}
+                        {meta.codigo === codigoDelDia(82) && (
                           <AntesYDespues
                             onGuardar={(salida) => void guardarPiezaDelADN({ adn_medicion_salida: salida })}
                           />
@@ -2130,7 +2137,7 @@ export default function Roadmap({ userId, perfil, onNavigate, onProfileFieldUpda
                             isCompleted={estaCompletada}
                           />
                         )}
-                        {meta.codigo === codigoDelDia(9) && (
+                        {meta.codigo === codigoDelDia(8) && (
                           <TaskMapaMamuska
                             meta={meta}
                             perfil={perfil}

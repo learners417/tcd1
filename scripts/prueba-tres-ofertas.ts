@@ -119,7 +119,7 @@ const malUbicadas = LO_QUE_MONTA.flatMap((x) => x.piezas)
 ok(malUbicadas.length === 0,
   `cada pieza cae en el día donde está su tutorial (${malUbicadas.map((x) => `${x.c}:${x.pide}≠${x.esta}`).join(' ') || 'todas'})`);
 
-ok(montaEnElDia(11) !== null && montaEnElDia(7) === null,
+ok(montaEnElDia(10) !== null && montaEnElDia(7) === null,
   'los grupos se piden por el día de la entrega');
 ok(/mentoría/i.test(deQuienEsElTrabajo('ascenso'))
   && /equipo/.test(deQuienEsElTrabajo('instalacion')),

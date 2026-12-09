@@ -44,10 +44,10 @@ Si estás acá, es porque llegaste a un techo. Tu agenda está llena y tu cuenta
 Soy Javo. No soy médico ni terapeuta. Pero crecí rodeado de sanadores: mi abuela, mi mamá. Y vi de cerca algo que casi nadie dice en voz alta — que los que curan a otros suelen ser los peores cuidando de sí mismos. Entrenados para dar, nunca para cobrar. Los llamo los mártires de su vocación.
 
 [LA PROMESA · 45s-2min]
-Estos 90 días tienen un objetivo concreto: que consigas 10 pacientes a tu precio digno — mil dólares cada uno — y, más importante, que te quede el SISTEMA para repetirlo sin depender de tu tiempo. No es un curso. Es tu clínica digital, instalada.
+Estos 90 días tienen un objetivo: 10K en 84 días. La cuenta es simple: diez pacientes de mil dólares, o menos si tu programa vale más. Es un objetivo, no una garantía. Y lo más importante: que te quede el SISTEMA para repetirlo sin depender de tu tiempo. No es un curso. Es tu clínica digital, instalada.
 
 [CÓMO FUNCIONA · 2-3min]
-Tienes dos llaves. Esta app, El Camino, es donde te construyes: una sesión por día, cuarenta y cinco minutos. Y Mi Clínica, tu otra app, es donde tu práctica ya empieza a ordenarse desde hoy.
+Tienes dos llaves. Esta app, El Camino, es donde te construyes: tres jornadas por semana, lunes, miércoles y viernes. Y Mi Clínica, tu otra app, es donde tu práctica ya empieza a ordenarse desde hoy.
 El camino tiene cinco estaciones, del lago al bosque. No son pasos de un método de ventas: en cada una instalas un sistema y ganas una libertad. Vas a ganar grados, pero no por leer: por hacer cosas reales en el mundo. Cada grado es una identidad nueva.
 
 [LA PRIMERA PARADA · 3-4min]
@@ -55,7 +55,7 @@ Y hay una primera parada que casi nadie se anima a dar: sanar tu relación con e
 
 [CIERRE · 4-4:30]
 Si en algún momento quieres la filosofía completa detrás de todo esto, está en el libro, Sanadores Libres. Léelo cuando quieras. Para empezar no te hace falta. Lo único que necesitas hoy es dar el primer paso. Nos vemos adentro.`,
-    esencia: 'Estos 90 días buscan que consigas 10 pacientes a tu precio digno ($1.000) y te quede el SISTEMA para repetirlo. Dos apps: El Camino (te construyes) y Mi Clínica (operas). Cinco estaciones, del lago al bosque; grados que se ganan haciendo. La primera parada, la que nadie hace: sanar tu relación con el dinero.',
+    esencia: 'Tu objetivo: 10K en 84 días, diez pacientes de 1.000 USD (o menos si tu programa vale más). Es un objetivo, no una garantía; lo que sí te queda es el SISTEMA para repetirlo. Dos apps: El Camino (te construyes) y Mi Clínica (operas). Cinco estaciones, del lago al bosque; grados que se ganan haciendo. La primera parada, la que nadie hace: sanar tu relación con el dinero.',
   },
 
   'P0.4': {
@@ -71,13 +71,13 @@ Tu pantalla principal es el Tablero. Ahí, todos los días, vas a ver una sola c
 El Camino es el mapa completo, por si quieres ver a dónde vas. El ADN es tu negocio documentándose solo, sesión a sesión — al final es el manual de tu clínica. Y el Mentor está siempre, para cuando te trabes.
 
 [LA REGLA · 1:30-2min]
-La regla es simple: una sesión por día, de lunes a viernes. Sábado y domingo descansas — el Camino respira. No adelantes de más; el camino tiene un orden por una razón.
+La regla es simple: la primera semana, una jornada por día, de lunes a viernes. Desde la segunda, tres por semana: lunes, miércoles y viernes. Los otros días atiendes y descansas — el Camino respira. No adelantes de más; el camino tiene un orden por una razón.
 
 [EL PACTO · 2-3min]
 Y ahora, lo único que te pido antes de empezar. No es un formulario. Es un pacto.
 A los tuyos: a los que te formaron, y a los que dependen de ti. A tus pacientes: a los que ya ayudaste, y a los diez que todavía no te encontraron. Y a ti mismo: al profesional que decidió dejar de sobrevivir.
 Vas a escribirlo con tus palabras, con fecha, y lo vas a firmar. Tu palabra empeñada es el primer cinturón. Hazlo ahora.`,
-    esencia: 'El Tablero muestra tu jornada de hoy — piensa en el día, no en los 90. Una jornada por día, lu-vi, finde libre. Y antes de empezar: el Pacto, tu palabra empeñada a los tuyos, a tus pacientes y a ti mismo.',
+    esencia: 'El Tablero muestra tu jornada de hoy — piensa en el día, no en los 90. Tres jornadas por semana: lunes, miércoles y viernes. Y antes de empezar: el Pacto, tu palabra empeñada a los tuyos, a tus pacientes y a ti mismo.',
   },
 
   // ═══════════════ FASE 1 · LIBERACIÓN · SANAR EL DINERO ═══════════════
@@ -1088,7 +1088,7 @@ Tus doce semanas de contenido decididas. Y tu forma de mirar tres números una v
 Nada de eso se apaga el día noventa y uno. Es tuyo.
 
 [LO QUE CAMBIA DE RITMO · 2-3:30]
-Hasta hoy tenías una sesión por día. Eso termina, y está bien que termine.
+Hasta hoy tenías tres jornadas por semana. Eso termina, y está bien que termine.
 Lo que viene es media hora por semana: mirar tus tres números y tomar una o dos decisiones.
 Ese es el trabajo de dirigir, y es menos de lo que parece.
 El resto del tiempo —el que antes se comía tu trabajo— ahora es tuyo. Para atender mejor, para tu familia, para ti.
@@ -1109,7 +1109,7 @@ Eres libre. Ahora te toca liberar a otros.
 [CIERRE · 6:30-7min]
 Gracias por estos noventa días. Te lo digo de verdad.
 Nos seguimos viendo acá.`,
-    esencia: 'Lo que sigue no es otro programa: es esto funcionando todos los meses. Te llevas tu método probado, tu precio cobrado, tu página y tu agenda andando solas, tu propia app con tus personas adentro, y tu forma de mirar tres números por semana. Cambia el ritmo: de una sesión por día a media hora por semana para decidir. Y la app sigue siendo de donde sale lo que viene — tus entrenadores, tus anuncios, tus textos, tu contenido y tu propia app creciendo. Empezaste quemado y estás terminando con eso resuelto: ahora te toca liberar a otros.',
+    esencia: 'Lo que sigue no es otro programa: es esto funcionando todos los meses. Te llevas tu método probado, tu precio cobrado, tu página y tu agenda andando solas, tu propia app con tus personas adentro, y tu forma de mirar tres números por semana. Cambia el ritmo: de tres jornadas por semana a media hora por semana para decidir. Y la app sigue siendo de donde sale lo que viene — tus entrenadores, tus anuncios, tus textos, tu contenido y tu propia app creciendo. Empezaste quemado y estás terminando con eso resuelto: ahora te toca liberar a otros.',
   },
 };
 

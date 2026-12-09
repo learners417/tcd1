@@ -81,21 +81,25 @@ ok(pasos.indexOf("'radiografia'") > 0 && pasos.indexOf("'radiografia'") < pasos.
 
 const roadmap = readFileSync('src/pages/Roadmap.tsx', 'utf8');
 const pantalla = readFileSync('src/components/tasks/AntesYDespues.tsx', 'utf8');
-ok(/AntesYDespues/.test(roadmap) && /codigoDelDia\(84\)/.test(roadmap), 'la salida se pide en la jornada del día 84');
-ok(/codigoDelDia\(42\)/.test(roadmap) && /KEY_MITAD/.test(roadmap), 'y la de mitad de camino, en la del día 42');
+ok(/AntesYDespues/.test(roadmap) && /codigoDelDia\(82\)/.test(roadmap), 'la salida se pide en la jornada del día 82');
+ok(/codigoDelDia\(40\)/.test(roadmap) && /KEY_MITAD/.test(roadmap), 'y la de mitad de camino, en la del día 40');
 ok(/adn_medicion_salida/.test(roadmap), 'y queda guardada en su perfil');
 ok(/Corregir un número/.test(pantalla), 'se puede corregir un número después de verlo');
 ok(!/text-xs|text-sm/.test(pantalla), 'sin letra chica');
 
 const seed = JSON.parse(readFileSync('src/lib/roadmap.seed.json', 'utf8')) as { jornadas: Array<{ dia: number; minutos: number; titulo: string }> };
 /*
- * 9 dic 2026: TCD decidió medir los días 0, 42 y 84, como dicen los libros
- * («manda el libro»). El 42 y el 84 caen en domingo: son la única excepción
- * al fin de semana libre, y son jornadas cortas de números.
+ * 9 dic 2026: TCD decidió medir los días 0, 40 y 82, los dos viernes, para
+ * dejar el 83 y el 84 de celebración. Con la semana de tres, la de mitad de
+ * camino va sumada a la jornada del 40; la de salida es la jornada del 82.
  */
-for (const dia of [42, 84]) {
+const mitad = seed.jornadas.find((x) => x.dia === 40)!;
+ok(/números de mitad de camino/i.test(mitad.titulo), 'el día 40 trae los seis números de mitad de camino');
+const deSalida = seed.jornadas.find((x) => x.dia === 82)!;
+ok(deSalida.minutos > 0 && deSalida.minutos <= 30 && /seis números/i.test(deSalida.titulo), 'el día 82 es una jornada corta de seis números');
+for (const dia of [83, 84]) {
   const j = seed.jornadas.find((x) => x.dia === dia)!;
-  ok(j.minutos > 0 && j.minutos <= 30 && /seis números/i.test(j.titulo), `el día ${dia} es una jornada corta de seis números`);
+  ok(j.minutos === 0, `el día ${dia} no pide trabajo: es de celebración`);
 }
 
 console.log(fallas === 0 ? '\n✓ TODO EN VERDE\n' : `\n✗ ${fallas} FALLAS\n`);

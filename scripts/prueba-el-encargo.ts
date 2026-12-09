@@ -18,7 +18,7 @@
  * Que los datos entren, que lo que falta se nombre en vez de desaparecer, y
  * que los encargos cumplan las reglas de redacción de la casa.
  */
-import { armarEncargo, ENCARGOS } from '../src/lib/elEncargo';
+import { armarEncargo, ENCARGOS, plantillasDe } from '../src/lib/elEncargo';
 
 let fallas = 0;
 const mal = (m: string) => { fallas += 1; console.log(`✗ ${m}`); };
@@ -43,7 +43,7 @@ if (cojo.faltan.includes('a quién sirves')) mal('avisó de algo que sí estaba'
 
 /* ── 3 · Los encargos cumplen las reglas de la casa ── */
 const PROHIBIDAS = /\b(escalar|embudo|funnel|gurú|guru|\bgente\b|gratis)\b/i;
-for (const [codigo, plantilla] of Object.entries(ENCARGOS)) {
+for (const [codigo, plantilla] of Object.keys(ENCARGOS).flatMap((c) => plantillasDe(c).map((p) => [c, p] as const))) {
   if (PROHIBIDAS.test(plantilla)) {
     mal(`${codigo}: usa una palabra prohibida de la casa — ${plantilla.match(PROHIBIDAS)?.[0]}`);
   }

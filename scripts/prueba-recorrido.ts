@@ -64,8 +64,10 @@ const conTrabajo = metas.filter((m) => esPasoDelCliente(m) && !['CAMPO', 'ENTREG
 const sinSalida = conTrabajo.filter((m) => (m.pasos ?? []).length === 0 && !m.evidencia_requerida?.pide);
 ok(sinSalida.length === 0, `las ${conTrabajo.length} jornadas con trabajo tienen paso a paso o evidencia`,
    sinSalida.map((m) => m.dia_asignado).join(', '));
-const largas = conTrabajo.filter((m) => (m.pasos ?? []).length > 5);
-ok(largas.length === 0, 'ninguna jornada pasa de cinco pasos', largas.map((m) => m.dia_asignado).join(', '));
+// La semana de tres (9 dic 2026): una jornada sumada trae los pasos de sus
+// dos días, así que la vara son cinco por cada día que suma.
+const largas = conTrabajo.filter((m) => (m.pasos ?? []).length > 5 * (1 + (m.dias_sumados?.length ?? 0)));
+ok(largas.length === 0, 'ninguna jornada pasa de cinco pasos por día que suma', largas.map((m) => m.dia_asignado).join(', '));
 
 console.log('\n── los grados se ganan con evidencia ──');
 const completadas = new Set<string>();

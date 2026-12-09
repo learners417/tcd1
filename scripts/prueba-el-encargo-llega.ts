@@ -38,7 +38,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SEED_ROADMAP_V2 } from '../src/lib/roadmapSeed';
-import { ENCARGOS, DATOS_QUE_LLEGAN, datosDelCliente, encargoDe } from '../src/lib/elEncargo';
+import { ENCARGOS, DATOS_QUE_LLEGAN, datosDelCliente, encargoDe, plantillasDe } from '../src/lib/elEncargo';
+
+/* Una jornada sumada (la semana de tres) puede traer dos plantillas. */
+const PLANTILLAS: [string, string][] = Object.keys(ENCARGOS).flatMap((c) => plantillasDe(c).map((p) => [c, p] as [string, string]));
 
 const raiz = join(import.meta.dirname, '..');
 const leer = (p: string) => readFileSync(join(raiz, p), 'utf8');
@@ -75,7 +78,7 @@ const conEncargo = [...JORNADAS.keys()].filter((c) => encargoDe(c) !== null);
 ok(conEncargo.length === Object.keys(ENCARGOS).length,
   `${conEncargo.length} de las ${JORNADAS.size} jornadas muestran su encargo` +
   (conEncargo.length === Object.keys(ENCARGOS).length ? '' : ` — se escribieron ${Object.keys(ENCARGOS).length}`));
-ok(conEncargo.length >= 12, `son ${conEncargo.length}, y el mapa pide doce`);
+ok(PLANTILLAS.length >= 12, `son ${PLANTILLAS.length} encargos en ${conEncargo.length} jornadas, y el mapa pide doce`);
 
 console.log('\n── ninguno cae en un día que no abre la pantalla ──');
 /*
@@ -121,7 +124,7 @@ for (const codigo of Object.keys(ENCARGOS)) {
 
 console.log('\n── todo dato que pide tiene de dónde salir ──');
 const PERMITIDOS = new Set<string>(DATOS_QUE_LLEGAN);
-for (const [codigo, plantilla] of Object.entries(ENCARGOS)) {
+for (const [codigo, plantilla] of PLANTILLAS) {
   const pedidos = [...plantilla.matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
   const huerfanos = [...new Set(pedidos)].filter((d) => !PERMITIDOS.has(d));
   ok(huerfanos.length === 0, huerfanos.length === 0
@@ -162,7 +165,7 @@ console.log('\n── ningún token de vocabulario adentro de un encargo ──'
  * escrito en una plantilla sale como `{[a quién sirves: todavía sin sellar]}`:
  * el hueco donde iba la palabra correcta.
  */
-for (const [codigo, plantilla] of Object.entries(ENCARGOS)) {
+for (const [codigo, plantilla] of PLANTILLAS) {
   ok(!plantilla.includes('{{'), `${codigo} no lleva tokens de vocabulario`);
 }
 

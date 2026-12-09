@@ -24,7 +24,7 @@
  * fijos. Agregar tres días corre los noventa.
  *
  * Y porque no hace falta. El Camino YA tiene los días donde se monta cada
- * pieza, con sus tutoriales grabados: la página se publica el día 16, el
+ * pieza, con sus tutoriales grabados: la página se publica el día 17, el
  * formulario y el calendario el 28, Meta y el pixel el 29, las respuestas
  * automáticas el 44. Lo único que faltaba era decírselo en el día donde él
  * esperaba una entrega. Esto no agrega trabajo: le muestra el que ya tiene.
@@ -64,12 +64,12 @@ export const LO_QUE_MONTA: LoQueMonta[] = [
     queda: 'Entras a las dos apps con tu correo, tienes número propio y puedes cobrar.',
   },
   {
-    dia: 11,
+    dia: 10,
     titulo: 'Tu página, tu formulario y tu calendario',
     piezas: [
-      { dia: 16, que: 'Subir tu página y publicarla, con tu subdominio', tutoriales: ['L-05', 'L-06'] },
+      { dia: 17, que: 'Subir tu página y publicarla, con tu subdominio', tutoriales: ['L-05', 'L-06'] },
       { dia: 17, que: 'Tu video en la página, tu formulario de filtro y tu calendario en dos pasos', tutoriales: ['L-07', 'L-08', 'L-09', 'L-10'] },
-      { dia: 25, que: 'Tu bandeja, tu captación y tus respuestas automáticas', tutoriales: ['L-18', 'L-19'] },
+      { dia: 24, que: 'Tu bandeja, tu captación y tus respuestas automáticas', tutoriales: ['L-18', 'L-19'] },
     ],
     queda: 'Tienes una página publicada que recibe aplicaciones, agenda sola y contesta.',
   },

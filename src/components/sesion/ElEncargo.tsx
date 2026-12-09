@@ -27,13 +27,26 @@
 import { useState } from 'react';
 import { Copy, Check } from 'lucide-react';
 import { copiar as copiarAlPortapapeles } from '../../lib/copiar';
-import { encargoDe } from '../../lib/elEncargo';
+import { encargosDe, type EncargoArmado } from '../../lib/elEncargo';
 
+/*
+ * Una jornada sumada (la semana de tres) puede traer dos encargos: van uno
+ * debajo del otro, en el orden de sus pasos, cada uno con su botón.
+ */
 export default function ElEncargo({ codigo }: { codigo: string }) {
-  const encargo = encargoDe(codigo);
-  const [copiado, setCopiado] = useState(false);
+  const encargos = encargosDe(codigo);
+  if (encargos.length === 0) return null;
+  return (
+    <>
+      {encargos.map((e, i) => (
+        <UnEncargo key={i} encargo={e} numero={encargos.length > 1 ? i + 1 : null} />
+      ))}
+    </>
+  );
+}
 
-  if (!encargo) return null;
+function UnEncargo({ encargo, numero }: { encargo: EncargoArmado; numero: number | null }) {
+  const [copiado, setCopiado] = useState(false);
 
   /*
    * Por `lib/copiar`, que es la única puerta al portapapeles en esta casa:
@@ -53,7 +66,7 @@ export default function ElEncargo({ codigo }: { codigo: string }) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[15px] font-bold uppercase tracking-[0.16em] text-goldhi">
-            Para pegarle a Claude
+            Para pegarle a Claude{numero ? ` · ${numero}` : ''}
           </p>
           <p className="mt-1 text-[17px] text-cream/70 leading-snug">
             Ya lleva tus datos adentro. Cópialo, pégalo, y lo que salga vuelve acá.

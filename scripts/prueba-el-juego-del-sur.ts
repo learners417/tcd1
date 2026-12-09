@@ -17,7 +17,7 @@
  */
 import { readFileSync } from 'node:fs';
 import {
-  rachaDe, piedras, piedrasEnElVaso, vasoLleno, VASO,
+  rachaDe, piedras, piedrasEnElVaso, vasoLleno, VASO, diasQueValen,
   colorDelDia, tramosDelMapa, cualDeLasDiez, encontrarPalabra,
 } from '../src/lib/elJuegoDelSur';
 import { SEED_ROADMAP_V3 } from '../src/lib/roadmapSeed';
@@ -221,7 +221,9 @@ const posibles = [...new Set(
     .filter((m) => m.paso_afuera && m.dia_asignado)
     .map((m) => m.dia_asignado as number),
 )].sort((a, b) => a - b);
-ok(posibles.length === 28, `${posibles.length} días del Camino tienen paso afuera, y salen del seed`);
+// La semana de tres (9 dic 2026): los pasos afuera de los días sumados quedan
+// en la jornada a la que se sumaron, uno por jornada.
+ok(posibles.length === 22, `${posibles.length} días del Camino tienen paso afuera, y salen del seed`);
 
 ok(rachaDe([1, 2, 3], posibles, 3).actual === 3, 'tres días seguidos hasta hoy son racha de tres');
 ok(rachaDe([1, 2, 3], posibles, 4).actual === 0, 'y si hoy es un día posible sin marcar, se cortó');
@@ -235,7 +237,7 @@ ok(corte.mejor > 0 && corte.actual === 0,
 
 const jornadasDelCliente = SEED_ROADMAP_V3
   .flatMap((p) => (p.metas ?? []).filter((m) => esPasoDelCliente(m) && (m.dia_asignado ?? 0) > 0));
-const maximo = piedras(jornadasDelCliente.length, posibles.length);
+const maximo = piedras(diasQueValen(jornadasDelCliente.map((m) => m.dia_asignado as number)), posibles.length);
 ok(maximo > VASO, `el Camino da ${maximo} piedras y el vaso tiene ${VASO}: se llena antes del final`);
 ok(piedrasEnElVaso(maximo) === VASO, 'lo que se muestra nunca pasa del vaso');
 ok(vasoLleno(maximo), 'y llegando al final el vaso está lleno');

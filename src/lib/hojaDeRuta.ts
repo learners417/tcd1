@@ -24,8 +24,8 @@ export const SEMANAS: Record<number, string> = {
    * con nombre»: cinco con el mismo nombre no son cinco semanas, son una
    * repetida cinco veces, y es lo primero que el cliente ve el día 1.
    *
-   * Los cinco sistemas del seed cubren los días 1-5, 8-12, 15-33, 36-44 y
-   * 85-86: los días 45 a 84 no pertenecen a ninguno, y por eso acá no había de
+   * Los cinco sistemas del seed cubren los días 1-5, 8-12, 15-33, 36-43 y
+   * 85: los días 45 a 84 no pertenecen a ninguno, y por eso acá no había de
    * dónde sacar el nombre. Así que cada una se nombra por lo que de verdad
    * contienen sus días en `roadmap.seed.json`, no por una frase inventada.
    */
@@ -34,24 +34,24 @@ export const SEMANAS: Record<number, string> = {
   9: 'Tu renovación',                 // la conversación de renovación
   10: 'Tu próxima camada',            // precio y números de la que viene
   11: 'Lo que cuentan los tuyos',     // sus resultados, contados por ellos
-  12: 'Lo que sigue sin ti',          // su propia jornada, día 79
+  12: 'Lo que sigue sin ti',          // su jornada, sumada al día 78
   13: 'Tu ecosistema y el cierre',
 };
 
 export const HITOS: Record<number, string> = {
   1: 'Tu punto de partida',
   5: 'Tu precio nuevo',
-  9: 'Tu método',
+  8: 'Tu método',
   10: 'Tu programa de 1.000 USD',
   15: 'Tu día de rodaje',
-  18: 'Empiezas a vender',
+  19: 'Empiezas a vender',
   24: 'Tu preventa',
   26: 'Tu primera venta',
   31: 'Tus campañas encendidas',
   38: 'Tu app con tu marca',
   45: 'Tu primer consultante del sistema',
-  47: 'Tu máquina de 10',
-  80: 'Tu control de 7.000 USD',
+  47: 'Tu máquina del 10K',
+  80: 'Tu control del 10K',
   85: 'Tu ecosistema',
   90: 'Tu graduación',
 };

@@ -1,7 +1,7 @@
 /**
  * AntesYDespues — los seis números del primer día al lado de los de hoy.
  *
- * Se abre en la jornada del día 42 (mitad de camino) y en la del 84 (salida),
+ * Se abre en la jornada del día 40 (mitad de camino) y en la del 82 (salida),
  * los días que dicen los libros (TCD, 9 dic 2026). Desde ahí queda a mano. Javo la usa en
  * la sesión de cierre para grabar el testimonio: el cliente ve su propio
  * cambio en números antes de contarlo.
@@ -18,7 +18,7 @@ import { VOC } from '../../lib/vocabulario';
 interface Props {
   /** Para guardarlos también en su perfil. */
   onGuardar?: (salida: Medicion) => void;
-  /** Dónde se guardan: la salida (día 84) por defecto, o la de mitad de camino (día 42). */
+  /** Dónde se guardan: la salida (día 82) por defecto, o la de mitad de camino (día 40). */
   clave?: string;
 }
 

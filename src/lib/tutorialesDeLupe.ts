@@ -122,7 +122,7 @@ export const TUTORIALES_DE_LUPE: Record<string, TutorialTecnico> = {
   },
 
   'L-05': {
-    dia: 16,
+    dia: 17,
     codigo: 'L-05',
     titulo: 'Subir tu página y publicarla',
     intro:
@@ -145,7 +145,7 @@ export const TUTORIALES_DE_LUPE: Record<string, TutorialTecnico> = {
   },
 
   'L-18': {
-    dia: 25,
+    dia: 24,
     codigo: 'L-18',
     titulo: 'Tu bandeja y tu captación',
     intro:
@@ -171,7 +171,7 @@ export const TUTORIALES_DE_LUPE: Record<string, TutorialTecnico> = {
   },
 
   'L-19': {
-    dia: 25,
+    dia: 24,
     codigo: 'L-19',
     titulo: 'Tus respuestas automáticas',
     intro:
@@ -196,7 +196,7 @@ export const TUTORIALES_DE_LUPE: Record<string, TutorialTecnico> = {
   },
 
   'L-20': {
-    dia: 86,
+    dia: 85,
     codigo: 'L-20',
     titulo: 'Grabar y editar con el celular',
     intro:
@@ -221,7 +221,7 @@ export const TUTORIALES_DE_LUPE: Record<string, TutorialTecnico> = {
   },
 
   'L-21': {
-    dia: 86,
+    dia: 85,
     codigo: 'L-21',
     titulo: 'Programar tu contenido del mes',
     intro:
@@ -280,7 +280,7 @@ export const TUTORIALES_DE_LUPE: Record<string, TutorialTecnico> = {
   },
 
   'L-06': {
-    dia: 16,
+    dia: 17,
     codigo: 'L-06',
     titulo: 'Tu subdominio',
     intro:
@@ -564,7 +564,7 @@ export const TUTORIALES_DE_LUPE: Record<string, TutorialTecnico> = {
   },
 
   'L-17': {
-    dia: 23,
+    dia: 22,
     codigo: 'L-17',
     titulo: 'Grabar tus llamadas',
     intro:

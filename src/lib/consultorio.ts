@@ -39,8 +39,8 @@ export const CONSULTORIO: Pregunta[] = [
     r: 'No pidas un testimonio: pide su resultado en una frase. Es más fácil de dar y más fuerte de leer.' },
   { codigo: 66, p: 'Ya estoy lleno y no me entran más consultantes.',
     r: 'Esa es la jornada de hoy. El vaso se agranda de tres formas: subes el precio, acortas la entrega o pasas parte a tu app. Elige una esta semana.' },
-  { codigo: 80, p: 'No llegué a los 7.000.',
-    r: 'Entonces el ecosistema espera, y esta semana corriges lo que te frena: anuncios, VSL, oferta, triage o perfil. Tu cadena del día 47 te dice en qué eslabón se corta.' },
+  { codigo: 80, p: 'No llegué al 10K.',
+    r: 'Es un objetivo, no una garantía: el número te dice qué corregir, no si avanzas. Tu ecosistema se abre el día 85 igual. Esta semana corriges lo que te frena: anuncios, video, oferta, triage o perfil. Tu cadena del día 47 te dice en qué eslabón se corta.' },
 
   // ─── Preguntas del Camino de 90 días ───────────────────────────────
   { codigo: 1, p: 'No tengo los números exactos que me pide el día 1.',
@@ -196,16 +196,17 @@ export const CONSULTORIO: Pregunta[] = [
 
 /** Las preguntas de una sesión, para precargar al Mentor. */
 export function preguntasDe(codigo: string): Pregunta[] {
-  // Indexadas por DÍA, que no cambia cuando el Camino se reordena. Si no hay,
-  // se buscan por las piezas de esa jornada.
-  const directas = CONSULTORIO.filter((q) => q.codigo === codigo);
-  if (directas.length) return directas;
+  // Por código, por DÍA (que no cambia cuando el Camino se reordena) y por las
+  // piezas de la jornada. Una jornada sumada en la semana de tres también trae
+  // las de los días que se le sumaron.
   const d = diaDelCodigo(codigo);
-  const porDia = CONSULTORIO.filter((q) => q.codigo === d);
-  if (porDia.length) return porDia;
   const jornada = roadmap.jornadas.find((j) => j.dia === d);
+  const dias = new Set<number>(d === null ? [] : [d, ...(jornada?.dias_sumados ?? [])]);
   const piezas = new Set(jornada?.piezas ?? []);
-  return CONSULTORIO.filter((q) => typeof q.codigo === 'string' && piezas.has(q.codigo));
+  return CONSULTORIO.filter((q) =>
+    q.codigo === codigo
+    || (typeof q.codigo === 'number' && dias.has(q.codigo))
+    || (typeof q.codigo === 'string' && piezas.has(q.codigo)));
 }
 
 /** Bloque que se inyecta en el prompt del Mentor. */
