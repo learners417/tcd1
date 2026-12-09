@@ -38,14 +38,33 @@ export interface Limite { id: string; tipo: TipoLimite; texto: string; fecha: st
 export interface Semana { energia: number; rumbo: Rumbo; paso: string }
 export interface Rutina { id: string; nombre: string; categoria: Categoria; dias: string[] }
 
+export interface Paso { id: string; texto: string; fecha: string }
+
+/** Los seis tramos del Lago, en el orden del libro. Cada uno es una pantalla de la app. */
+export type TramoId = 'enfriar' | 'limites' | 'creencias' | 'miedos' | 'rutinas' | 'sistema';
+export const TRAMOS: { id: TramoId; nombre: string; lecciones: string; frase: string }[] = [
+  { id: 'enfriar',   nombre: 'Enfriar',            lecciones: '1 a 5',   frase: 'Bajar el calor antes de decidir.' },
+  { id: 'limites',   nombre: 'Límites',            lecciones: '6 a 11',  frase: 'Un no a tiempo cuida un sí.' },
+  { id: 'creencias', nombre: 'Creencias',          lecciones: '12 a 16', frase: 'Lo que te dices, a la luz.' },
+  { id: 'miedos',    nombre: 'Miedos y expansión', lecciones: '17 a 22', frase: 'Un paso más chico que el miedo.' },
+  { id: 'rutinas',   nombre: 'Rutinas',            lecciones: '23 a 28', frase: 'Lo que repites te sostiene.' },
+  { id: 'sistema',   nombre: 'Mi sistema',         lecciones: '29 a 33', frase: 'Todo junto, a tu manera.' },
+];
+
 export interface DatosMiLago {
+  /** Pasos de expansión: algo un poco más grande que el miedo. */
+  expansion: Paso[];
+  /** Tramos cerrados: id → fecha en que la persona los selló. */
+  tramos: Partial<Record<TramoId, string>>;
+  /** «Mi frase»: la del tramo final. */
+  frase: string;
   miradas: Mirada[];
   limites: Limite[];
   semanas: Record<string, Semana>;   // clave: lunes de la semana, AAAA-MM-DD
   rutinas: Rutina[];
 }
 
-const VACIO: DatosMiLago = { miradas: [], limites: [], semanas: {}, rutinas: [] };
+const VACIO: DatosMiLago = { miradas: [], limites: [], semanas: {}, rutinas: [], expansion: [], tramos: {}, frase: '' };
 
 /** La fecha local en formato AAAA-MM-DD (nunca UTC: el día es del usuario). */
 export function hoyLocal(d: Date = new Date()): string {
@@ -76,15 +95,18 @@ export function nuevoId(): string {
 export function leerMiLago(): DatosMiLago {
   try {
     const raw = JSON.parse(localStorage.getItem(CLAVE) ?? 'null') as Partial<DatosMiLago> | null;
-    if (!raw || typeof raw !== 'object') return { ...VACIO, semanas: {} };
+    if (!raw || typeof raw !== 'object') return { ...VACIO, semanas: {}, tramos: {} };
     return {
       miradas: Array.isArray(raw.miradas) ? raw.miradas : [],
       limites: Array.isArray(raw.limites) ? raw.limites : [],
       semanas: raw.semanas && typeof raw.semanas === 'object' ? raw.semanas : {},
       rutinas: Array.isArray(raw.rutinas) ? raw.rutinas : [],
+      expansion: Array.isArray(raw.expansion) ? raw.expansion : [],
+      tramos: raw.tramos && typeof raw.tramos === 'object' ? raw.tramos : {},
+      frase: typeof raw.frase === 'string' ? raw.frase : '',
     };
   } catch {
-    return { ...VACIO, semanas: {} };
+    return { ...VACIO, semanas: {}, tramos: {} };
   }
 }
 
