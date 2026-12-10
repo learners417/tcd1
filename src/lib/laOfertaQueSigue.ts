@@ -51,7 +51,7 @@
  * cambie un precio, cambia en un solo lugar.
  */
 import { TICKETS, type Ticket } from './cuadroTickets';
-import { NOMBRE_PLAN, PRECIO_FUNDADOR, checkoutUrl } from './planes';
+import { NOMBRE_PLAN, PRECIO_FUNDADOR, checkoutUrl, LINK_DE_PAGO_GHL } from './planes';
 
 /*
  * ═══ 6 DE DICIEMBRE DE 2026: EL CANDADO OFRECE TU SISTEMA ═══
@@ -112,9 +112,10 @@ export function laOfertaDeTuSistema(): OfertaArmada {
 const env = (import.meta as { env?: Record<string, string | undefined> }).env ?? {};
 
 export function checkoutDeOferta(t: Ticket): string {
-  if (t === 'base') return env.VITE_CHECKOUT_BASE || '';
-  if (t === 'ascenso') return env.VITE_CHECKOUT_ASCENSO || '';
-  return env.VITE_CHECKOUT_INSTALACION || '';
+  // 10 dic 2026: sin variable en Vercel, el link de pago de GHL (ver planes.ts).
+  if (t === 'base') return env.VITE_CHECKOUT_BASE || LINK_DE_PAGO_GHL.laBase;
+  if (t === 'ascenso') return env.VITE_CHECKOUT_ASCENSO || LINK_DE_PAGO_GHL.mentoria;
+  return env.VITE_CHECKOUT_INSTALACION || LINK_DE_PAGO_GHL.instalacion;
 }
 
 /** El precio como se escribe: 1.000, no 1000 ni 1,000. */
