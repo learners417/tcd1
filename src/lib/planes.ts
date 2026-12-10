@@ -69,10 +69,23 @@ export const PRECIO_FUNDADOR: Record<string, string> = {
 // Fuera del navegador (pruebas, scripts) estas variables no existen: se leen
 // con cuidado para que importar este archivo nunca rompa nada.
 const env = (import.meta as { env?: Record<string, string | undefined> }).env ?? {};
+/*
+ * 10 dic 2026: en Vercel nunca se cargaron VITE_CHECKOUT_VERDE ni _NEGRO, así
+ * que la graduación del día 5 y los candados mandaban al WhatsApp en vez de al
+ * pago. Quedan por defecto los links de pago de GHL (sub-cuenta Learners); una
+ * variable en Vercel los sigue pisando si algún día cambian.
+ */
+export const LINK_DE_PAGO_GHL = {
+  tuSistema: 'https://link.fastpaydirect.com/payment-link/6b17b09969d7f15863abf894', // 497
+  laBase: 'https://link.fastpaydirect.com/payment-link/6af94203906a8b62055d6971',    // 1.000
+  mentoria: 'https://link.fastpaydirect.com/payment-link/6aef32533633bac76e870663',  // 3.000
+  instalacion: 'https://link.fastpaydirect.com/payment-link/6aef3295c5a8d236e30c1b6a', // 6.000
+} as const;
+
 export const CHECKOUT_URL: Record<'amarillo' | 'verde' | 'negro', string> = {
   amarillo: env.VITE_CHECKOUT_AMARILLO || '', // Tu Base $147 (solo clientes antiguos)
-  verde: env.VITE_CHECKOUT_VERDE || '',       // Tu Sistema $497
-  negro: env.VITE_CHECKOUT_NEGRO || '',       // La Base $1.000
+  verde: env.VITE_CHECKOUT_VERDE || LINK_DE_PAGO_GHL.tuSistema, // Tu Sistema $497
+  negro: env.VITE_CHECKOUT_NEGRO || LINK_DE_PAGO_GHL.laBase,    // La Base $1.000
 };
 
 /** El plan mínimo (comprable) que desbloquea ese pilar. */
