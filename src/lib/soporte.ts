@@ -32,18 +32,20 @@ export interface CompromisoDeRespuesta {
 /**
  * Lo que prometemos, por tipo.
  *
- * Son distintos a propósito: **una duda puede esperar un día; algo roto le
- * está costando dinero ahora.** Prometer lo mismo para los dos significa o
+ * Son distintos a propósito: **una duda puede esperar dos días hábiles; algo
+ * roto le está costando dinero ahora.** 10 dic 2026 (TCD, «sincera todo»):
+ * se promete lo que el equipo sostiene sin vivos ni guardias, igual que el
+ * reporte de La Base (48 horas hábiles). Prometer lo mismo para los dos significa o
  * bien prometer de más para las dudas, o de menos para los errores.
  */
 export const COMPROMISO: Record<TipoDeMensaje, CompromisoDeRespuesta> = {
   duda: {
-    tipo: 'duda', horas: 24, vaA: 'destrabar',
-    loQueSeDice: 'Te respondemos en menos de 24 horas hábiles.',
+    tipo: 'duda', horas: 48, vaA: 'destrabar',
+    loQueSeDice: 'Te respondemos por escrito en hasta 48 horas hábiles, de lunes a viernes.',
   },
   roto: {
-    tipo: 'roto', horas: 4, vaA: 'absorber',
-    loQueSeDice: 'Si algo se rompió lo miramos hoy. Cuéntanos qué estabas haciendo cuando pasó.',
+    tipo: 'roto', horas: 24, vaA: 'absorber',
+    loQueSeDice: 'Si algo se rompió, lo miramos en menos de un día hábil. Cuéntanos qué estabas haciendo cuando pasó.',
   },
 };
 
