@@ -96,7 +96,7 @@ export function laOfertaDeTuSistema(): OfertaArmada {
      * enciende sus campañas (día 31 del seed). Se dice acá, junto al botón,
      * no después de cobrar.
      */
-    aparte: 'Aparte, para que lo sepas antes: el primer mes de tu cuenta en el sistema de agenda y cobros (GHL) va sin costo, y desde el mes 2 la pagas tú. Y desde el día 31, cuando enciendes tus campañas, la pauta en Meta también es tuya, con el presupuesto que elijas.',
+    aparte: 'Aparte, para que lo sepas antes: el primer mes de tu cuenta en el sistema de agenda y cobros (GHL) va sin costo, y desde el mes 2 la pagas tú: 97 USD por mes, y la cancelas cuando quieras. Y desde el día 31, cuando enciendes tus campañas, la pauta en Meta también es tuya, con el presupuesto que elijas.',
     checkout: checkoutUrl('verde'),
     mensaje: `Hola · Quiero abrir ${nombre} (${precio})`,
   };
