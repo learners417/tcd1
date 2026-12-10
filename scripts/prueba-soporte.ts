@@ -25,21 +25,21 @@ const msg = (x: Partial<Parameters<typeof mensajesQueEsperan>[0][0]>) => ({
 });
 
 console.log('══ el compromiso, dicho ══');
-linea(COMPROMISO.duda.horas === 24 && COMPROMISO.roto.horas === 4,
-  'una duda espera 24 horas, algo roto 4');
+linea(COMPROMISO.duda.horas === 48 && COMPROMISO.roto.horas === 24,
+  'una duda espera 48 horas hábiles, algo roto 24 (TCD 10 dic: se promete lo que se sostiene)');
 linea(COMPROMISO.duda.horas > COMPROMISO.roto.horas,
   'son distintos a propósito: algo roto le está costando dinero AHORA');
 linea(COMPROMISO.roto.vaA === 'absorber' && COMPROMISO.duda.vaA === 'destrabar',
   'y van a funciones distintas: lo roto al dev, la duda a acompañamiento');
-linea(COMPROMISO.duda.loQueSeDice.includes('24 horas'),
+linea(COMPROMISO.duda.loQueSeDice.includes('48 horas'),
   'el cliente escucha el número, no una promesa vaga');
 
 console.log('\n══ el mensaje sin responder aparece ══');
 const uno = mensajesQueEsperan([msg({ creadoEn: haceHoras(2) })]);
 linea(uno.length === 1 && !uno[0].vencido, 'dos horas: esperando, dentro de tiempo');
-const vencido = mensajesQueEsperan([msg({ creadoEn: haceHoras(30) })]);
-linea(vencido[0].vencido, 'treinta horas: vencido');
-linea(vencido[0].lectura.includes('prometimos responder en 24'),
+const vencido = mensajesQueEsperan([msg({ creadoEn: haceHoras(50) })]);
+linea(vencido[0].vencido, 'cincuenta horas: vencido');
+linea(vencido[0].lectura.includes('prometimos responder en 48'),
   'y la lectura recuerda el compromiso');
 linea(vencido[0].lectura.includes('vale por tres'),
   'con lo que está en juego dicho');
@@ -53,8 +53,8 @@ linea(mensajesQueEsperan([msg({ creadoEn: 'fecha rota' })])[0].horas === 0,
 console.log('\n══ el orden ══');
 const orden = mensajesQueEsperan([
   msg({ id: 'nuevo', creadoEn: haceHoras(1) }),
-  msg({ id: 'viejo', creadoEn: haceHoras(40) }),
-  msg({ id: 'roto', tipo: 'roto', creadoEn: haceHoras(6) }),
+  msg({ id: 'viejo', creadoEn: haceHoras(60) }),
+  msg({ id: 'roto', tipo: 'roto', creadoEn: haceHoras(26) }),
 ]);
 linea(orden[0].id === 'viejo' || orden[0].id === 'roto',
   'lo vencido va primero, no lo que llegó primero');
@@ -66,7 +66,7 @@ console.log('\n══ lo roto se trata distinto ══');
 const roto = mensajesQueEsperan([msg({ tipo: 'roto', creadoEn: haceHoras(1) })]);
 linea(roto[0].lectura.includes('Va al dev, no a acompañamiento'),
   'un error dice a dónde va, aunque esté dentro de tiempo');
-const rotoVencido = mensajesQueEsperan([msg({ tipo: 'roto', creadoEn: haceHoras(8) })]);
+const rotoVencido = mensajesQueEsperan([msg({ tipo: 'roto', creadoEn: haceHoras(30) })]);
 linea(rotoVencido[0].lectura.includes('le está costando dinero ahora'),
   'y vencido dice por qué no puede esperar');
 
@@ -75,15 +75,15 @@ const sano = saludDelSoporte({ esperando: [], respondidosATiempo: 10, respondido
 linea(!sano.alerta && sano.pctATiempo === 100, `todo respondido: "${sano.titular}"`);
 
 const conVencidos = saludDelSoporte({
-  esperando: mensajesQueEsperan([msg({ creadoEn: haceHoras(40) })]),
+  esperando: mensajesQueEsperan([msg({ creadoEn: haceHoras(60) })]),
   respondidosATiempo: 5, respondidosTarde: 1,
 });
 linea(conVencidos.alerta && conVencidos.titular.includes('más de lo que prometimos'),
   `con vencidos: "${conVencidos.titular}"`);
-linea(conVencidos.masViejo >= 40, 'y dice cuánto lleva el más viejo');
+linea(conVencidos.masViejo >= 60, 'y dice cuánto lleva el más viejo');
 
 const conRoto = saludDelSoporte({
-  esperando: mensajesQueEsperan([msg({ tipo: 'roto', creadoEn: haceHoras(9) })]),
+  esperando: mensajesQueEsperan([msg({ tipo: 'roto', creadoEn: haceHoras(30) })]),
   respondidosATiempo: 5, respondidosTarde: 0,
 });
 linea(conRoto.titular.includes('error reportado'),
