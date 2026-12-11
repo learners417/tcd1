@@ -29,6 +29,10 @@ import './index.css';
 import {initSentry, Sentry} from './lib/sentry';
 import {installDomTranslationGuard} from './lib/domTranslationGuard';
 import {avisarFalla, escucharFallasSueltas} from './lib/avisarFalla';
+import {esAppDePlay} from './lib/tiendaPlay';
+
+// Antes de que nada toque la URL: anota si se abrió desde la app de Play.
+esAppDePlay();
 
 installDomTranslationGuard();
 initSentry();

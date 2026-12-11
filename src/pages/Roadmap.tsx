@@ -87,6 +87,7 @@ import ComparacionDia45 from '../components/ComparacionDia45';
 import PilarUnlockedModal from '../components/PilarUnlockedModal';
 import { planDelCliente, planPermitePilar, waLink, enElTramoDelNumeroLocal } from '../lib/planes';
 import { laOfertaQueSigue } from '../lib/laOfertaQueSigue';
+import { sePuedeVender } from '../lib/tiendaPlay';
 import Graduacion from '../components/Graduacion';
 import { registrarSesionCompletada, calcularRacha } from '../lib/racha';
 import { diaDelPrograma, diasHabilesDeAtraso, estaEnFaseAutonomia, mensajeDeRitmo, esPasoDelCliente, pilarAlcanzado, primerDiaDelPilar } from '../lib/diaPrograma';
@@ -1621,6 +1622,8 @@ export default function Roadmap({ userId, perfil, onNavigate, onProfileFieldUpda
                            * este botón, y veía un nombre y un precio que ya no
                            * se venden. La venta automática se cortaba ahí.
                            */
+                          // En la app de Play no se lleva a pagar afuera.
+                          if (!sePuedeVender()) return;
                           const oferta = laOfertaQueSigue(pilar.numero);
                           window.open(oferta.checkout || waLink(oferta.mensaje), '_blank');
                           return;
@@ -1733,7 +1736,9 @@ export default function Roadmap({ userId, perfil, onNavigate, onProfileFieldUpda
                         const oferta = laOfertaQueSigue(pilar.numero);
                         return (
                           <span className="block text-sm text-goldhi mt-1.5 leading-snug">
-                            Se abre con <strong>{oferta.nombre}</strong> · {oferta.precio} — toca para verlo
+                            {sePuedeVender()
+                              ? <>Se abre con <strong>{oferta.nombre}</strong> · {oferta.precio} — toca para verlo</>
+                              : <>Se abre con <strong>{oferta.nombre}</strong></>}
                           </span>
                         );
                       })()}

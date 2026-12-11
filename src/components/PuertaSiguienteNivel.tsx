@@ -14,6 +14,7 @@ import { Lock } from 'lucide-react';
 import { PIEZAS_ADN, estadoPieza } from '../lib/adnPiezas';
 import { planActual, planPermitePilar, waLink } from '../lib/planes';
 import { laOfertaQueSigue } from '../lib/laOfertaQueSigue';
+import { sePuedeVender } from '../lib/tiendaPlay';
 import { VOC } from '../lib/vocabulario';
 
 export default function PuertaSiguienteNivel() {
@@ -57,12 +58,15 @@ export default function PuertaSiguienteNivel() {
         ))}
       </div>
 
-      {/* Qué abre, antes del botón: el que no sabe qué compra, no compra. */}
+      {/* Qué abre, antes del botón: el que no sabe qué compra, no compra.
+          En la app de Play no se vende (ver lib/tiendaPlay.ts). */}
+      {sePuedeVender() && (<>
       <p className="text-[15px] text-cream/65 mt-4 leading-relaxed">{oferta.abre}</p>
       {oferta.aparte && <p className="text-sm text-cream/55 mt-2 leading-relaxed">{oferta.aparte}</p>}
       <button onClick={abrir} className="w-full btn-primary py-3.5 rounded-xl text-[17px] font-bold mt-3">
         {oferta.boton} →
       </button>
+      </>)}
     </div>
   );
 }

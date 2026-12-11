@@ -8,6 +8,7 @@ import { paisajeDelDia } from '../lib/losCincoPaisajes';
 import type { Profile } from '../lib/supabase';
 import { planDelCliente, diasRestantes, PILAR_MAX, waLink, usosSemana, TOPE_MENTOR_SEMANAL, enElTramoDelNumero } from '../lib/planes';
 import { laOferta, laOfertaTrasElAcceso, ofertaReservada } from '../lib/laOfertaQueSigue';
+import { sePuedeVender } from '../lib/tiendaPlay';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { miEstadoDeMigracion } from '../lib/migracionDatos';
 import { ChevronRight, CheckCircle2 } from 'lucide-react';
@@ -565,12 +566,12 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
             {d !== null && d > 0 ? (
               <p className="text-sm text-cream/85">
                 {urgente ? (d === 1 ? 'Tu último día' : `Te quedan ${d} días`) : 'Tu semana avanza, un día a la vez'}
-                {res ? <> · tu lugar en <span className="text-goldhi font-semibold">{oferta.nombre}</span> te espera</> : null}
+                {res && sePuedeVender() ? <> · tu lugar en <span className="text-goldhi font-semibold">{oferta.nombre}</span> te espera</> : null}
               </p>
             ) : (
               <p className="text-sm text-cream/85">Tu semana está completa. Lo que construiste queda guardado — y tu lugar sigue reservado.</p>
             )}
-            {(urgente || (d !== null && d <= 0)) && (
+            {(urgente || (d !== null && d <= 0)) && sePuedeVender() && (
               <a href={oferta.checkout || waLink(oferta.mensaje)} target="_blank" rel="noreferrer"
                  className="inline-block mt-3 btn-primary text-cream text-sm font-bold px-5 py-2.5 rounded-xl">
                 {oferta.boton} →

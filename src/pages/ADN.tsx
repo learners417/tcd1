@@ -6,6 +6,7 @@
  */
 import { useState } from 'react';
 import { planActual, planPermitePilar, planParaPilar, NOMBRE_PLAN, PRECIO_FUNDADOR } from '../lib/planes';
+import { sePuedeVender } from '../lib/tiendaPlay';
 import { Lock, ChevronRight, Check, Circle, FileText } from 'lucide-react';
 import { PIEZAS_ADN, estadoPieza, resumenADN, planLimitado, contenidoDePieza, esEscribibleAqui, guardarOrigen, type PiezaADN } from '../lib/adnPiezas';
 import type { ProfileV2 } from '../lib/supabase';
@@ -229,7 +230,7 @@ export default function ADN({ perfil, userId, setCurrentPage, onProfileFieldUpda
       {nivelQueSigue && faltantes.length > 0 && (
         <div className="card-panel p-5 border border-gold/30 bg-gold/[0.05]">
           <p className="text-sm text-cream/85 leading-relaxed">
-            Te faltan <strong className="text-gold">{faltantes.length} piezas</strong> de tu ADN. Se abren con <strong className="text-cream">{NOMBRE_PLAN[nivelQueSigue]}</strong> ({PRECIO_FUNDADOR[nivelQueSigue]}) — son las que convierten lo que ya sellaste en pacientes que lo pagan.</p>
+            Te faltan <strong className="text-gold">{faltantes.length} piezas</strong> de tu ADN. Se abren con <strong className="text-cream">{NOMBRE_PLAN[nivelQueSigue]}</strong>{sePuedeVender() ? ` (${PRECIO_FUNDADOR[nivelQueSigue]})` : ''} — son las que convierten lo que ya sellaste en pacientes que lo pagan.</p>
         </div>
       )}
 
