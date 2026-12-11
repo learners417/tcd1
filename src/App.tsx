@@ -9,29 +9,29 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { CLAVE_PANTALLA } from './lib/pantallaActual';
 import { cargarVentanas } from './lib/ventanasDatos';
 import BottomTabBar from './components/BottomTabBar';
-import MiClinica from './pages/MiClinica';
+const MiClinica = cargaPerezosa(() => import('./pages/MiClinica'));
 import NumeroPanel from './components/numero/NumeroPanel';
 import Topbar from './components/Topbar';
 import Dashboard from './pages/Dashboard';
-import Roadmap from './pages/Roadmap';
-import Coach from './pages/Coach';
-import Metrics from './pages/Metrics';
-import Acompanamiento from './pages/Acompanamiento';
-import MiMigracion from './pages/MiMigracion'; // G4: el chat habilitado
-import DiarioDirector from './pages/DiarioDirector';
-import Biblioteca from './pages/Biblioteca';
-import Agentes from './pages/Agentes';
-import ManualNegocio from './pages/ManualNegocio';
-import ADN from './pages/ADN';
+const Roadmap = cargaPerezosa(() => import('./pages/Roadmap'));
+const Coach = cargaPerezosa(() => import('./pages/Coach'));
+const Metrics = cargaPerezosa(() => import('./pages/Metrics'));
+const Acompanamiento = cargaPerezosa(() => import('./pages/Acompanamiento'));
+const MiMigracion = cargaPerezosa(() => import('./pages/MiMigracion'));
+const DiarioDirector = cargaPerezosa(() => import('./pages/DiarioDirector'));
+const Biblioteca = cargaPerezosa(() => import('./pages/Biblioteca'));
+const Agentes = cargaPerezosa(() => import('./pages/Agentes'));
+const ManualNegocio = cargaPerezosa(() => import('./pages/ManualNegocio'));
+const ADN = cargaPerezosa(() => import('./pages/ADN'));
 import Login from './pages/Login';
-import Admin from './pages/Admin';
-import Campanas from './pages/Campanas';
+const Admin = cargaPerezosa(() => import('./pages/Admin'));
+const Campanas = cargaPerezosa(() => import('./pages/Campanas'));
 import { cinturonDesdeProgreso } from './lib/cinturones';
 import { accesoVencido, PILAR_MAX, waLink, planActualPermite, diasRestantes } from './lib/planes';
 import { laOferta, laOfertaTrasElAcceso, ofertaReservada } from './lib/laOfertaQueSigue';
 import { sePuedeVender } from './lib/tiendaPlay';
 import { TICKETS } from './lib/cuadroTickets';
-import CreadorContenido from './pages/CreadorContenido';
+const CreadorContenido = cargaPerezosa(() => import('./pages/CreadorContenido'));
 import WelcomeWizard from './components/WelcomeWizard';
 import LoadingScreen from './components/LoadingScreen';
 import { X, User, Bell, Shield, CreditCard, LogOut, Camera, Lock, Loader2, Eye, EyeOff } from 'lucide-react';
@@ -43,12 +43,47 @@ import { toast } from 'sonner';
 import { mensajeDeFalla } from './lib/conexion';
 import { diaDelPrograma } from './lib/diaPrograma';
 import { marcarPrimerIngreso } from './lib/elPrimerIngreso';
-import Entrenadores from './pages/Entrenadores';
+const Entrenadores = cargaPerezosa(() => import('./pages/Entrenadores'));
 import { MessageSquare } from 'lucide-react';
 import { setFamiliaActual } from './lib/vocabulario';
 import { claveDelDia } from './lib/roadmapSeed';
 import CierreDelCamino from './components/CierreDelCamino';
 import { accesoDelPerfil, estadoDeAcceso } from './lib/ventanaDeAcceso';
+
+
+/* ─── PANTALLAS QUE SE BAJAN CUANDO SE ABREN ───────────────────────────────
+ *
+ * Todo viajaba en un solo archivo de 3 MB (930 KB comprimido): el que abre Hoy
+ * en el teléfono bajaba también el Admin, las campañas y el creador. Ahora cada
+ * pantalla se baja la primera vez que se abre.
+ *
+ * Si justo se publicó una versión nueva, el archivo viejo de una pantalla ya no
+ * existe y la importación falla: se recarga la página una sola vez para tomar
+ * la versión nueva (la marca en sessionStorage evita un bucle).
+ */
+function cargaPerezosa<T extends React.ComponentType<any>>(importar: () => Promise<{ default: T }>) {
+  return React.lazy(() => importar().then(
+    (m) => { try { sessionStorage.removeItem('recarga-por-version'); } catch { /* sin storage */ } return m; },
+    (err) => {
+      try {
+        if (!sessionStorage.getItem('recarga-por-version')) {
+          sessionStorage.setItem('recarga-por-version', '1');
+          window.location.reload();
+          return new Promise<{ default: T }>(() => {});
+        }
+      } catch { /* sin storage: se muestra el error */ }
+      throw err;
+    },
+  ));
+}
+
+function CargandoPantalla() {
+  return (
+    <div className="flex justify-center py-16" role="status" aria-label="Cargando">
+      <Loader2 className="w-6 h-6 animate-spin text-gold/70" />
+    </div>
+  );
+}
 
 type SettingsTab = 'perfil' | 'notificaciones' | 'seguridad' | 'facturacion';
 
@@ -664,7 +699,9 @@ export default function App() {
   if (supabaseProfile?.rol === 'admin') {
     return (
       <>
-        <Admin adminProfile={supabaseProfile} onSignOut={handleSignOut} />
+        <React.Suspense fallback={<LoadingScreen />}>
+          <Admin adminProfile={supabaseProfile} onSignOut={handleSignOut} />
+        </React.Suspense>
         {RecoveryModal}
       </>
     );
@@ -776,6 +813,7 @@ export default function App() {
               computadora: sin esto, la última tarjeta queda debajo de la isla. */}
           <div className="p-6 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-28 max-w-6xl mx-auto w-full">
             <CeremoniaCinturon />
+            <React.Suspense fallback={<CargandoPantalla />}>
             {currentPage === 'dashboard' && <Dashboard setCurrentPage={setCurrentPage} userId={supabaseProfile?.id}
                 perfil={supabaseProfile ?? undefined} />}
             {currentPage === 'roadmap' && <Roadmap userId={supabaseProfile?.id} perfil={supabaseProfile ?? undefined} onNavigate={setCurrentPage} onProfileFieldUpdate={(fields) => setSupabaseProfile(prev => prev ? { ...prev, ...fields } as typeof prev : prev)} />}
@@ -846,6 +884,7 @@ export default function App() {
                 setCurrentPage={setCurrentPage}
               />
             )}
+            </React.Suspense>
           </div>
         </main>
       </div>
