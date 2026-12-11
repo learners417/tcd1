@@ -90,6 +90,8 @@ function diasDesde(iso: string, hoy: Date): number {
 
 export interface Aviso {
   id: string;
+  /** La persona, para abrir su ficha. */
+  personaId: string;
   nombre: string;
   /** Qué tiene que hacer el equipo, dicho en una línea. */
   que: string;
@@ -124,7 +126,7 @@ export function avisosDe(p: PerfilColeccion, hoy: Date = new Date()): Aviso[] {
     const d = diasHasta(p.acceso_hasta, hoy);
     if (d <= 3) {
       out.push({
-        id: `${p.id}-vence`, nombre, tipo: 'vence', urgencia: d <= 0 ? 0 : 1,
+        id: `${p.id}-vence`, personaId: p.id, nombre, tipo: 'vence', urgencia: d <= 0 ? 0 : 1,
         que: d <= 0
           ? 'Se le cerró el acceso. Si no pasó a Tu Sistema, ofrecérselo.'
           : `Le quedan ${d} ${d === 1 ? 'día' : 'días'} de acceso: es el momento de Tu Sistema.`,
@@ -136,7 +138,7 @@ export function avisosDe(p: PerfilColeccion, hoy: Date = new Date()): Aviso[] {
     const toca = [...REVISIONES_DE_LA_BASE].reverse().find((r) => dia >= r.dia);
     if (toca && dia - toca.dia <= 10) {
       out.push({
-        id: `${p.id}-rev${toca.n}`, nombre, tipo: 'revision', urgencia: 2,
+        id: `${p.id}-rev${toca.n}`, personaId: p.id, nombre, tipo: 'revision', urgencia: 2,
         que: `Revisión ${toca.n} de 3 (${toca.que.toLowerCase()}): se pide desde el día ${toca.dia}, va por el ${dia}.`,
       });
     }
@@ -144,7 +146,7 @@ export function avisosDe(p: PerfilColeccion, hoy: Date = new Date()): Aviso[] {
 
   if ((esc === 'sistema' || esc === 'base') && dia !== null && dia >= DIA_AVISO_SUBCUENTA && dia <= 35) {
     out.push({
-      id: `${p.id}-ghl`, nombre, tipo: 'subcuenta', urgencia: 3,
+      id: `${p.id}-ghl`, personaId: p.id, nombre, tipo: 'subcuenta', urgencia: 3,
       que: `Día ${dia}: su mes de subcuenta GHL sin costo termina cerca del 30. Confirmar que sabe que desde el mes 2 se paga.`,
     });
   }
@@ -153,7 +155,7 @@ export function avisosDe(p: PerfilColeccion, hoy: Date = new Date()): Aviso[] {
     const sin = diasDesde(p.ultimo_ingreso, hoy);
     if (sin >= DIAS_QUIETO) {
       out.push({
-        id: `${p.id}-quieto`, nombre, tipo: 'quieto', urgencia: 4,
+        id: `${p.id}-quieto`, personaId: p.id, nombre, tipo: 'quieto', urgencia: 4,
         que: `No abre la app hace ${sin} días.`,
       });
     }
