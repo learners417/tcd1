@@ -55,6 +55,11 @@ export default defineConfig(({mode}) => {
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+          // Las letras se bajan en cirílico, griego y vietnamita aunque la app
+          // está en castellano: el navegador nunca las pide, pero el service
+          // worker las guardaba todas al instalarse (20 archivos de más).
+          // El Admin lo abre solo TCD: no se guarda en el teléfono de cada cliente.
+          globIgnores: ['**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2', '**/assets/Admin-*.js'],
           // Páginas sueltas que NO son la app: sin esto, quien ya tiene la app
           // instalada pide /privacidad.html y el service worker le contesta
           // con la app. Google Play revisa estas dos URLs y la de assetlinks.

@@ -2206,7 +2206,7 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
                       { value: 'CHURNED', label: 'Inactivos' },
                       { value: 'COMPLETED', label: 'Completados' },
                     ]}
-                    className="w-48 shrink-0"
+                    className="w-52 shrink-0"
                   />
                 </div>
                 <button
