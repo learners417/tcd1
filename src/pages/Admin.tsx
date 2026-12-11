@@ -21,6 +21,9 @@ import SalaDeMando from '../components/admin/SalaDeMando';
 import TableroEmbudo from '../components/admin/TableroEmbudo';
 import MisNegocios from '../components/admin/MisNegocios';
 import LaColeccion from '../components/admin/LaColeccion';
+import LoNuevo from '../components/admin/LoNuevo';
+import MasDelAdmin from '../components/admin/MasDelAdmin';
+import { ESCALONES, escalonDe } from '../lib/laColeccion';
 import TableroClientes from '../components/admin/TableroClientes';
 import { rolDe, ROLES } from '../lib/roles';
 import MiRol from '../components/admin/MiRol';
@@ -46,7 +49,6 @@ import LoQueLlegoDeFathom from '../components/admin/LoQueLlegoDeFathom';
 import type { TranscripcionRecibida } from '../lib/transcripcionesRecibidas';
 import { TICKETS, type Ticket } from '../lib/cuadroTickets';
 import { cierreDeLaVentana, accesoDelPerfil, estadoDeAcceso, type TipoDeAcceso } from '../lib/ventanaDeAcceso';
-import JornadaPanel from '../components/admin/Jornada';
 import ColaDeEvidencias from '../components/admin/ColaDeEvidencias';
 import { habilitarMigracion } from '../lib/migracionDatos';
 import {
@@ -107,7 +109,7 @@ import { hechasAfuera } from '../lib/hechoAfuera';
 // ─── TIPOS Y CONSTANTES ─────────────────────────────────────────────────────────
 
 type AdminRol = 'owner' | 'manager' | 'staff';
-type MainTab = 'clientes' | 'pipeline' | 'mensajes' | 'metricas' | 'videos' | 'equipo' | 'campanas' | 'creativos' | 'tareas' | 'motor' | 'hoy' | 'supervision' | 'sala' | 'mirol' | 'sesiones' | 'semana' | 'casa' | 'embudo' | 'numeros' | 'negocios' | 'libres';
+type MainTab = 'clientes' | 'pipeline' | 'mensajes' | 'metricas' | 'videos' | 'equipo' | 'campanas' | 'creativos' | 'tareas' | 'motor' | 'hoy' | 'supervision' | 'sala' | 'mirol' | 'sesiones' | 'semana' | 'casa' | 'embudo' | 'numeros' | 'negocios' | 'libres' | 'mas';
 type DetalleTab = 'resumen' | 'diario' | 'evidencias' | 'mentor' | 'sesiones' | 'metricas' | 'mensajes' | 'notas' | 'adn';
 type MensajesChannel = 'comunidad' | 'victorias' | 'consultas' | 'privados';
 
@@ -158,11 +160,12 @@ const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; 
 };
 
 const STATUS_BADGE_COLOR: Record<string, string> = {
-  ACTIVE:     '#22C55E',
-  PAUSED:     '#B0822E',
-  ONBOARDING: 'rgba(255,255,255,0.5)',
-  CHURNED:    '#EF4444',
-  COMPLETED:  '#22C55E',
+  // Tonos oscuros: el verde y el blanco de antes no se leían sobre el papel.
+  ACTIVE:     '#2E6B4F',
+  PAUSED:     '#8A6420',
+  ONBOARDING: '#5C6670',
+  CHURNED:    '#9C3626',
+  COMPLETED:  '#2E6B4F',
 };
 
 const SEMAFORO_CONFIG = {
@@ -247,7 +250,7 @@ export default function Admin({ adminProfile, onSignOut }: AdminProps) {
    */
   const rol = rolDe((adminProfile as any).admin_rol);
   const defRol = ROLES[rol];
-  const VALID_MAIN_TABS: MainTab[] = ['clientes', 'pipeline', 'mensajes', 'metricas', 'videos', 'equipo', 'campanas', 'creativos', 'tareas', 'motor', 'hoy', 'supervision', 'sala', 'mirol', 'sesiones', 'semana', 'casa', 'embudo', 'numeros', 'negocios', 'libres'];
+  const VALID_MAIN_TABS: MainTab[] = ['clientes', 'pipeline', 'mensajes', 'metricas', 'videos', 'equipo', 'campanas', 'creativos', 'tareas', 'motor', 'hoy', 'supervision', 'sala', 'mirol', 'sesiones', 'semana', 'casa', 'embudo', 'numeros', 'negocios', 'libres', 'mas'];
   const [mainTab, setMainTab] = usePersistedState<MainTab>(
     'tcd_admin_main_tab',
     'clientes',
@@ -397,7 +400,7 @@ export default function Admin({ adminProfile, onSignOut }: AdminProps) {
   };
   const [clientSearch, setClientSearch] = useState('');
   // Arranca en ACTIVE: los pausados e inactivos no deben inflar la cuenta.
-  const [filtroStatus, setFiltroStatus] = useState<UserStatus | 'ALL'>('ACTIVE');
+  const [filtroStatus, setFiltroStatus] = useState<UserStatus | 'ALL'>('ALL');
   const [filtroPlan, setFiltroPlan] = useState<string>('ALL');
 
   // Campanas — cliente seleccionado
@@ -1857,7 +1860,9 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
   const filteredClientes = clientes.filter(c => {
     const matchSearch = !clientSearch || c.nombre.toLowerCase().includes(clientSearch.toLowerCase());
     const matchStatus = filtroStatus === 'ALL' || c.status === filtroStatus || (!c.status && filtroStatus === 'ACTIVE');
-    const matchPlan = filtroPlan === 'ALL' || ((c as { plan_comercial?: string }).plan_comercial ?? 'completo') === filtroPlan;
+    const esc = escalonDe(c);
+    const matchPlan = filtroPlan === 'ALL' || esc === filtroPlan
+      || (filtroPlan === 'coleccion' && ['precio', 'sistema', 'base'].includes(esc));
     return matchSearch && matchStatus && matchPlan;
   });
   // La ronda de la mañana de Lupe: rojos primero, después amarillos — dentro de cada grupo, mayor atraso arriba
@@ -1883,48 +1888,57 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
    * llega con las pestañas de arriba. Antes eran diecisiete entradas planas
    * y nadie sabía cuál abrir primero.
    */
+  /** Lo que vive en «Más», agrupado y con una línea de para qué sirve. */
+  const MAS: Array<{ id: MainTab; label: string; para: string; grupo: string }> = [
+    { id: 'supervision', label: 'De un vistazo', grupo: 'Clientes de TCD', para: 'Atrae, convierte y retiene de cada cuenta, con lo cobrado.' },
+    { id: 'pipeline',    label: 'Activación',    grupo: 'Clientes de TCD', para: 'La matriz de 62 pasos para lanzar a un cliente nuevo.' },
+    { id: 'campanas',    label: 'Campañas',      grupo: 'Clientes de TCD', para: 'Las campañas de Meta de cada cliente.' },
+    { id: 'creativos',   label: 'Creativos',     grupo: 'Clientes de TCD', para: 'Anuncios e imágenes de cada cliente.' },
+    { id: 'sesiones',    label: 'Cargar sesión', grupo: 'Clientes de TCD', para: 'Subir la grabación o las notas de una sesión.' },
+    { id: 'motor',       label: 'Motor IA',      grupo: 'Herramientas', para: 'Qué hace la IA por cada cliente y cuánto cuesta.' },
+    { id: 'videos',      label: 'Videos',        grupo: 'Herramientas', para: 'Los videos de la Biblioteca y del Camino.' },
+    { id: 'metricas',    label: 'Métricas',      grupo: 'Herramientas', para: 'Uso de la app, satisfacción y puntajes por pilar.' },
+    { id: 'equipo',      label: 'Equipo',        grupo: 'Equipo', para: 'Quién tiene acceso al Admin y con qué rol.' },
+    { id: 'semana',      label: 'La Semana',     grupo: 'Equipo', para: 'Minutos por función, para cuando haya equipo.' },
+    { id: 'mirol',       label: 'Mi rol',        grupo: 'Equipo', para: 'Qué le toca y qué no a cada rol.' },
+    { id: 'casa',        label: 'La casa',       grupo: 'Equipo', para: 'La capacitación de los primeros 3 días de alguien nuevo.' },
+  ];
+
   const sidebarItems: { id: MainTab; label: string; icon: React.ElementType; ownerOnly?: boolean }[] = [
-    { id: 'hoy',      label: 'Hoy',        icon: Sunrise },
-    { id: 'semana',   label: 'La Semana',  icon: CalendarDays },
-    { id: 'clientes', label: 'Clientes',   icon: Users },
-    { id: 'negocios', label: 'El Negocio', icon: Compass, ownerOnly: true },
+    { id: 'hoy',      label: 'Bandeja',  icon: Sunrise },
+    { id: 'clientes', label: 'Personas', icon: Users },
+    { id: 'negocios', label: 'Negocio',  icon: Compass, ownerOnly: true },
+    { id: 'mas',      label: 'Más',      icon: LayoutGrid },
   ];
 
   /**
    * Lo que vive adentro de cada momento. Se dibuja como pestañas arriba del
    * contenido, no como entradas del menú lateral.
    */
+  /*
+   * 11 dic 2026 (TCD: «es un caos, no me permite operar»). Eran 21 pantallas
+   * y cinco mostraban a los mismos clientes. Quedan cuatro lugares:
+   *   Bandeja  — lo que pide una mano hoy, y los mensajes y tareas.
+   *   Personas — buscar, dar de alta y abrir la ficha de cualquiera.
+   *   Negocio  — carpetas, la Colección y los números.
+   *   Más      — todo lo demás, con una línea que dice para qué sirve.
+   */
   const DENTRO_DE: Partial<Record<MainTab, { id: MainTab; label: string; ownerOnly?: boolean }[]>> = {
     hoy: [
-      { id: 'hoy',      label: 'Mi día' },
-      { id: 'tareas',   label: 'Tareas' },
+      { id: 'hoy',      label: 'Bandeja' },
       { id: 'mensajes', label: 'Mensajes' },
-      { id: 'mirol',    label: 'Mi rol' },
-      { id: 'casa',     label: 'La casa' },
+      { id: 'tareas',   label: 'Tareas' },
     ],
-    clientes: [
-      { id: 'clientes',    label: 'Todos' },
-      { id: 'numeros',     label: 'Sus números' },
-      // «De un vistazo» ahora incluye el detalle de cada cliente: se toca una
-      // fila y se abre su cadena ahí mismo. La Mesa de plata salió del menú
-      // porque mostraba lo mismo en otra tab.
-      { id: 'supervision', label: 'De un vistazo' },
-      { id: 'pipeline',    label: 'Activación' },
-      { id: 'campanas',    label: 'Campañas' },
-      { id: 'creativos',   label: 'Creativos' },
-      { id: 'sesiones',    label: 'Cargar sesión' },
-    ],
-    /* 11 dic 2026: El Negocio abre en «Mis negocios», las mismas carpetas
-       que «Mis pizarras», y suma la Colección Libres por dentro. */
     negocios: [
       { id: 'negocios', label: 'Mis negocios' },
       { id: 'libres',   label: 'Colección Libres' },
+      { id: 'numeros',  label: 'Números de clientes' },
       { id: 'sala',     label: 'Mi motor' },
       { id: 'embudo',   label: 'Embudo', ownerOnly: true },
-      { id: 'motor',    label: 'Motor IA' },
-      { id: 'equipo',   label: 'Equipo' },
-      { id: 'metricas', label: 'Métricas' },
-      { id: 'videos',   label: 'Videos' },
+    ],
+    mas: [
+      { id: 'mas', label: 'Más' },
+      ...MAS.map((m) => ({ id: m.id as MainTab, label: m.label, ownerOnly: TABS_SOLO_DUENO.includes(m.id as MainTab) })),
     ],
   };
 
@@ -2070,7 +2084,13 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
               que es donde se busca con qué seguir. */}
           {/* Lo que vive adentro del momento. Nada quedó inalcanzable: lo que
               antes era una entrada del menú ahora es una pestaña de acá. */}
-          {pestanasDelMomento.length > 1 && (
+          {momentoActual === 'mas' && mainTab !== 'mas' && (
+            <button onClick={() => setMainTab('mas')}
+              className="mb-5 inline-flex w-auto self-start rounded-lg px-3 py-1.5 text-sm font-semibold border border-cream/15 text-cream/70 hover:text-cream min-h-[44px]">
+              ← Más · {MAS.find((m) => m.id === mainTab)?.label}
+            </button>
+          )}
+          {momentoActual !== 'mas' && pestanasDelMomento.length > 1 && (
             <div className="flex gap-2 flex-wrap mb-5">
               {pestanasDelMomento.map((h) => (
                 <button key={h.id} onClick={() => setMainTab(h.id)}
@@ -2142,37 +2162,8 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
                 onCambio={setPausas}
               />
               ) : null}
-              {/* La pantalla con la que se abre la mañana: a quién escribir hoy. */}
-              <SemaforoClientes
-                filas={semaforoDe(clientes.map((c) => ({
-                  id: c.id,
-                  nombre: c.nombre ?? 'Sin nombre',
-                  fecha_inicio: c.fecha_inicio,
-                  acceso_tipo: c.acceso_tipo,
-                  acceso_cuotas: c.acceso_cuotas,
-                  acceso_dias_devueltos: c.acceso_dias_devueltos,
-                  completadas: c.completadas,
-                  ultimoIngreso: c.ultimo_ingreso,
-                  numeros: numerosPorCliente[c.id],
-                  sesiones: sesionesPorCliente[c.id],
-                  servicio: (c as { servicio_contratado?: string | null }).servicio_contratado,
-                })))}
-                onAbrir={(id) => {
-                  const c = clientes.find((x) => x.id === id);
-                  if (c) setSelectedCliente(c);
-                }}
-              />
 
               {/* Cerrar el soporte unos días: fiestas, mudanzas, lo que haga falta. */}
-              {sinSoporteHoy(pausas) ? null : (
-              <SinSoportePanel
-                pausas={pausas}
-                vigente={sinSoporteHoy(pausas)}
-                cuantos={clientes.length}
-                quien={(adminProfile as { nombre?: string } | null)?.nombre ?? 'el equipo'}
-                onCambio={setPausas}
-              />
-              )}
 
               {/* Header row */}
               <div className="flex items-center justify-between gap-4">
@@ -2196,12 +2187,9 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
                     value={filtroPlan}
                     onChange={(val) => setFiltroPlan(val)}
                     options={[
-                      { value: 'ALL', label: 'Todos los planes' },
-                      { value: 'blanco', label: '⚪ Tu nuevo precio' },
-                      { value: 'amarillo', label: '🟡 Tu Base' },
-                      { value: 'verde', label: '🟢 Tu Sistema' },
-                      { value: 'negro', label: '⬛ Completo' },
-                      { value: 'completo', label: 'Clásicos' },
+                      { value: 'ALL', label: 'Todos los negocios' },
+                      { value: 'coleccion', label: 'Colección Libres' },
+                      ...ESCALONES.map((e) => ({ value: e.id, label: `${e.nombre} · ${e.precio}` })),
                     ]}
                     /* `w-52`, no `w-44`: «Todos los planes» pedía 143 px y la caja
                        daba 126. Medido, no estimado. */
@@ -2249,11 +2237,11 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
                   <table className="w-full min-w-[700px]">
                     <thead>
                       <tr className="border-b border-gold/10">
-                        {['Nombre', 'Email', 'Plan', 'Inicio', 'Días', 'Cinturón', 'Pacientes', 'Pilar', 'Estado', 'Progreso'].map(h => (
+                        {['Nombre', 'Compró', 'Inicio', 'Día', 'Último ingreso', 'Estado', 'Progreso'].map(h => (
                           <th key={h} className="text-left px-4 py-3 text-sm font-bold uppercase tracking-widest text-cream/55">{h}</th>
                         ))}
                         {adminRol === 'owner' && (
-                          <th className="text-right px-4 py-3 text-sm font-bold uppercase tracking-widest text-cream/55">Acciones</th>
+                          <th className="px-4 py-3"><span className="sr-only">Acciones</span></th>
                         )}
                       </tr>
                     </thead>
@@ -2262,9 +2250,6 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
                         const pct = c.tareas_total > 0
                           ? Math.round((c.tareas_completadas / c.tareas_total) * 100)
                           : (c.progreso_porcentaje ?? 0);
-                        const pilar = (c as any).pilar_actual
-                          ? `P${(c as any).pilar_actual}`
-                          : derivePilarFromProgress(c.tareas_completadas);
                         const st = c.status ?? 'ACTIVE';
                         const stCfg = STATUS_CONFIG[st];
                         return (
@@ -2278,34 +2263,31 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
                                 <div className="w-8 h-8 rounded-full bg-gold/10 border border-gold/12 flex items-center justify-center text-sm font-bold text-cream shrink-0">
                                   {c.nombre.charAt(0).toUpperCase()}
                                 </div>
-                                <span className="text-sm font-medium text-cream group-hover:text-gold transition-colors truncate max-w-[140px]">{c.nombre}</span>
+                                <span className="min-w-0">
+                                  <span className="block text-sm font-medium text-cream group-hover:text-gold transition-colors truncate max-w-[220px]">{c.nombre}</span>
+                                  <span className="block text-sm text-cream/55 truncate max-w-[220px]">{c.email}</span>
+                                </span>
                               </div>
                             </td>
-                            <td className="px-4 py-3 text-sm text-cream/65 truncate max-w-[160px]">{c.email}</td>
                             <td className="px-4 py-3">
-                              <span className="text-sm font-bold px-2 py-0.5 rounded bg-gold/10 text-gold border border-gold/20">{c.plan}</span>
+                              <span className="text-sm font-semibold px-2 py-0.5 rounded bg-gold/10 text-gold border border-gold/20 whitespace-nowrap">
+                                {ESCALONES.find((e) => e.id === escalonDe(c))?.nombre ?? c.plan}
+                              </span>
                             </td>
-                            <td className="px-4 py-3 text-sm text-cream/65">{c.fecha_inicio}</td>
-                            <td className="px-4 py-3 text-sm text-cream/75 font-medium">Día {c.dia_programa}{c.dias_atraso > 0 && <span className={`${c.dias_atraso > 3 ? 'text-danger' : 'text-gold'} ml-1.5 text-sm`} title={`${c.dias_atraso} días hábiles de atraso`}>⚠ {c.dias_atraso}d atraso</span>}
-                    {(() => { const p = (c as { plan_comercial?: string }).plan_comercial; if (!p || p === 'completo') return null;
-                      const map: Record<string, [string, string]> = { blanco: ['⚪ Blanca', 'rgba(242,239,233,0.5)'], amarillo: ['🟡 Base', '#F4D06F'], verde: ['🟢 Sistema', '#3D9B63'], negro: ['⬛ Completo', '#F2EFE9'] };
-                      const [l, col] = map[p] ?? [p, '#F2EFE9'];
-                      return <span className="ml-2 text-sm font-semibold px-2 py-0.5 rounded-full border" style={{ color: col, borderColor: 'rgba(242,239,233,0.15)' }}>{l}</span>; })()}
-                    {(c as { plan_comercial?: string }).plan_comercial === 'blanco' && (
-                      <span className={`ml-1.5 text-sm font-semibold px-2 py-0.5 rounded-full border ${c.quema_hecha ? 'text-gold border-gold/40 bg-gold/10' : 'text-cream/45 border-[rgba(242,239,233,0.1)]'}`} title={c.quema_hecha ? 'LA QUEMA completada — lead calificado' : 'Aún sin LA QUEMA'}>
-                        {c.quema_hecha ? '🔥 QUEMA' : '· sin QUEMA'}
-                      </span>
-                    )}</td>
-                            <td className="px-4 py-3 text-sm" title={`Cinturón ${c.cinturon.nombre}`}>{c.cinturon.emoji} <span className="text-cream/65">{c.cinturon.nombre}</span></td>
-                            <td className="px-4 py-3 text-sm text-cream/75">{c.ventas_count}/10</td>
-                            <td className="px-4 py-3 text-sm text-gold font-medium">{pilar}</td>
+                            <td className="px-4 py-3 text-sm text-cream/65 whitespace-nowrap">{c.fecha_inicio ? new Date(c.fecha_inicio + 'T12:00:00').toLocaleDateString('es', { day: 'numeric', month: 'short' }) : '—'}</td>
+                            <td className="px-4 py-3 text-sm text-cream/75 font-medium whitespace-nowrap">Día {c.dia_programa}{c.dias_atraso > 0 && <span className={`${c.dias_atraso > 3 ? 'text-danger' : 'text-gold'} block text-sm font-normal`} title={`${c.dias_atraso} días hábiles de atraso`}>{c.dias_atraso} de atraso</span>}
+</td>
+                            <td className="px-4 py-3 text-sm text-cream/65 whitespace-nowrap">
+                              {c.ultimo_ingreso
+                                ? new Date(c.ultimo_ingreso).toLocaleDateString('es', { day: 'numeric', month: 'short' })
+                                : 'nunca'}
+                            </td>
                             <td className="px-4 py-3">
                               <span
-                                className="text-sm font-bold px-2 py-1 rounded-md uppercase tracking-wider"
+                                className="text-sm font-semibold px-2 py-0.5 rounded-md border whitespace-nowrap"
                                 style={{
-                                  color: STATUS_BADGE_COLOR[st] ?? '#F2EFE9',
-                                  backgroundColor: `${STATUS_BADGE_COLOR[st] ?? '#F2EFE9'}15`,
-                                  border: `1px solid ${STATUS_BADGE_COLOR[st] ?? '#F2EFE9'}30`,
+                                  color: STATUS_BADGE_COLOR[st] ?? '#5C6670',
+                                  borderColor: `${STATUS_BADGE_COLOR[st] ?? '#5C6670'}55`,
                                 }}
                               >
                                 {stCfg?.label ?? st}
@@ -4248,16 +4230,36 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
               ═══════════════════════════════════════════════════════════════ */}
 
           {mainTab === 'hoy' && (
-            <JornadaPanel
-              personaId={(adminProfile as { id?: string }).id ?? ''}
-              rol={rol}
-              items={cola}
-              sesiones={misSesionesDeLaSemana}
-              enInstalacion={clientes.filter((c) =>
-                ((c as { etapa_actual?: number | null }).etapa_actual ?? 0) < 5).length}
-              jornadasDelEquipo={jornadasEquipo.filter(
-                (j) => j.personaId !== (adminProfile as { id?: string }).id)}
-            >
+            <div className="max-w-4xl mx-auto">
+            {/* 11 dic 2026: antes la Bandeja no mostraba nada hasta «empezar el
+                día» eligiendo cuentas, una ronda pensada para un equipo. Ahora
+                abre con lo que pide una mano. */}
+            <LoNuevo perfiles={clientes} onAbrir={(id) => {
+              const c = clientes.find((x) => x.id === id);
+              if (c) { setSelectedCliente(c); setDetalleTab('resumen'); }
+              setMainTab('clientes');
+            }} />
+            {/* La pantalla con la que se abre la mañana: a quién escribir hoy. */}
+              <SemaforoClientes
+                filas={semaforoDe(clientes.map((c) => ({
+                  id: c.id,
+                  nombre: c.nombre ?? 'Sin nombre',
+                  fecha_inicio: c.fecha_inicio,
+                  acceso_tipo: c.acceso_tipo,
+                  acceso_cuotas: c.acceso_cuotas,
+                  acceso_dias_devueltos: c.acceso_dias_devueltos,
+                  completadas: c.completadas,
+                  ultimoIngreso: c.ultimo_ingreso,
+                  numeros: numerosPorCliente[c.id],
+                  sesiones: sesionesPorCliente[c.id],
+                  servicio: (c as { servicio_contratado?: string | null }).servicio_contratado,
+                })))}
+                onAbrir={(id) => {
+                  const c = clientes.find((x) => x.id === id);
+                  if (c) { setSelectedCliente(c); setDetalleTab('resumen'); }
+                  setMainTab('clientes');
+                }}
+              />
             {/* LO QUE LA APP YA HIZO, antes de pedirle nada a nadie.
                 Aparece solo cuando hizo algo: un cartel que dice «0 y 0»
                 todos los días se deja de leer, y entonces tampoco se lee el
@@ -4354,7 +4356,7 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
 
                 Agregué la nueva y no saqué la vieja — que es exactamente el
                 error que esta app existe para evitar. */}
-            </JornadaPanel>
+            </div>
           )}
 
           {mainTab === 'supervision' && (
@@ -4466,6 +4468,25 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
           )}
 
           {mainTab === 'embudo' && (adminRol === 'owner' || !adminRol) && <TableroEmbudo />}
+
+          {mainTab === 'mas' && (
+            <MasDelAdmin
+              entradas={MAS.filter((m) => !TABS_SOLO_DUENO.includes(m.id) || adminRol === 'owner' || !adminRol)}
+              ir={(id) => setMainTab(id as MainTab)} />
+          )}
+          {/* Cerrar el soporte unos días vivía arriba de la lista de
+              clientes, todos los días, aunque se usa dos veces al año. */}
+          {mainTab === 'mas' && !sinSoporteHoy(pausas) && (
+            <div className="max-w-3xl mx-auto mt-5">
+              <SinSoportePanel
+                pausas={pausas}
+                vigente={sinSoporteHoy(pausas)}
+                cuantos={clientes.length}
+                quien={(adminProfile as { nombre?: string } | null)?.nombre ?? 'el equipo'}
+                onCambio={setPausas}
+              />
+            </div>
+          )}
 
           {mainTab === 'negocios' && (adminRol === 'owner' || !adminRol) && (
             <MisNegocios perfiles={clientes} irA={(t) => setMainTab(t)} />
