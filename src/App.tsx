@@ -29,6 +29,7 @@ import Campanas from './pages/Campanas';
 import { cinturonDesdeProgreso } from './lib/cinturones';
 import { accesoVencido, PILAR_MAX, waLink, planActualPermite, diasRestantes } from './lib/planes';
 import { laOferta, laOfertaTrasElAcceso, ofertaReservada } from './lib/laOfertaQueSigue';
+import { sePuedeVender } from './lib/tiendaPlay';
 import { TICKETS } from './lib/cuadroTickets';
 import CreadorContenido from './pages/CreadorContenido';
 import WelcomeWizard from './components/WelcomeWizard';
@@ -156,9 +157,11 @@ function SemanaCompleta({ nombre, planReservado }: { nombre?: string; planReserv
         <p className="text-sm text-cream/75 mb-5 leading-relaxed">
           {quemas ? 'Tu QUEMA está hecha — eso no se deshace. ' : ''}Tu ADN, tu diario y tu avance quedan guardados, esperándote.
         </p>
-        {reservado && (
+        {/* En la app de Play no se vende (ver lib/tiendaPlay.ts). */}
+        {reservado && sePuedeVender() && (
           <p className="text-sm text-cream/80 mb-5">Tu lugar sigue reservado: <span className="text-goldhi font-semibold">{oferta.nombre}</span> · {oferta.precio}</p>
         )}
+        {sePuedeVender() && (<>
         <div className="text-left mb-5 rounded-xl border border-[var(--line, rgba(142,104,36,0.18))] bg-black/20 px-3.5 py-3">
           <p className="text-sm font-bold text-cream">{oferta.nombre} · <span className="text-goldhi">{oferta.precio}</span></p>
           <p className="text-sm text-cream/60 mt-1 leading-relaxed">{oferta.abre}</p>
@@ -168,6 +171,7 @@ function SemanaCompleta({ nombre, planReservado }: { nombre?: string; planReserv
            className="block btn-primary text-cream font-bold px-6 py-3.5 rounded-2xl mb-3">
           Retomar mi camino →
         </a>
+        </>)}
         <p className="text-sm text-cream/35">Sigues exactamente donde quedaste — mismo login, todo intacto.{racha > 1 ? ` Tu racha de ${racha} te espera.` : ''}</p>
       </div>
     </div>
@@ -738,7 +742,7 @@ export default function App() {
           entregas={entregasReales}
           userId={supabaseProfile?.id}
           servicio={(supabaseProfile as { servicio_contratado?: string | null } | null)?.servicio_contratado}
-          waLink={waLink('Terminé mi Camino y quiero hablar de lo que sigue')}
+          waLink={sePuedeVender() ? waLink('Terminé mi Camino y quiero hablar de lo que sigue') : undefined}
         />
       );
     }

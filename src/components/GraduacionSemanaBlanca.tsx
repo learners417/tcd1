@@ -8,6 +8,7 @@ import React from 'react';
 import { Lock } from 'lucide-react';
 import { waLink } from '../lib/planes';
 import { laOfertaDeTuSistema } from '../lib/laOfertaQueSigue';
+import { sePuedeVender } from '../lib/tiendaPlay';
 import { PIEZAS_ADN, estadoPieza, planLimitado } from '../lib/adnPiezas';
 import { VOC } from '../lib/vocabulario';
 import { claveDelDia } from '../lib/roadmapSeed';
@@ -104,12 +105,15 @@ export default function GraduacionSemanaBlanca() {
       >
         ¿No subiste tu precio todavía? Repite tus 5 días — tu garantía, sin costo.
       </button>
+      {/* En la app de Play no se vende (ver lib/tiendaPlay.ts). */}
+      {sePuedeVender() && (<>
       <p className="text-[15px] text-cream/65 mt-4 leading-relaxed">{oferta.abre}</p>
       {oferta.aparte && <p className="text-sm text-cream/55 mt-2 leading-relaxed">{oferta.aparte}</p>}
       <a href={oferta.checkout || waLink(oferta.mensaje)} target="_blank" rel="noreferrer"
         className="inline-block mt-3 btn-primary text-cream text-sm font-bold px-5 py-3 rounded-xl">
         {oferta.boton} →
       </a>
+      </>)}
     </div>
   );
 }

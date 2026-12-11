@@ -8,6 +8,7 @@
 import React, { useMemo } from 'react';
 import { cierreDeCuentas, veredictoDeGarantia, loQueLeDimos } from '../lib/cierreDeCuentas';
 import PasesDeRenovacion from './PasesDeRenovacion';
+import { sePuedeVender } from '../lib/tiendaPlay';
 import { fechaEnPalabras } from '../lib/fechas';
 import { VOC } from '../lib/vocabulario';
 import { sesionesDe } from '../lib/sesionesDatos';
@@ -204,7 +205,8 @@ export default function CierreDelCamino({
         pregunta de qué hace con eso. Antes esa conversación dependía de que
         alguien se acordara de escribirle.
       */}
-      <PasesDeRenovacion waLink={waLink} />
+      {/* En la app de Play no se vende (ver lib/tiendaPlay.ts). */}
+      {sePuedeVender() && <PasesDeRenovacion waLink={waLink} />}
     </div>
   );
 }

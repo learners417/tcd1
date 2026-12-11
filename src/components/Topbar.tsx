@@ -9,6 +9,7 @@ import { comoSeVeElAviso } from '../lib/avisoVisual';
 import { supabase, isSupabaseReady } from '../lib/supabase';
 import { playNotificationSound } from '../lib/notificationSound';
 import CreditsBadge from './credits/CreditsBadge';
+import { sePuedeVender } from '../lib/tiendaPlay';
 import { CREDITS_ENABLED } from '../lib/featureFlags';
 import { useConexion } from '../lib/conexion';
 import { VOC } from '../lib/vocabulario';
@@ -504,7 +505,7 @@ export default function Topbar({ currentPage, onBack, setCurrentPage, userId, on
           )}
 
           {/* Credits balance · click → modal de compra · oculto via flag mientras el sistema esta apagado */}
-          {CREDITS_ENABLED && <CreditsBadge userId={userId} variant="expanded" />}
+          {CREDITS_ENABLED && sePuedeVender() && <CreditsBadge userId={userId} variant="expanded" />}
 
           <div className="relative">
             <button

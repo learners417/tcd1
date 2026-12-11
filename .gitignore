@@ -14,3 +14,12 @@ __pycache__/
 
 # tablero: copia local con cifras
 .tablero-local/
+
+# Play Store: la llave de firma y lo que arma Bubblewrap NUNCA van al repo
+*.keystore
+*.jks
+android/app/
+android/build/
+android/*.aab
+android/*.apk
+android/signing-key-info.txt
