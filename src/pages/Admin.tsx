@@ -19,6 +19,8 @@ import PanelMotorIA from '../components/admin/PanelMotorIA';
 import Supervision from '../components/admin/Supervision';
 import SalaDeMando from '../components/admin/SalaDeMando';
 import TableroEmbudo from '../components/admin/TableroEmbudo';
+import MisNegocios from '../components/admin/MisNegocios';
+import LaColeccion from '../components/admin/LaColeccion';
 import TableroClientes from '../components/admin/TableroClientes';
 import { rolDe, ROLES } from '../lib/roles';
 import MiRol from '../components/admin/MiRol';
@@ -105,7 +107,7 @@ import { hechasAfuera } from '../lib/hechoAfuera';
 // ─── TIPOS Y CONSTANTES ─────────────────────────────────────────────────────────
 
 type AdminRol = 'owner' | 'manager' | 'staff';
-type MainTab = 'clientes' | 'pipeline' | 'mensajes' | 'metricas' | 'videos' | 'equipo' | 'campanas' | 'creativos' | 'tareas' | 'motor' | 'hoy' | 'supervision' | 'sala' | 'mirol' | 'sesiones' | 'semana' | 'casa' | 'embudo' | 'numeros';
+type MainTab = 'clientes' | 'pipeline' | 'mensajes' | 'metricas' | 'videos' | 'equipo' | 'campanas' | 'creativos' | 'tareas' | 'motor' | 'hoy' | 'supervision' | 'sala' | 'mirol' | 'sesiones' | 'semana' | 'casa' | 'embudo' | 'numeros' | 'negocios' | 'libres';
 type DetalleTab = 'resumen' | 'diario' | 'evidencias' | 'mentor' | 'sesiones' | 'metricas' | 'mensajes' | 'notas' | 'adn';
 type MensajesChannel = 'comunidad' | 'victorias' | 'consultas' | 'privados';
 
@@ -245,7 +247,7 @@ export default function Admin({ adminProfile, onSignOut }: AdminProps) {
    */
   const rol = rolDe((adminProfile as any).admin_rol);
   const defRol = ROLES[rol];
-  const VALID_MAIN_TABS: MainTab[] = ['clientes', 'pipeline', 'mensajes', 'metricas', 'videos', 'equipo', 'campanas', 'creativos', 'tareas', 'motor', 'hoy', 'supervision', 'sala', 'mirol', 'sesiones', 'semana', 'casa', 'embudo', 'numeros'];
+  const VALID_MAIN_TABS: MainTab[] = ['clientes', 'pipeline', 'mensajes', 'metricas', 'videos', 'equipo', 'campanas', 'creativos', 'tareas', 'motor', 'hoy', 'supervision', 'sala', 'mirol', 'sesiones', 'semana', 'casa', 'embudo', 'numeros', 'negocios', 'libres'];
   const [mainTab, setMainTab] = usePersistedState<MainTab>(
     'tcd_admin_main_tab',
     'clientes',
@@ -254,7 +256,7 @@ export default function Admin({ adminProfile, onSignOut }: AdminProps) {
   // Las tabs de dueño no pueden dejar a un manager mirando una pantalla vacía:
   // el título se dibuja igual pero el cuerpo está detrás de una guarda de rol.
   // Pasa cuando la tab quedó guardada de una sesión anterior o llegó por URL.
-  const TABS_SOLO_DUENO: MainTab[] = ['equipo', 'motor', 'sala', 'embudo'];
+  const TABS_SOLO_DUENO: MainTab[] = ['equipo', 'motor', 'sala', 'embudo', 'negocios', 'libres'];
   useEffect(() => {
     if (adminRol !== 'owner' && adminRol && TABS_SOLO_DUENO.includes(mainTab)) {
       setMainTab('clientes');
@@ -1885,7 +1887,7 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
     { id: 'hoy',      label: 'Hoy',        icon: Sunrise },
     { id: 'semana',   label: 'La Semana',  icon: CalendarDays },
     { id: 'clientes', label: 'Clientes',   icon: Users },
-    { id: 'sala',     label: 'El Negocio', icon: Compass, ownerOnly: true },
+    { id: 'negocios', label: 'El Negocio', icon: Compass, ownerOnly: true },
   ];
 
   /**
@@ -1912,7 +1914,11 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
       { id: 'creativos',   label: 'Creativos' },
       { id: 'sesiones',    label: 'Cargar sesión' },
     ],
-    sala: [
+    /* 11 dic 2026: El Negocio abre en «Mis negocios», las mismas carpetas
+       que «Mis pizarras», y suma la Colección Libres por dentro. */
+    negocios: [
+      { id: 'negocios', label: 'Mis negocios' },
+      { id: 'libres',   label: 'Colección Libres' },
       { id: 'sala',     label: 'Mi motor' },
       { id: 'embudo',   label: 'Embudo', ownerOnly: true },
       { id: 'motor',    label: 'Motor IA' },
@@ -4460,6 +4466,14 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
           )}
 
           {mainTab === 'embudo' && (adminRol === 'owner' || !adminRol) && <TableroEmbudo />}
+
+          {mainTab === 'negocios' && (adminRol === 'owner' || !adminRol) && (
+            <MisNegocios perfiles={clientes} irA={(t) => setMainTab(t)} />
+          )}
+
+          {mainTab === 'libres' && (adminRol === 'owner' || !adminRol) && (
+            <LaColeccion perfiles={clientes} />
+          )}
 
           {mainTab === 'numeros' && <TableroClientes puedeEditar={adminRol === 'owner' || !adminRol} />}
 
