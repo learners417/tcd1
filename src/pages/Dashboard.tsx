@@ -28,10 +28,11 @@ import { yaEncendio } from '../lib/montajeCampana';
 import { montajeDe } from '../lib/montajeDatos';
 import TableroDeLaSemana from '../components/TableroDeLaSemana';
 import { trabajoDeHoy } from '../lib/tablero';
-import TarjetaDeHoy from '../components/camino/TarjetaDeHoy';
+import ListaDeHoy from '../components/camino/ListaDeHoy';
+import { SI_SE_CORTA } from '../lib/elJuegoDelSur';
+import { DIAS_PARA_EL_REENGANCHE } from '../components/SiTeCaiste';
 import RevisionDeLaBase from '../components/RevisionDeLaBase';
 import SinSoporteEstosDias from '../components/SinSoporteEstosDias';
-import SiTeCaiste from '../components/SiTeCaiste';
 import MiLago from '../components/MiLago';
 import LaComunidadEnHoy from '../components/LaComunidadEnHoy';
 import { soporteCerrado } from '../lib/ventanaSinSoporte';
@@ -495,27 +496,6 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
                 </h1>
               </section>
             )}
-            {/*
-              EL RITMO SE LEE, NO SE SEÑALA.
-
-              Va en la tinta y el color queda en la línea de 1px de su
-              izquierda, que es donde el estado puede decirse sin gritar: oro
-              cuando hay algo que recuperar, verde cuando está al día.
-            */}
-            <p data-ritmo={ritmo.tono}
-               className="text-[17px] leading-snug text-cream/85 border-l-2 pl-3"
-               style={{ borderColor: ritmo.tono === 'al_dia' ? 'var(--tilde, #3D6A4A)' : 'var(--oro, #B0822E)' }}>
-              {ritmo.texto}{ritmo.tono === 'al_dia' ? ' ✓' : ''}
-            </p>
-            {/* ── SI SE CAYÓ, LA REGLA ──
-                El ritmo dice qué paso toca; esto dice qué se hace con el
-                atraso, que es el momento en que una persona abandona. El atraso
-                se calcula con la misma función, no con una cuenta propia. */}
-            <SiTeCaiste
-              diaDelPaso={diaPaso}
-              atrasoHabil={diasHabilesDeAtraso(fechaInicio, diaPaso, diaProg)}
-              onAbrirCamino={() => setCurrentPage('roadmap')}
-            />
           </>
         );
       })()}
@@ -532,19 +512,32 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
 
       {/* ── La única acción importante de la pantalla (10-DISENO regla 1) ── */}
       {!enAntesala && data.tareasHoy[0] && !seGraduoDeLosCincoDias() && (
-        <TarjetaDeHoy
+        <ListaDeHoy
           hoy={{
             codigo: data.tareasHoy[0].codigo,
             titulo: data.tareasHoy[0].titulo,
             descripcion: data.tareasHoy[0].descripcion,
             tiempo: data.tareasHoy[0].tiempo_estimado,
             salesCon: data.tareasHoy[0].evidencia_requerida?.nombre ?? null,
-            /* El paso de diez minutos y su día: la tarjeta los necesita para
-               mostrarlo y para guardar la marca con la que cuenta la racha. */
             pasoAfuera: data.tareasHoy[0].paso_afuera ?? null,
             dia: data.tareasHoy[0].dia_asignado ?? null,
           }}
+          ritmo={(() => {
+            let fi = (perfil as { fecha_inicio?: string } | undefined)?.fecha_inicio;
+            if (!fi) { try { fi = JSON.parse(localStorage.getItem('tcd_profile') ?? '{}')?.fecha_inicio; } catch { /* noop */ } }
+            const dp = diaDelPrograma(fi) ?? 1;
+            const dpaso = data.tareasHoy[0].dia_asignado ?? null;
+            return mensajeDeRitmo(dp, dpaso, diasHabilesDeAtraso(fi, dpaso, dp)).texto;
+          })()}
+          reenganche={(() => {
+            let fi = (perfil as { fecha_inicio?: string } | undefined)?.fecha_inicio;
+            if (!fi) { try { fi = JSON.parse(localStorage.getItem('tcd_profile') ?? '{}')?.fecha_inicio; } catch { /* noop */ } }
+            const dp = diaDelPrograma(fi) ?? 1;
+            const dpaso = data.tareasHoy[0].dia_asignado ?? null;
+            return dpaso !== null && diasHabilesDeAtraso(fi, dpaso, dp) >= DIAS_PARA_EL_REENGANCHE ? SI_SE_CORTA : null;
+          })()}
           esFinde={[0, 6].includes(new Date().getDay())}
+          onAbrirDiario={new Date().getDay() === 0 && diarioAbierto ? () => setCurrentPage('diario') : null}
           onEmpezar={() => { try { localStorage.setItem('tcd_abrir_pilar', String(data.tareasHoy[0].pilarNumero ?? '')); } catch { /* noop */ } setCurrentPage('roadmap'); }}
         />
       )}
@@ -738,16 +731,6 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
                     } catch { /* noop */ }
                   }} />
                 )}
-              </div>
-            );
-          }
-          // ─── DOMINGO: el día del Fundador ───
-          if (dow === 0) {
-            return (
-              <div className="card-panel p-6 border border-gold/25 bg-gold/[0.05]">
-                <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold mb-2">Domingo · El día del Fundador</p>
-                <p className="text-sm text-cream/80 mb-4">Quince minutos para ti: tu Diario, tu semana, tu intención. La transformación también se registra.</p>
-                {diarioAbierto && (<button onClick={() => setCurrentPage('diario')} className="btn-primary text-sm font-bold px-5 py-2.5 rounded-xl">Abrir mi Diario →</button>)}
               </div>
             );
           }
