@@ -11,6 +11,7 @@ import { supabase } from './supabase';
 import { PREGUNTAS, leerPerfil, pistaDeEneagrama, numerosDelObjetivo } from './perfilDecisiones';
 import { tipo } from './eneagrama';
 import { getOrigen } from './origen';
+import { cabecerasConToken } from './tokenSesion';
 
 const leerJSON = <T,>(k: string, vacio: T): T => {
   try { return JSON.parse(localStorage.getItem(k) ?? '') as T; } catch { return vacio; }
@@ -72,6 +73,8 @@ export async function guardarInforme(userId: string, p: { nombre?: string; email
     const { datos, informe } = armarInforme(p);
     const { error } = await supabase.from('informes_identidad').upsert({ user_id: userId, datos, informe, updated_at: new Date().toISOString() });
     if (error) { console.error('[informe] no se guardó:', error); return false; }
+    // El correo sale por GHL; si no está configurado o falla, el informe ya quedó guardado.
+    void cabecerasConToken().then((h) => fetch('/api/informe-identidad', { method: 'POST', headers: h })).catch(() => {});
     return true;
   } catch (e) { console.error('[informe] no se guardó:', e); return false; }
 }
