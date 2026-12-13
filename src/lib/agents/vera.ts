@@ -53,12 +53,7 @@ MODO 1 · GUIADO (Nivel 1-2) · 5 escenarios:
   E4 · Estructura Low-Mid-High coherente
   E5 · Cuándo subir · bajar · no tocar
 
-MODO 2 · PRÁCTICA LIBRE (Nivel 2-3):
-  Sanadora trae oferta. Tú:
-  1. ¿Qué resuelve · en cuánto · para quién?
-  2. ¿Qué incluye · componentes?
-  3. ¿Cuánto cobras hoy?
-  4. Identificas 3 mejoras · sanadora elige cuál trabajar
+MODO 2 · (ELIMINADO) No hay práctica libre: solo el módulo que toca hoy.
 
 MODO 3 · REVISAR LANDING:
   Visión · lees promesa · componentes · precio · llamada a la acción · garantía.

@@ -15,6 +15,12 @@
  */
 import { TOPE_AGENTE_SEMANAL, usosSemana, consumirUso } from '../lib/planes';
 import RetratoEntrenador from '../components/RetratoEntrenador';
+import {
+  bloqueDelMomento,
+  bloquearEntrenador,
+  leerMarcaDeBloqueo,
+  pausadoHasta,
+} from '../lib/agents/momento';
 import React, { useState, useCallback, useEffect, useRef, useMemo } from 'react';
 import {
   Loader2,
@@ -360,6 +366,23 @@ export default function Agentes({ userId, perfil, setCurrentPage }: AgentesProps
       const tieneAdjuntos = attachments.length > 0;
       if ((!texto.trim() && !tieneAdjuntos) || !agenteActivo || cargando) return;
 
+      // ─── Pausado 24 h: el entrenador cortó porque insistió en salirse de su momento ───
+      {
+        const hasta = pausadoHasta(userId, agenteActivo.id);
+        if (hasta) {
+          const hora = new Date(hasta).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+          setMensajes((prev) => [
+            ...prev,
+            { rol: 'usuario', contenido: texto },
+            {
+              rol: 'agente',
+              contenido: `Hoy cerramos acá. Retomamos mañana a partir de las ${hora}, con la práctica que te toca.`,
+            },
+          ]);
+          return;
+        }
+      }
+
       // ─── La escasez que enseña: cada entrenador, 5 consultas por semana ───
       {
         const claveUso = 'agente_' + agenteActivo.id;
@@ -423,6 +446,8 @@ export default function Agentes({ userId, perfil, setCurrentPage }: AgentesProps
             // uno tenía su lista escrita a mano, desparejas, y Diego no tenía
             // ninguna: contestaba de todo sin decir que no era lo suyo.
             bloqueDeDerivacion(entrenadorDe(agenteActivo.id)),
+            // Dónde está la persona hoy, y el carril del que no se sale.
+            bloqueDelMomento(perfil ?? {}, completadas, agenteActivo.titulo.split(' ·')[0]),
             // Y si viene con un diagnóstico, abre sabiendo. El que no sabe qué
             // preguntar es justamente el que más ayuda necesita.
             // El briefing entra cuando el cliente llega desde su tablero con
@@ -431,7 +456,9 @@ export default function Agentes({ userId, perfil, setCurrentPage }: AgentesProps
           ].filter(Boolean).join('\n\n'),
         });
 
-        const respuestaTexto = respuesta || 'Sin respuesta del agente.';
+        const leida = leerMarcaDeBloqueo(respuesta || 'Sin respuesta del agente.');
+        const respuestaTexto = leida.texto || 'Hoy cerramos acá. Seguimos mañana.';
+        if (leida.bloquear) bloquearEntrenador(userId, agenteActivo.id);
         const finales: MensajeAgente[] = [
           ...conUsuario,
           { rol: 'agente', contenido: respuestaTexto },
@@ -460,6 +487,8 @@ export default function Agentes({ userId, perfil, setCurrentPage }: AgentesProps
       persistirMensajes,
       obtenerSnapshot,
       aplicarScore,
+      completadas,
+      userId,
     ],
   );
 
