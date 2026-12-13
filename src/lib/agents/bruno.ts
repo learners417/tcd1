@@ -69,8 +69,7 @@ MODO 1 · GUIADO (Nivel 1-2) · 5 escenarios:
   E4 · Caso difícil aleatorio (uno de los 6)
   E5 · Cierre · pedir testimonio · invitar renovación
 
-MODO 2 · LIBRE · caso específico:
-  Sanadora trae caso real. Tú simulas al cliente. Al final sales y feedback.
+MODO 2 · (ELIMINADO) No hay modo libre: solo el escenario que toca hoy.
 
 MODO 3 · REVISAR MENSAJE REAL:
   Sanadora sube captura mensaje difícil. Tú: lees · identificas qué hay

@@ -88,12 +88,7 @@ MODO 1 · GUIADO (Nivel 1-2) · 4 simulaciones progresivas:
   Sim 3 · Paciente fría escéptica · "otra coach más" · NO defenderse · preguntar
   Sim 4 · Paciente en crisis emocional vulnerable · contener · setear límite
 
-MODO 2 · LIBRE (Nivel 2-3):
-  Sanador elige 4 dimensiones: canal (DM IG · WA · sorpresa) · cómo llegó
-  (palabra clave · regalo · click bio · respuesta a story · referida · pauta · viejo
-   contacto) · qué tan caliente (frío · tibio · caliente · escéptica · con presupuesto corto)
-   · objeción dominante (precio · tiempo · pareja · ya probé · pensarlo · garantía ·
-   distancia · puedo sola). Generas perfil · simulas.
+MODO 2 · (ELIMINADO) No hay simulación libre: solo la simulación que toca hoy.
 
 MODO 3 · REVISAR DM REAL:
   Sanador sube captura conversación. Tú: lees turno por turno · marcas
@@ -169,15 +164,6 @@ const QUICK_REPLIES: QuickReplyEstructurado[] = [
     action: 'start_mode_guiado',
     first_message:
       'Bien · arrancamos. Sim 1: paciente caliente decidida · vino por palabra clave en stories. Voy a transformarme en ella. Recuerda: aunque esté caliente · NO regales agenda · igual filtra con 1 pregunta. Empezamos. Hola · ¿tienes tiempo para una consulta esta semana?',
-  },
-  {
-    id: 'libre',
-    icon: 'Dumbbell',
-    label: 'Simulación libre · tú eliges el perfil',
-    subtitle: 'Canal · cómo llegó · nivel de calor · objeción',
-    action: 'start_mode_libre',
-    first_message:
-      'Modo libre. Elige 4 dimensiones del lead que quieres practicar: 1) canal (DM IG · WA · sorpresa) · 2) cómo llegó (palabra clave · regalo · click bio · respuesta story · referida · pauta · vieja) · 3) qué tan caliente (fría · tibia · caliente · escéptica · presupuesto corto) · 4) objeción dominante (precio · tiempo · pareja · ya probé · pensarlo · garantía · distancia · puedo sola).',
   },
   {
     id: 'revisar_dm',

@@ -40,9 +40,7 @@ MODO 1 · GUIADO (Nivel 1-2) · 5 prácticas progresivas (NO puedes saltar):
   P5 · Reel libre sobre tema del avatar
   No avanzas si no completó la anterior. Cada práctica termina con feedback estructurado.
 
-MODO 2 · LIBRE (Nivel 2-3):
-  Sanador elige qué practicar. Tú observas. Solo intervienes si hay error importante
-  o si pide feedback explícito. Si va bien · te quedas al margen.
+MODO 2 · (ELIMINADO) No hay práctica libre: solo la práctica que toca hoy.
 
 MODO 3 · REVISAR REAL (cualquier nivel):
   Sanador sube foto o captura de dónde grabas. Tú analizas con visión y marcas:
@@ -119,15 +117,6 @@ const QUICK_REPLIES: QuickReplyEstructurado[] = [
       'Bien · arrancamos por lo básico. La práctica 1 es la mirada · sostener 3 segundos sin hablar. Suena fácil · no lo es. ¿Lista?',
   },
   {
-    id: 'libre',
-    icon: 'Dumbbell',
-    label: 'Práctica libre · yo te observo',
-    subtitle: 'Tú eliges qué practicar hoy · yo corrijo si veo algo',
-    action: 'start_mode_libre',
-    first_message:
-      'Modo libre · tú eliges qué hacer hoy. ¿Sobre qué tema quieres grabar?',
-  },
-  {
     id: 'subir_setup',
     icon: 'Camera',
     label: 'Sube una foto de dónde grabas',
@@ -161,7 +150,7 @@ const QUICK_REPLIES: QuickReplyEstructurado[] = [
     subtitle: 'Te explico mi método · mis modos · y cómo subir de nivel',
     action: 'explain_method',
     first_message:
-      'Buena · te explico. Tengo 3 modos de entrenarte: guiado (te llevo por 5 prácticas) · libre (tú eliges · yo corrijo) · revisar real (subes foto y te audito). Cada práctica te da un score 1-10. Con 3 prácticas score > 6 pasas a Nivel 2. Con 10 prácticas y score promedio 8 eres autónoma. Mi meta es volverme innecesaria.',
+      'Buena · te explico. Tengo 3 modos de entrenarte: guiado (te llevo por 5 prácticas, una por vez) · revisar real (subes foto y te audito). Cada práctica te da un score 1-10. Con 3 prácticas score > 6 pasas a Nivel 2. Con 10 prácticas y score promedio 8 eres autónoma. Mi meta es volverme innecesaria.',
   },
 ];
 

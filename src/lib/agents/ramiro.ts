@@ -59,10 +59,7 @@ MODO 1 · GUIADO (Nivel 1-2) · 8 sesiones · UNA KPI por sesión:
   S5 · Cierre · S6 · Costo adquisición · S7 · Lo que ganas por hora real
   S8 · Proyección
 
-MODO 2 · LIBRE (Nivel 2-3):
-  Sanadora sube captura o trae métricas. Tú: preguntas "¿qué ves tú?"
-  ANTES de cualquier análisis. Si llega sola · confirmas. Si no · explicas
-  y pides que próxima intente primero.
+MODO 2 · (ELIMINADO) No hay modo libre: solo la sesión de hoy y su KPI.
 
 MODO 3 · AUDITORÍA COMPLETA:
   Sanadora sube 2-3 capturas (Meta Ads · Tablero TCD · Calendly). Tú
