@@ -1,3 +1,4 @@
+import { bloqueDePerfil } from './perfilDecisiones';
 /**
  * coachPrompt.ts — Constructor del System Prompt dinámico del Coach IA
  * Método CLÍNICA v2.0
@@ -187,7 +188,8 @@ ${esNumero ? '- Esta persona está en sus 5 días de EL NÚMERO. Tu alcance comp
 }
 
 export function buildCoachSystemPrompt(ctx: ContextoCoach): string {
-  return buildCoachSystemPromptBase(ctx) + guiaDeLosLibros() + compuertasDeProceso(ctx) + ESTRATEGIA_CUPOS;
+  const perfilBloque = bloqueDePerfil();
+  return buildCoachSystemPromptBase(ctx) + (perfilBloque ? `\n\n${perfilBloque}` : '') + guiaDeLosLibros() + compuertasDeProceso(ctx) + ESTRATEGIA_CUPOS;
 }
 
 function buildCoachSystemPromptBase(ctx: ContextoCoach): string {

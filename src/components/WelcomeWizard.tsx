@@ -11,6 +11,8 @@ import type { Profile } from '../lib/supabase';
 import { toast } from 'sonner';
 import { PAISES } from '../lib/vozLocalizada';
 import CustomSelect from './CustomSelect';
+import PerfilEnDecisiones from './onboarding/PerfilEnDecisiones';
+import { guardarInforme } from '../lib/informeIdentidad';
 
 interface WelcomeWizardProps {
   profile: Profile;
@@ -39,7 +41,7 @@ interface WelcomeWizardProps {
  * final»— y sin su rueda. En un tramo único no hay nada que saltar: las
  * secciones están todas en la misma pantalla.
  */
-type Step = 'password' | 'radiografia' | 'welcome' | 'pacto' | 'guide';
+type Step = 'password' | 'radiografia' | 'perfil' | 'welcome' | 'pacto' | 'guide';
 
 /**
  * Los pasos de antes, para el que está a mitad de camino HOY.
@@ -78,7 +80,7 @@ const ESPECIALIDADES = [
   'Otro',
 ];
 
-const STEPS: Step[] = ['password', 'radiografia', 'welcome', 'pacto', 'guide'];
+const STEPS: Step[] = ['password', 'radiografia', 'perfil', 'welcome', 'pacto', 'guide'];
 
 import PasoSituacion, { SITUACION_VACIA, situacionCompleta, type Situacion } from './onboarding/PasoSituacion';
 import { destinoPorId } from '../lib/destinos';
@@ -403,7 +405,7 @@ export default function WelcomeWizard({ profile, onComplete }: WelcomeWizardProp
     } catch (e) { console.error('[bienvenida] el tramo no se guardó en la base:', e); }
 
     setCerrandoTramo(false);
-    setStep('welcome');
+    setStep('perfil');
   }
 
   /*
@@ -1174,6 +1176,13 @@ export default function WelcomeWizard({ profile, onComplete }: WelcomeWizardProp
           </div>
         )}
 
+        {step === 'perfil' && (
+          <PerfilEnDecisiones onListo={() => {
+            void guardarInforme(profile.id, { nombre: profile.nombre, email: profile.email, especialidad: profile.especialidad });
+            setStep('welcome');
+          }} />
+        )}
+
         {step === 'welcome' && !rutaAbierta && (
           <div className="bg-panel border border-[var(--line, rgba(142,104,36,0.18))] rounded-3xl p-8 shadow-2xl text-center animate-in fade-in slide-in-from-bottom-4 duration-400">
             {/* Era verde macizo de 64×64 con un `shadow-[0_0_30px]` encima: lo
@@ -1386,6 +1395,7 @@ export default function WelcomeWizard({ profile, onComplete }: WelcomeWizardProp
                 try {
                   localStorage.setItem('tcd_pacto', JSON.stringify({ texto: pactoTexto.trim(), firma: pactoFirma.trim(), fecha: new Date().toISOString() }));
                 } catch { /* noop */ }
+                void guardarInforme(profile.id, { nombre: profile.nombre, email: profile.email, especialidad: profile.especialidad });
                 setStep('guide');
               }}
               disabled={pactoTexto.trim().length < 20 || pactoFirma.trim().length < 5}

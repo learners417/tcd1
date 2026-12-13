@@ -12,6 +12,7 @@ import { calcularRachaDesdeFechas } from '../lib/racha';
 import { diaDelPrograma, semanaDelPrograma, diasHabilesDeAtraso } from '../lib/diaPrograma';
 import BarraDelAdmin from '../components/admin/BarraDelAdmin';
 import NotificationBell from '../components/NotificationBell';
+import InformeDeIdentidad from '../components/admin/InformeDeIdentidad';
 import AdminClienteADN from '../components/admin/AdminClienteADN';
 import PreactivacionMatriz from '../components/admin/PreactivacionMatriz';
 import TableroPlata from '../components/admin/TableroPlata';
@@ -3131,13 +3132,14 @@ Tono: profesional, directo, orientado a resultados. Sin emojis. En español.`;
                       )}
 
                       {/* ── ADN ── */}
-                      {detalleTab === 'adn' && (
+                      {detalleTab === 'adn' && (<>
+                        <InformeDeIdentidad clienteId={selectedCliente.id} />
                         <AdminClienteADN
                           clienteId={selectedCliente.id}
                           clienteNombre={selectedCliente.nombre}
                           adminRol={adminRol}
                         />
-                      )}
+                      </>)}
 
                       {/* ── NOTAS INTERNAS ── */}
                       {detalleTab === 'notas' && (

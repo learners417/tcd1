@@ -1,3 +1,4 @@
+import { bloqueDePerfil } from '../lib/perfilDecisiones';
 /**
  * Agentes.tsx — Los 7 entrenadores TCD alineados al brief 13/05/2026.
  *
@@ -448,6 +449,7 @@ export default function Agentes({ userId, perfil, setCurrentPage }: AgentesProps
             bloqueDeDerivacion(entrenadorDe(agenteActivo.id)),
             // Dónde está la persona hoy, y el carril del que no se sale.
             bloqueDelMomento(perfil ?? {}, completadas, agenteActivo.titulo.split(' ·')[0]),
+            bloqueDePerfil(),
             // Y si viene con un diagnóstico, abre sabiendo. El que no sabe qué
             // preguntar es justamente el que más ayuda necesita.
             // El briefing entra cuando el cliente llega desde su tablero con
