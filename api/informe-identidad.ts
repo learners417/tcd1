@@ -9,12 +9,13 @@
  *
  * Cuerpo que recibe el flujo: { evento: 'informe_identidad', email, nombre, informe, fecha }
  */
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { withSentry } from './_lib/sentry.js';
 import { extractJwt } from './_lib/credits-server.js';
 import { usuarioDeLaPuerta, SIN_PERMISO } from './_lib/puerta.js';
 import { getUserClient } from './_lib/credits-server.js';
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function handler(req: any, res: any) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'METHOD' });
   const userId = await usuarioDeLaPuerta(req);
   if (!userId) return res.status(401).json(SIN_PERMISO);
@@ -49,3 +50,5 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(200).json({ enviado: false, motivo: 'fallo_de_red' });
   }
 }
+
+export default withSentry(handler);
