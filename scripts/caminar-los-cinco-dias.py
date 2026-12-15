@@ -176,7 +176,7 @@ def llenar(pag, campos):
 AVANZAN = [
     'Marcar como completado', 'Terminar y volver al Camino', 'GRABAR EN MI ADN',
     'Terminar y revisar', 'Lo quemé',
-    'Comenzar mi sesión', 'Ver el video', 'Empezar', 'Ya lo vi, vamos a hacerlo',
+    'Comenzar mi sesión', 'Comenzar mi jornada', 'Ver el video', 'Empezar', 'Ya lo vi, vamos a hacerlo',
     'Siguiente', 'Continuar al siguiente pilar',
 ]
 
