@@ -27,7 +27,7 @@ import Login from './pages/Login';
 const Admin = cargaPerezosa(() => import('./pages/Admin'));
 const Campanas = cargaPerezosa(() => import('./pages/Campanas'));
 import { cinturonDesdeProgreso } from './lib/cinturones';
-import { accesoVencido, PILAR_MAX, waLink, planActualPermite, diasRestantes } from './lib/planes';
+import { accesoVencido, PILAR_MAX, waLink, planActualPermite, diasRestantes, planDelCliente } from './lib/planes';
 import { laOferta, laOfertaTrasElAcceso, ofertaReservada } from './lib/laOfertaQueSigue';
 import { sePuedeVender } from './lib/tiendaPlay';
 import { TICKETS } from './lib/cuadroTickets';
@@ -459,6 +459,26 @@ export default function App() {
       subscription.unsubscribe();
     };
   }, []);
+
+  /*
+   * El que paga en otra pestaña vuelve a una app que no sabe que pagó: el
+   * alta cambia su plan en la base, pero la pantalla ya cargó el perfil. Al
+   * volver a la pestaña se vuelve a pedir el perfil, como mucho cada 15 s y
+   * solo mientras su acceso es el de los cinco días.
+   */
+  useEffect(() => {
+    const id = supabaseProfile?.id;
+    if (!id || planDelCliente(supabaseProfile) !== 'blanco') return;
+    let ultimo = 0;
+    const alVolver = () => {
+      if (document.visibilityState !== 'visible' || Date.now() - ultimo < 15000) return;
+      ultimo = Date.now();
+      void loadSupabaseProfile(id);
+    };
+    document.addEventListener('visibilitychange', alVolver);
+    return () => document.removeEventListener('visibilitychange', alVolver);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [supabaseProfile?.id, supabaseProfile?.plan_comercial]);
 
   async function loadSupabaseProfile(userId: string): Promise<boolean> {
     if (!supabase) return false;

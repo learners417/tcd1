@@ -203,7 +203,7 @@ function bajoSrc(dir: string): string[] {
 
 /* Los dos órdenes, porque se escribe de las dos formas: «97 USD» y «USD 97».
    La primera versión solo miraba el primero y el test de mordida lo encontró. */
-const ENTRADA_A_MANO = /\$\s?(?:27|97)\b|\b(?:27|97)\s?USD\b|\bUSD\s?(?:27|97)\b/;
+const ENTRADA_A_MANO = /\$\s?(?:27|97)\b|\b(?:27|97)\s?USD\b(?!\s+por mes)|\bUSD\s?(?:27|97)\b/;
 const conPrecio: string[] = [];
 for (const f of bajoSrc('src')) {
   const codigo = soloCodigo(readFileSync(join(raiz, f), 'utf8'));

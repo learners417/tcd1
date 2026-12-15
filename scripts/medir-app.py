@@ -1199,6 +1199,29 @@ WIZ_SEGUIR = """(reSigue) => {
 
 def avanzar_wizard(pag):
     """Llena y toca continuar. Devuelve el texto del botón, o None si no hay."""
+    # El perfil en decisiones: una pregunta por pantalla, un toque y avanza solo.
+    # Se contesta con la primera opción hasta llegar a «Tu objetivo» y ahí «Sigue».
+    for _ in range(16):
+        quiz = pag.evaluate("""() => {
+          const t = document.body.innerText || '';
+          if (/·\\s*\\d+\\s+de\\s+\\d+/i.test(t) && /tu ritmo|tu negocio|tu forma|tu freno|tu objetivo/i.test(t)) return 'pregunta';
+          if (/^\\s*tu objetivo/im.test(t)) return 'objetivo';
+          return '';
+        }""")
+        if not quiz:
+            break
+        if quiz == 'objetivo':
+            try:
+                pag.get_by_role('button', name='Sigue').click(timeout=3000)
+            except Exception:
+                return None
+            pag.wait_for_timeout(1900)
+            return 'Sigue'
+        try:
+            pag.locator('#root button:has-text(" ")').nth(1).click(timeout=3000)
+        except Exception:
+            return None
+        pag.wait_for_timeout(450)
     pag.evaluate(WIZ_LLENAR)
     pag.evaluate(WIZ_ELEGIR, WIZ_SIGUE)
     pag.wait_for_timeout(500)

@@ -63,8 +63,8 @@ export default function GraduacionSemanaBlanca() {
         </div>
       </div>
 
-      <div className="mt-5 pt-5 border-t border-cream/10">
-        <p className="text-sm font-bold uppercase tracking-wider text-cream/55 mb-2">Lo que sigue apagado — {faltan.length} piezas</p>
+      <details className="mt-5 pt-5 border-t border-cream/10">
+        <summary className="cursor-pointer text-sm font-bold uppercase tracking-wider text-cream/55 mb-2 min-h-[44px]">Lo que sigue apagado — {faltan.length} piezas</summary>
         <div className="space-y-1.5">
           {faltan.map((p) => (
             <div key={p.id} className="flex items-start gap-2.5">
@@ -73,7 +73,7 @@ export default function GraduacionSemanaBlanca() {
             </div>
           ))}
         </div>
-      </div>
+      </details>
 
       <div className="mt-5 pt-5 border-t border-cream/10">
         <p className="text-sm font-bold uppercase tracking-wider text-gold mb-2">Y te dejo dos jornadas más, abiertas</p>
@@ -87,6 +87,22 @@ export default function GraduacionSemanaBlanca() {
       <p className="text-sm text-cream/85 mt-5 leading-relaxed">
         Subiste tu precio. <strong className="text-gold">Lo que sigue es quién te lo paga:</strong> tu método, tu oferta y el sistema que llena tu agenda — los 90 días completos, con un objetivo a la vista: 10K en 84 días.
       </p>
+
+      {/* En la app de Play no se vende (ver lib/tiendaPlay.ts). */}
+      {sePuedeVender() && (<>
+      <p className="text-[15px] text-cream/65 mt-4 leading-relaxed">{oferta.abre}</p>
+      {oferta.aparte && <p className="text-sm text-cream/55 mt-2 leading-relaxed">{oferta.aparte}</p>}
+      <a href={oferta.checkout || waLink(oferta.mensaje)} target="_blank" rel="noreferrer"
+        className="inline-block mt-3 btn-primary text-cream text-sm font-bold px-5 py-3 rounded-xl">
+        {oferta.boton} →
+      </a>
+      </>)}
+      {sePuedeVender() && (
+        <p className="text-sm text-cream/55 mt-3">
+          ¿Ya pagaste? Vuelve acá y toca{' '}
+          <button onClick={() => window.location.reload()} className="underline text-gold min-h-[44px]">Actualizar mi acceso</button>.
+        </p>
+      )}
 
       <button
         onClick={() => {
@@ -105,15 +121,6 @@ export default function GraduacionSemanaBlanca() {
       >
         ¿No subiste tu precio todavía? Repite tus 5 días — tu garantía, sin costo.
       </button>
-      {/* En la app de Play no se vende (ver lib/tiendaPlay.ts). */}
-      {sePuedeVender() && (<>
-      <p className="text-[15px] text-cream/65 mt-4 leading-relaxed">{oferta.abre}</p>
-      {oferta.aparte && <p className="text-sm text-cream/55 mt-2 leading-relaxed">{oferta.aparte}</p>}
-      <a href={oferta.checkout || waLink(oferta.mensaje)} target="_blank" rel="noreferrer"
-        className="inline-block mt-3 btn-primary text-cream text-sm font-bold px-5 py-3 rounded-xl">
-        {oferta.boton} →
-      </a>
-      </>)}
     </div>
   );
 }
