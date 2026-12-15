@@ -147,9 +147,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       userId = inv.user.id;
     } else if (invErr) {
       // Ya registrado: lo buscamos y seguimos (idempotente)
-      const { data: lista } = await admin.auth.admin.listUsers({ page: 1, perPage: 200 });
-      const usuarios = (lista?.users ?? []) as Array<{ id: string; email?: string | null }>;
-      const existente = usuarios.find((u) => (u.email ?? '').toLowerCase() === email);
+      // Primero por el perfil (una consulta, sin límite de cuántos haya);
+      // si no aparece, se recorre la lista de a páginas hasta encontrarlo.
+      let existente: { id: string } | undefined;
+      const { data: porPerfil } = await admin
+        .from('profiles').select('id').eq('email', email).limit(1).maybeSingle();
+      if (porPerfil?.id) existente = { id: porPerfil.id as string };
+      for (let pagina = 1; !existente && pagina <= 50; pagina++) {
+        const { data: lista } = await admin.auth.admin.listUsers({ page: pagina, perPage: 200 });
+        const usuarios = (lista?.users ?? []) as Array<{ id: string; email?: string | null }>;
+        existente = usuarios.find((u) => (u.email ?? '').toLowerCase() === email);
+        if (usuarios.length < 200) break;
+      }
       if (!existente) return res.status(500).json({ error: 'INVITE_FALLO', detalle: invErr.message });
       userId = existente.id;
       estado = 'ya_existia';
