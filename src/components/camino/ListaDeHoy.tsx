@@ -26,19 +26,25 @@ interface Props {
 }
 
 function Casilla({ hecha, onClick, etiqueta }: { hecha: boolean; onClick?: () => void; etiqueta: string }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={hecha}
-      aria-label={etiqueta}
-      disabled={!onClick}
-      className="shrink-0 w-7 h-7 rounded-full grid place-items-center border mt-0.5"
+  const circulo = (
+    <span
+      className="w-7 h-7 rounded-full grid place-items-center border"
       style={hecha
         ? { background: 'var(--tilde, #4A7C59)', borderColor: 'var(--tilde, #4A7C59)' }
         : { borderColor: 'var(--line2, #DFD3BC)' }}
     >
       {hecha && <Check className="w-4 h-4" style={{ color: '#FFFDF7' }} />}
+    </span>
+  );
+  /* Sin acción es solo un círculo que muestra el estado; con acción, el área
+     que se toca mide 44 px aunque el círculo se vea de 28. */
+  if (!onClick) {
+    return <span role="img" aria-label={etiqueta} className="shrink-0 mt-0.5">{circulo}</span>;
+  }
+  return (
+    <button type="button" onClick={onClick} aria-pressed={hecha} aria-label={etiqueta}
+      className="shrink-0 w-11 h-11 -m-2 grid place-items-center">
+      {circulo}
     </button>
   );
 }

@@ -29,7 +29,7 @@
  */
 import type { Paisaje } from '../lib/losCincoPaisajes';
 import { letraYPaso } from '../lib/losCincoPaisajes';
-import PaisajeIlustrado from './PaisajeIlustrado';
+import PinturaDelPaisaje from './PinturaDelPaisaje';
 
 export default function CabeceraDelDia({
   paisaje, saludo, nombre, dia, total = 90,
@@ -51,12 +51,11 @@ export default function CabeceraDelDia({
             cuenta de cada paisaje. En pantalla grande, una columna al costado
             —y más alta, porque acá hay lugar y el dibujo es lo que hace que
             esta pantalla no se parezca a ninguna otra app. */}
-        <div className="shrink-0 w-full h-[132px] overflow-hidden sm:hidden">
-          <PaisajeIlustrado paisaje={paisaje} alto={132} ancho="100%" apaisado
-            className="w-full h-full" />
+        <div className="shrink-0 w-full h-[168px] overflow-hidden sm:hidden">
+          <PinturaDelPaisaje id={paisaje.id} />
         </div>
         <div className="hidden sm:block shrink-0 w-[220px] overflow-hidden">
-          <PaisajeIlustrado paisaje={paisaje} alto={220} ancho={220} className="h-full" />
+          <PinturaDelPaisaje id={paisaje.id} />
         </div>
 
         <div className="flex-1 p-5 sm:p-7 flex flex-row items-center gap-4">

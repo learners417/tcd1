@@ -21,6 +21,8 @@ import App from './App.tsx';
  * de Google.
  */
 import '@fontsource-variable/manrope';
+import '@fontsource-variable/playfair-display';
+import '@fontsource-variable/playfair-display/wght-italic.css';
 import '@fontsource-variable/literata';
 import '@fontsource-variable/literata/wght-italic.css';
 import '@fontsource-variable/cormorant-garamond';
