@@ -57,7 +57,7 @@ Cada día de trabajo en la app se llama JORNADA (nunca «sesión»: sesión es l
 
 El método se llama ${METODO}: una letra por paso y un libro del sur por letra, en este orden:
 ${sur}
-Sanadores Libres explica por qué existe el Camino. Las siete libertades es la raíz: su rueda se mide el día 1 y el día 90. Héroe descapado se lee al lado, cuando se quiera.
+Sanadores Libres explica por qué existe el Camino. Las siete libertades es la raíz: su rueda se mide el día 1 y el día 90. Lo que la noche te enseña es el octavo de la Colección: nueve voces alrededor del fuego, para leer cuando se quiera.
 
 El Lago tiene 33 lecciones en 6 tramos. Cada tramo cierra con una estación de juego (crucigrama, acertijo que se responde al abrir el tramo siguiente, lámina, medición):
 ${tramos}

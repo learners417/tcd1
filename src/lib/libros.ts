@@ -129,12 +129,18 @@ export const LIBROS: Libro[] = [
     estado: 'publicado',
     enlace: CARPETA_DE_LOS_LIBROS,
   },
+  /*
+   * El octavo libro (16 dic 2026): «Lo que la noche te enseña», nueve voces
+   * alrededor del fuego. Es de la Colección, pero no es un sistema del método:
+   * va al final del estante, sin número de lomo de sistema. Sin enlace hasta
+   * que esté en la carpeta de los libros: el estante lo anuncia sin botón.
+   */
   {
-    id: 'heroe-descapado',
-    titulo: 'Héroe descapado',
-    queExplica:
-      'Lo que el éxito te está cobrando, y cómo se sostiene a quien sostiene a todos los demás.',
-    rol: 'companero',
+    id: 'noche',
+    titulo: 'Lo que la noche te enseña',
+    queExplica: 'Nueve voces alrededor del fuego: lo que la noche te muestra de ti, para mirarlo sin miedo.',
+    rol: 'coleccion',
+    orden: 6,
     estado: 'publicado',
   },
 ];
@@ -160,8 +166,8 @@ export function estante(): Libro[] {
   );
 }
 
-/** Cuántos de la colección del sur faltan cargar: son cinco en total. */
-export const LIBROS_DEL_SUR_ESPERADOS = 5;
+/** Cuántos de la colección faltan cargar: cinco del sur más Noche. */
+export const LIBROS_DEL_SUR_ESPERADOS = 6;
 export function faltanDelSur(): number {
   return LIBROS_DEL_SUR_ESPERADOS - LIBROS.filter((l) => l.rol === 'coleccion').length;
 }
