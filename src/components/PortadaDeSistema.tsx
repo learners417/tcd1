@@ -25,7 +25,7 @@
 import React from 'react';
 import type { Paisaje } from '../lib/losCincoPaisajes';
 import { COLECCION, METODO, letraYPaso } from '../lib/losCincoPaisajes';
-import PaisajeIlustrado from './PaisajeIlustrado';
+import PinturaDelPaisaje from './PinturaDelPaisaje';
 
 export default function PortadaDeSistema(
   { paisaje, compacta = false }: { paisaje: Paisaje; compacta?: boolean },
@@ -45,12 +45,11 @@ export default function PortadaDeSistema(
             agua, el río, las raíces. */}
         {/* En el teléfono, la franja apaisada centrada en lo que cuenta de
             cada paisaje. En pantalla grande, la tapa entera al costado. */}
-        <div className="shrink-0 w-full h-[150px] overflow-hidden sm:hidden">
-          <PaisajeIlustrado paisaje={paisaje} alto={150} ancho="100%" apaisado
-            className="w-full h-full" />
+        <div className="shrink-0 w-full h-[170px] overflow-hidden sm:hidden">
+          <PinturaDelPaisaje id={paisaje.id} />
         </div>
         <div className="hidden sm:block shrink-0 w-[200px] overflow-hidden">
-          <PaisajeIlustrado paisaje={paisaje} alto={340} ancho={200} className="h-full" />
+          <PinturaDelPaisaje id={paisaje.id} />
         </div>
 
         {/* El lecho: el color de la tapa, oscurecido hasta que el texto se
@@ -137,7 +136,7 @@ function Tira({ paisaje }: { paisaje: Paisaje }) {
         Es la enseñanza del sistema; cortada no enseña nada. Dos renglones.
       */}
       <div className="shrink-0 w-[140px] h-[96px] overflow-hidden">
-        <PaisajeIlustrado paisaje={paisaje} alto={96} ancho={140} apaisado className="w-full h-full" />
+        <PinturaDelPaisaje id={paisaje.id} />
       </div>
       <div className="flex-1 py-3 pr-4 min-w-0">
         <p className="rotulo-libro oro-paisaje truncate">{paisaje.nombre}</p>

@@ -71,7 +71,7 @@ const TAPA_IMPRESA: Record<string, string> = {
   viento: 'viento',
   rio: 'rio',
   bosque: 'bosque',
-  'heroe-descapado': 'heroe',
+  noche: 'noche',
 };
 
 /** Si el libro tiene su tapa impresa (y por lo tanto su título ya está en la tapa). */

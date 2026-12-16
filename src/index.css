@@ -130,7 +130,9 @@
      la Colección Libres (igual que las páginas de venta). El nombre se queda
      porque lo nombran 144 lugares del código; lo que cambia es a qué apunta.
      Manrope sigue en todo lo que se toca (--font-body). Para citar, `--font-cita`. */
-  --font-display: 'Literata Variable', 'Literata', Georgia, serif;
+  /* 16 dic 2026: el manual de marca v1 (tapas nuevas) pone los títulos en
+     Playfair Display 600; Literata queda para el texto corrido. */
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
 
   /* Geometria calida: esquinas suaves, no vivas. */
   /* Tres esquinas y no más (ARQUITECTURA §10): 12 la ficha, 24 la tarjeta,
