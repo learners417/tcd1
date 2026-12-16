@@ -230,7 +230,7 @@ export default function ADN({ perfil, userId, setCurrentPage, onProfileFieldUpda
       {nivelQueSigue && faltantes.length > 0 && (
         <div className="card-panel p-5 border border-gold/30 bg-gold/[0.05]">
           <p className="text-sm text-cream/85 leading-relaxed">
-            Te faltan <strong className="text-gold">{faltantes.length} piezas</strong> de tu ADN. Se abren con <strong className="text-cream">{NOMBRE_PLAN[nivelQueSigue]}</strong>{sePuedeVender() ? ` (${PRECIO_FUNDADOR[nivelQueSigue]})` : ''} — son las que convierten lo que ya sellaste en pacientes que lo pagan.</p>
+            Te faltan <strong className="text-gold">{faltantes.length} piezas</strong> de tu ADN. Se abren con <strong className="text-cream">{NOMBRE_PLAN[nivelQueSigue]}</strong>{sePuedeVender() ? ` (${PRECIO_FUNDADOR[nivelQueSigue]})` : ''} — son las que convierten lo que ya sellaste en {VOC('{{consultantes}}')} que lo pagan.</p>
         </div>
       )}
 

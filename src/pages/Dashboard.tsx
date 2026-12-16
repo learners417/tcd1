@@ -762,7 +762,7 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
                       {[
                         'Responde a quien te escribió — tu agente ya filtró',
                         'Confirma las citas de mañana: 24 h y 2 h antes',
-                        'Atiende y entrega — tus pacientes primero',
+                        VOC('Atiende y entrega — tus {{consultantes}} primero'),
                       ].map((t) => (
                         <p key={t} className="text-sm text-cream/75 pl-4 relative">
                           <span className="absolute left-0 text-gold">·</span>{t}

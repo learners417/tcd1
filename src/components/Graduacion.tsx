@@ -4,6 +4,7 @@
  * El clímax emocional del programa + las dos puertas: MCD y el Nivel 2.
  */
 import { useEffect, useState } from 'react';
+import { VOC } from '../lib/vocabulario';
 import { Trophy, ArrowRight, MessageSquare, Camera, Award, Film } from 'lucide-react';
 import type { ProfileV2 } from '../lib/supabase';
 import type { ComparacionDia45 as Comparacion } from '../lib/diaValidator';
@@ -67,9 +68,9 @@ export default function Graduacion({ nombre, ventas, onClose, onIrAlChat, userId
 
         <div className="rounded-xl border border-cream/10 bg-[var(--bg-card,#17150F)] p-5 mb-6 text-left">
           <p className="text-sm text-cream/80 leading-relaxed">
-            <span className="text-gold font-semibold">{ventas} pacientes</span> cobrados
+            <span className="text-gold font-semibold">{ventas} {VOC('{{consultantes}}')}</span> cobrados
             con tu precio digno, por un sistema que construiste tú. Hace 90 días eras el
-            profesional que perseguía pacientes. Hoy eres el director de tu clínica digital.
+            profesional que perseguía {VOC('{{consultantes}}')}. Hoy eres el director de tu clínica digital.
             <span className="block mt-2 text-cream/75">
               El mártir quedó atrás. Y esto recién empieza.
             </span>
@@ -146,7 +147,7 @@ export default function Graduacion({ nombre, ventas, onClose, onIrAlChat, userId
                   el destino «Mi Clínica» con «Tu Clínica Digital», que es como
                   se llama la app. El sistema vive en el destino. */}
               Tu sistema ahora vive en <span className="text-cream font-semibold">Mi Clínica</span>:
-              tus pacientes, tu agenda, tu protocolo y tus cobros — en piloto automático, todos los meses.
+              {VOC('tus {{consultantes}}')}, tu agenda, tu protocolo y tus cobros — en piloto automático, todos los meses.
             </p>
           </div>
           <div className="rounded-xl border border-cream/15 bg-[var(--bg-card,#17150F)] p-4">

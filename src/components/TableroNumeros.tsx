@@ -114,7 +114,7 @@ export default function TableroNumeros({ dia = 30, clienteId }: { dia?: number; 
     <div className={`card-panel p-5 ${pideNumeros ? 'border border-gold/40' : ''}`}>
       <div className="flex items-baseline justify-between mb-1">
         <p className="text-[15px] font-bold uppercase tracking-[0.16em] text-cream/60">Tu tablero</p>
-        <p className="text-sm font-bold text-gold">{hechas} de {META_PACIENTES} pacientes</p>
+        <p className="text-sm font-bold text-gold">{hechas} de {META_PACIENTES} {VOC('{{consultantes}}')}</p>
       </div>
       <p className="text-xs text-cream/50 mb-4">
         {pideNumeros ? 'Hoy es viernes: carga tus 3 números y sabrás qué corregir.' : 'Lo que falta, en números — no en ganas.'}
@@ -147,7 +147,7 @@ export default function TableroNumeros({ dia = 30, clienteId }: { dia?: number; 
           {[
             { v: conv, set: setConv, l: 'Conversaciones nuevas' },
             { v: llam, set: setLlam, l: 'Llamadas que sí ocurrieron' },
-            { v: vent, set: setVent, l: 'Pacientes que dijeron que sí' },
+            { v: vent, set: setVent, l: VOC('{{Consultantes}} que dijeron que sí') },
           ].map((c) => (
             <div key={c.l} className="flex items-center gap-3">
               <label className="text-xs text-cream/70 flex-1">{c.l}</label>
