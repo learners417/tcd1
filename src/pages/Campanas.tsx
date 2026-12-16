@@ -3,6 +3,7 @@
  * Sub-nav horizontal + router de vistas
  */
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { VOC } from '../lib/vocabulario';
 import { ArrowLeft } from 'lucide-react';
 import CampanasSubNav from '../components/campanas/CampanasSubNav';
 import AnunciosQueAgendan from '../components/campanas/AnunciosQueAgendan';
@@ -194,7 +195,7 @@ export default function Campanas({ userId, perfil, onIrAlCamino }: CampanasProps
       {view === 'anuncios' && <ConstructorAnuncios clienteId={userId} />}
         {view === 'home' && (
         <div className="mb-6">
-          <p className="text-sm font-bold uppercase tracking-[0.3em] text-gold">Tu máquina de pacientes</p>
+          <p className="text-sm font-bold uppercase tracking-[0.3em] text-gold">{VOC('Tu máquina de {{consultantes}}')}</p>
           {/* «Campañas & Creativos»: el «&» no es castellano y «Creativos» es la
             palabra con que la publicidad llama a sus piezas. El destino se
             llama «Campañas» en la barra, en el buscador y en el menú. */}

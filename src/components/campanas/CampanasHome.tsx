@@ -4,6 +4,7 @@
  * Regla de producto: TRES tipos de campaña. Ni cuatro, ni "avanzado". La claridad ES el producto.
  */
 import { useMemo, useState } from 'react';
+import { VOC } from '../../lib/vocabulario';
 import {
   UserPlus, Gift, Wallet, Lock, ArrowRight,
   Sparkles, FolderOpen, Trophy, ChevronLeft,
@@ -38,7 +39,7 @@ const PUERTAS: Array<{
     id: 'ventas',
     icon: Wallet,
     titulo: 'Primeras Ventas',
-    promesa: 'Pacientes que escriben listos para tu protocolo',
+    promesa: '{{Consultantes}} que escriben listos para tu protocolo',
     detalle: 'Anuncios a tu WhatsApp · desde 10 USD/día',
   },
 ];
@@ -151,7 +152,7 @@ export default function CampanasHome({ campanas, perfil, onNavigate }: Props) {
       {/* Hero */}
       <div>
         <p className="text-sm font-bold text-gold/70 uppercase tracking-[0.2em] mb-2">
-          Tu Máquina de Pacientes
+          {VOC('Tu Máquina de {{Consultantes}}')}
         </p>
         <h1 className="text-3xl font-medium text-cream tracking-tight">
           Hola, {nombre}.
@@ -187,7 +188,7 @@ export default function CampanasHome({ campanas, perfil, onNavigate }: Props) {
                     {p.titulo}
                   </h3>
                   <p className={`text-sm mt-1 leading-relaxed ${bloqueada ? 'text-cream/25' : 'text-cream/55'}`}>
-                    {p.promesa}
+                    {VOC(p.promesa)}
                   </p>
                   <p className={`text-sm uppercase tracking-wider mt-3 font-semibold ${bloqueada ? 'text-cream/20' : 'text-gold/70'}`}>
                     {p.detalle}

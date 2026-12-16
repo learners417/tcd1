@@ -16,6 +16,7 @@
  * cuentan desde ahí.
  */
 import { useState, useEffect } from 'react';
+import { VOC } from '../../lib/vocabulario';
 import { Radio } from 'lucide-react';
 import TableroCupos from './TableroCupos';
 import { estadoDeLasPiezas } from '../../lib/formulasAnuncios';
@@ -350,7 +351,7 @@ export default function MontajeCupos(
           </button>
         ) : (
           <p className="text-sm text-cream/40">
-            Es tu campaña 3 de 3. Si esta no trae pacientes, el problema no está en el anuncio: escríbele a Soporte.
+            Es tu campaña 3 de 3. Si esta no trae {VOC('{{consultantes}}')}, el problema no está en el anuncio: escríbele a Soporte.
           </p>
         )}
       </div>
