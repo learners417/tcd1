@@ -1364,7 +1364,7 @@ def main():
                 pag = ctx.new_page(); errores = []
                 pag.on('pageerror', lambda e, errores=errores: errores.append(str(e)[:120]))
                 pag.goto(base)
-                preparar(pag, 'roadmap', dias=40, hechas=mg.estado_lleno()['hechas'][:30])
+                preparar(pag, 'roadmap', dias=22, hechas=mg.estado_lleno()['hechas'][:12])
                 pag.reload()
                 paso = mg.abrir_jornada_del_dia(pag)
                 if paso['falla']:

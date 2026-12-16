@@ -1,0 +1,16 @@
+pantalla        lateral   fuera   chica  tactil degrade  brillo  versal insigni  tokens contras cortado desbord  tildes oroRell serifCh aplasta lineaTi notaAlP iconoFl nombreD cifrasB errores
+roadmap               0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0
+roadmap>dia1          0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0
+roadmap>entrada       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0
+roadmap>lleno         0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0       0
+
+── composición · cuántos lenguajes habla cada pantalla a la vez ──
+pantalla          escala   pesos  superf  esquin   (techo: escala 5 pesos 3 superficies 5 esquinas 4)
+roadmap               2       2       1       2
+roadmap>dia1          2       2       1       2
+roadmap>entrada       2       2       1       2
+roadmap>lleno         5       3       4       3
+
+VISTAS MEDIDAS: 4
+TOTAL de faltas: 0
+detalle en /tmp/medir-app.json · capturas en /tmp/app-<pantalla>.png
