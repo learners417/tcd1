@@ -60,34 +60,38 @@ export default function ListaDeHoy({ hoy, ritmo, reenganche, esFinde, onAbrirDia
     <section className="card-panel p-5 sm:p-6" aria-label="Tu lista de hoy">
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-[15px] font-bold uppercase tracking-[0.16em] text-goldhi">
-          {esFinde ? 'Tu próximo paso' : 'Tu lista de hoy'}
+          {esFinde ? 'Tu próximo paso' : 'Hoy'}
         </p>
         <p className="text-[15px] text-cream/60">{hechas} de {total}</p>
       </div>
       {ritmo && <p className="mt-1 text-[15px] leading-snug text-cream/65">{ritmo}</p>}
 
-      <ol className="mt-4 space-y-5">
-        <li className="flex gap-3">
-          <Casilla hecha={false} etiqueta="Tu paso de hoy" />
-          <div className="min-w-0 flex-1">
-            <h2 className="text-[24px] leading-[1.2] text-cream" style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>
-              {VOC(hoy.titulo)}
-            </h2>
-            {hoy.descripcion && (
-              <p className="mt-1 text-[16px] leading-relaxed text-cream/70">{VOC(primeraOracion(hoy.descripcion, 90))}</p>
-            )}
-            {hoy.tiempo && (
-              <p className="mt-2 inline-flex items-center gap-1.5 text-[15px] text-cream/70">
-                <Clock className="w-4 h-4" /> {hoy.tiempo}
-              </p>
-            )}
-            {reenganche && <p className="mt-2 text-[15px] leading-snug text-cream/75">{reenganche}</p>}
-            {esFinde && <p className="mt-2 text-[15px] text-cream/70">El fin de semana descansas. Si quieres adelantar, está listo.</p>}
-            <div className="mt-3">
-              <button type="button" onClick={onEmpezar} className="btn-ios-primary w-full sm:w-[240px]">
-                Empezar
-              </button>
-            </div>
+      <ol className="mt-3 space-y-5">
+        <li>
+          <h2 className="text-[26px] leading-[1.15] text-cream" style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontWeight: 600 }}>
+            {VOC(hoy.titulo)}
+          </h2>
+          {hoy.descripcion && (
+            <p className="mt-1.5 text-[16px] leading-relaxed text-cream/70">{VOC(primeraOracion(hoy.descripcion, 90))}</p>
+          )}
+          {hoy.tiempo && (
+            <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[15px] text-cream/75"
+              style={{ borderColor: 'var(--line2, #DFD3BC)' }}>
+              <Clock className="w-4 h-4" /> {hoy.tiempo}
+            </p>
+          )}
+          {hoy.salesCon && (
+            <p className="mt-3 flex items-start gap-2 text-[16px] leading-snug text-cream/80">
+              <Check className="w-4 h-4 mt-1 shrink-0" style={{ color: 'var(--tilde, #4A7C59)' }} />
+              <span>Sales con <strong className="text-cream">{VOC(hoy.salesCon)}</strong></span>
+            </p>
+          )}
+          {reenganche && <p className="mt-3 text-[15px] leading-snug text-cream/75">{reenganche}</p>}
+          {esFinde && <p className="mt-3 text-[15px] text-cream/70">El fin de semana descansas. Si quieres adelantar, está listo.</p>}
+          <div className="mt-4">
+            <button type="button" onClick={onEmpezar} className="btn-ios-primary w-full">
+              Empezar
+            </button>
           </div>
         </li>
 

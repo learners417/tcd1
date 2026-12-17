@@ -12,6 +12,8 @@ import { sePuedeVender } from '../lib/tiendaPlay';
 import { PIEZAS_ADN, estadoPieza, planLimitado } from '../lib/adnPiezas';
 import { VOC } from '../lib/vocabulario';
 import { claveDelDia } from '../lib/roadmapSeed';
+import { paisajeDeSistema } from '../lib/losCincoPaisajes';
+import PinturaDelPaisaje from './PinturaDelPaisaje';
 
 function completadas(): Set<string> {
   try { return new Set(JSON.parse(localStorage.getItem('tcd_hoja_ruta_v2') ?? '[]') as string[]); } catch { return new Set(); }
@@ -38,15 +40,47 @@ export default function GraduacionSemanaBlanca() {
   // nombre, un solo precio y un solo link (sin link de pago, cae al WhatsApp).
   const oferta = laOfertaDeTuSistema();
 
+  const lago = paisajeDeSistema(1);
   return (
-    <div className="card-panel p-6 sm:p-7 border border-gold/35 bg-gold/[0.09]">
-      <p className="text-sm font-bold uppercase tracking-[0.28em] text-gold mb-2">Terminaste tus 5 días</p>
-      <p className="text-lg text-cream leading-snug" style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
-        Hace cinco días tu precio no decía lo que vale tu trabajo.
-      </p>
-      <p className="text-sm text-cream/70 mt-1">Hoy tienes tu número, tu anuncio y tus respuestas. Eso ya no se discute.</p>
+    <div className="space-y-4">
+      {/* 17 dic 2026, diseño de TCD: el cierre del día 5 es un momento. La
+          pintura a sangre, el sello de «Tu precio nuevo» y tres tildes. El
+          texto va sobre el lecho plano (la pintura se funde con una máscara),
+          así el contraste no depende del dibujo. */}
+      <section className="relative rounded-[24px] overflow-hidden text-center"
+        style={{ background: lago?.color.lecho ?? '#19445E', boxShadow: '0 18px 40px -18px rgba(28,51,69,0.55)' }}
+        aria-label="Terminaste tus 5 días">
+        {lago && (
+          <div className="absolute inset-0"
+            style={{
+              WebkitMaskImage: 'linear-gradient(180deg, #000 0%, #000 34%, transparent 74%)',
+              maskImage: 'linear-gradient(180deg, #000 0%, #000 34%, transparent 74%)',
+            }}>
+            <PinturaDelPaisaje id={lago.id} />
+          </div>
+        )}
+        <div className="relative px-5 pt-14 pb-6 sm:px-8">
+          <p className="text-[15px] font-bold uppercase tracking-[0.2em] !text-[#F6DFA6]">Terminaste tus 5 días</p>
+          <div className="mx-auto mt-4 w-[168px] h-[168px] rounded-full grid place-items-center"
+            style={{ background: '#F4EEE3', boxShadow: '0 0 0 5px #F4EEE3, 0 0 0 9px #E3B965', outline: '3px dotted #A8875A', outlineOffset: '-12px' }}>
+            <div>
+              <p className="!text-[#2B2724] leading-[1.05]" style={{ fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 700 }}>Tu precio</p>
+              <p className="mt-1 inline-block px-3 py-0.5 !text-[#2B2724]"
+                style={{ fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 700, background: '#F6DFA6' }}>nuevo</p>
+              <p className="mt-1 text-[15px] !text-[#6B5A3E]" style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>sellado · día 5</p>
+            </div>
+          </div>
+          <p className="mt-5 text-[17px] leading-snug !text-white" style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
+            Hace cinco días tu precio no decía lo que vale tu trabajo.
+          </p>
+          <p className="mt-2 text-[16px] leading-snug !text-[#F2E9D8]">
+            Hoy tienes tu número, tu anuncio y tus respuestas. Eso ya no se discute.
+          </p>
+        </div>
+      </section>
 
-      <div className="mt-5">
+    <div className="card-panel p-6 sm:p-7">
+      <div>
         <p className="text-sm font-bold uppercase tracking-wider text-cream/55 mb-2">
           Lo que queda grabado en tu ADN — {selladas.length} de {suyas.length}
         </p>
@@ -93,7 +127,7 @@ export default function GraduacionSemanaBlanca() {
       <p className="text-[15px] text-cream/65 mt-4 leading-relaxed">{oferta.abre}</p>
       {oferta.aparte && <p className="text-sm text-cream/55 mt-2 leading-relaxed">{oferta.aparte}</p>}
       <a href={oferta.checkout || waLink(oferta.mensaje)} target="_blank" rel="noreferrer"
-        className="inline-block mt-3 btn-primary text-cream text-sm font-bold px-5 py-3 rounded-xl">
+        className="btn-ios-primary mt-3 w-full text-center block">
         {oferta.boton} →
       </a>
       </>)}
@@ -121,6 +155,7 @@ export default function GraduacionSemanaBlanca() {
       >
         ¿No subiste tu precio todavía? Repite tus 5 días — tu garantía, sin costo.
       </button>
+    </div>
     </div>
   );
 }
