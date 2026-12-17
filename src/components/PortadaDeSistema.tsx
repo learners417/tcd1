@@ -118,32 +118,31 @@ export default function PortadaDeSistema(
  * Existe porque la portada entera, repetida en cada sección de una pantalla
  * larga, deja de ser un momento y pasa a ser ruido. El momento se gana una vez.
  */
-function Tira({ paisaje }: { paisaje: Paisaje }) {
+export function Tira({ paisaje, pie, onClick }: { paisaje: Paisaje; pie?: string; onClick?: () => void }) {
+  /* 17 dic 2026, diseño de TCD: la tira ES el cuadro, a sangre, con el nombre
+     del sistema y su lema encima. La pintura se funde hacia el lecho por la
+     izquierda con una máscara (no con un degradé de fondo), así el texto queda
+     sobre el color plano de la tapa y el contraste no depende del dibujo. */
+  const Caja = onClick ? 'button' : 'div';
   return (
-    <div className="flex items-center gap-4 rounded-xl overflow-hidden border"
-      style={{ borderColor: 'rgba(201,168,111,0.24)', background: paisaje.color.lecho }}>
-      {/*
-        ERA DE 104 × 72 Y LA MONTAÑA PARECÍA UNA CALCOMANÍA.
-
-        Estas cinco ilustraciones son lo mejor que tiene la casa —son las
-        mismas de las tapas de imprenta— y acá entraban en un recorte del
-        tamaño de un sello: del lago se veía una franja de agua, de la
-        montaña una punta. A 140 × 96 la ilustración vuelve a leerse como un
-        paisaje sin que la tira deje de ser una tira.
-
-        Y sin `truncate` en la frase: «Mirarte antes de moverte» entra, pero
-        «Subir por etapas hasta la cumbre» se cortaba en «Subir por etapas…».
-        Es la enseñanza del sistema; cortada no enseña nada. Dos renglones.
-      */}
-      <div className="shrink-0 w-[140px] h-[96px] overflow-hidden">
+    <Caja {...(onClick ? { type: 'button' as const, onClick } : {})}
+      className="relative w-full text-left rounded-[24px] overflow-hidden min-h-[104px] flex items-center"
+      style={{ background: paisaje.color.lecho, boxShadow: '0 10px 24px -14px rgba(28,51,69,0.55)' }}>
+      <div className="absolute inset-0"
+        style={{
+          WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, transparent 28%, #000 78%)',
+          maskImage: 'linear-gradient(90deg, transparent 0%, transparent 28%, #000 78%)',
+        }}>
         <PinturaDelPaisaje id={paisaje.id} />
       </div>
-      <div className="flex-1 py-3 pr-4 min-w-0">
-        <p className="rotulo-libro oro-paisaje truncate">{paisaje.nombre}</p>
-        <p className="prosa-libro sobre-paisaje-2 leading-snug" style={{ fontStyle: 'italic' }}>
+      <div className="relative p-4 sm:p-5 min-w-0 max-w-[78%]">
+        <p className="text-[15px] font-bold uppercase tracking-[0.18em] !text-[#F6DFA6]">{paisaje.nombre}</p>
+        <p className="mt-0.5 text-[20px] leading-snug !text-white"
+          style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontWeight: 600 }}>
           {paisaje.ensena}
         </p>
+        <p className="mt-1 text-[15px] !text-[#F2E9D8]">Sistema {paisaje.n} · {paisaje.sistema}{pie ? ` · ${pie}` : ''}</p>
       </div>
-    </div>
+    </Caja>
   );
 }

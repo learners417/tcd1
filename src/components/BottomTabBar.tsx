@@ -124,10 +124,14 @@ export default function BottomTabBar({ currentPage, setCurrentPage, userId }: Pr
        * la misma lista, el mismo orden y las mismas palabras: lo único que
        * cambia es que ya no toca los bordes.
        */
-      className="fixed bottom-0 inset-x-0 z-40 border-t border-[var(--line,rgba(176,130,46,0.2))] bg-[var(--bg-root)]
-                 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:bottom-6 md:border md:rounded-[28px]
-                 md:px-2 md:shadow-[0_10px_40px_-12px_rgba(43,39,35,0.28)]"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      className="fixed z-40 inset-x-3 bottom-3 border border-[var(--line,rgba(176,130,46,0.2))] rounded-[24px]
+                 shadow-[0_12px_36px_-12px_rgba(43,39,35,0.30)]
+                 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:bottom-6 md:px-2"
+      style={{
+        marginBottom: 'env(safe-area-inset-bottom)',
+        background: 'rgba(250,246,238,0.88)',
+        backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)',
+      }}
       aria-label="Navegación principal"
     >
       {/* ═══ CADA PALABRA SU ANCHO, Y EL AIRE SOBRANTE PAREJO ═══

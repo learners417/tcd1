@@ -109,8 +109,8 @@ import PuntoDePartida, { KEY_PARTIDA } from '../components/PuntoDePartida';
 import { mapaDeVideos, mapaConLaBase, videoDeCadaJornada, PDFS_POR_TUTORIAL } from '../lib/videosCargados';
 import { clavesLegadas } from '../lib/elTableroDeGrabacion';
 import { tutorialEscrito } from '../lib/tutorialesDeLupe';
-import { paisajeDeSistema, paisajeDelDia } from '../lib/losCincoPaisajes';
-import PortadaDeSistema from '../components/PortadaDeSistema';
+import { paisajeDeSistema, paisajeDelDia, PAISAJES } from '../lib/losCincoPaisajes';
+import PortadaDeSistema, { Tira as TiraDeSistema } from '../components/PortadaDeSistema';
 import PartesDelCamino from '../components/PartesDelCamino';
 import { baseDeOnboarding } from '../lib/onboardingBase';
 import VeredictoCriticoPanel from '../components/VeredictoCriticoPanel';
@@ -1473,6 +1473,20 @@ export default function Roadmap({ userId, perfil, onNavigate, onProfileFieldUpda
         }}
         onRegistrarVenta={() => setVentaModal(true)}
       />
+
+      {/* ── LOS CINCO SISTEMAS, PINTADOS (17 dic 2026, diseño de TCD) ──
+             Cada sistema es un cuadro: el mismo que ve en su libro. Tocar uno
+             abre sus noventa días. El que toca hoy dice «en curso». */}
+      <section aria-label="Tus cinco sistemas" className="space-y-3">
+        {PAISAJES.map((p) => {
+          const actual = paisajeDelDia(diaActual)?.n;
+          return (
+            <TiraDeSistema key={p.id} paisaje={p}
+              pie={actual === p.n ? 'en curso' : p.dias.split(' · ')[0]}
+              onClick={() => setRutaAbierta(true)} />
+          );
+        })}
+      </section>
 
       {/* ── Quién monta lo técnico en su escalón ──
              Las tres ofertas se diferencian sobre todo en esto, y estaba
