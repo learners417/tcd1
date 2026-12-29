@@ -4,6 +4,7 @@ import MapaCincoDias from '../components/MapaCincoDias';
 import TableroNumeros from '../components/TableroNumeros';
 import GraduacionSemanaBlanca, { seGraduoDeLosCincoDias } from '../components/GraduacionSemanaBlanca';
 import CabeceraDelDia from '../components/CabeceraDelDia';
+import AntesDelVientoHoy from '../components/AntesDelVientoHoy';
 import { paisajeDelDia } from '../lib/losCincoPaisajes';
 import type { Profile } from '../lib/supabase';
 import { planDelCliente, diasRestantes, PILAR_MAX, waLink, usosSemana, TOPE_MENTOR_SEMANAL, enElTramoDelNumero } from '../lib/planes';
@@ -496,6 +497,8 @@ export default function Dashboard({ setCurrentPage, userId, perfil }: { setCurre
                 </h1>
               </section>
             )}
+            {/* Los siete minutos de Javo para arrancar la jornada (29 dic 2026). */}
+            <AntesDelVientoHoy dia={diaPaso ?? diaProg} plan={planDelCliente(perfil)} />
           </>
         );
       })()}

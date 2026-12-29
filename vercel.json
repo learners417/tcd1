@@ -37,6 +37,10 @@
     },
     "api/cron/tablero-clientes.ts": {
       "maxDuration": 120
+    },
+    "api/audio.ts": {
+      "maxDuration": 30,
+      "includeFiles": "audios/**"
     }
   }
 }

@@ -33,6 +33,7 @@ import {
 } from '../lib/videos';
 import TodoElMaterial from '../components/TodoElMaterial';
 import EstanteDeLibros from '../components/EstanteDeLibros';
+import TusAudios from '../components/TusAudios';
 import { ultimoDiaDeSuPlan } from '../lib/planes';
 import { videosCargadosEnLaBase } from '../lib/bibliotecaDatos';
 import { VOC } from '../lib/vocabulario';
@@ -450,6 +451,10 @@ export default function Biblioteca({ userId, diaActual = null, bibliotecaAbierta
           que quería entender por qué el Camino está en este orden no lo
           encontraba en ninguna pantalla. */}
       <EstanteDeLibros />
+
+      {/* LOS AUDIOS (29 dic 2026): las meditaciones y los «Antes del viento»
+          ya abiertos. Van después de los libros porque salen de ellos. */}
+      <TusAudios diaActual={diaActual} />
 
       {/* TODO EL MATERIAL, con buscador. Va arriba porque es para encontrar
           algo puntual; las etapas de abajo son para recorrer. Antes los
